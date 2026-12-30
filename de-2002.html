@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lời giải chi tiết — TÍCH PHÂN — Mã đề 2002</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        macros: {
+          heva: ['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.', 1],
+          hoac: ['\\left[\\begin{aligned}#1\\end{aligned}\\right.', 1],
+          vec: ['\\overrightarrow{#1}', 1],
+          vt: ['\\overrightarrow{#1}', 1]
+        }
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#0f766e; --accent-soft:#ccfbf1; --accent-bg:#f0fdfa; --border:#e2e8f0; --true-bg:#dcfce7; --true-ink:#166534; --false-bg:#fee2e2; --false-ink:#991b1b; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    .topbar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:12px 16px; }
+    .topbar-inner { max-width:920px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .code-pill { background:#0f172a; color:#fff; font-weight:700; font-size:.85rem; padding:4px 10px; border-radius:999px; }
+    .title-main { font-weight:800; font-size:1.03rem; }
+    .nav-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .nav-btn, .switch-link { border:1px solid var(--border); background:#fff; color:var(--ink); border-radius:8px; padding:6px 11px; font-size:.84rem; font-weight:600; cursor:pointer; text-decoration:none; }
+    .nav-btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .container { max-width:920px; margin:18px auto 48px; padding:0 14px; }
+    .quick-key { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:20px; }
+    .quick-key h2 { margin:0 0 10px; font-size:1rem; color:var(--accent); }
+    .key-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:8px; margin-bottom:10px; }
+    .key-chip { background:#f1f5f9; border-radius:8px; padding:5px 8px; font-size:.86rem; text-align:center; font-weight:600; }
+    .key-chip span { color:var(--accent); font-weight:800; }
+    .part-title { margin:26px 0 12px; padding:10px 14px; background:linear-gradient(90deg,#0f766e,#115e59); color:#fff; border-radius:10px; font-size:1.02rem; font-weight:700; }
+    .q-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+    .q-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+    .q-num { font-weight:800; color:var(--accent); font-size:.98rem; }
+    .q-ans-pill { background:var(--accent-soft); color:#115e59; font-weight:700; font-size:.82rem; padding:3px 10px; border-radius:999px; }
+    .q-stem { margin-bottom:10px; overflow-x:auto; }
+    .graph-box { margin:12px auto; max-width:380px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:6px; }
+    .graph-svg { width:100%; height:auto; display:block; }
+    .graph-note { margin:8px 0; padding:6px 10px; background:#f1f5f9; border-radius:8px; font-size:.85rem; color:var(--muted); }
+    .opts-mc, .opts-tf { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:10px 0 12px; }
+    .opt-item { border:1px solid var(--border); border-radius:9px; padding:7px 10px; background:#f8fafc; font-size:.94rem; overflow-x:auto; }
+    .opt-item.correct { background:var(--true-bg); border-color:#86efac; color:var(--true-ink); font-weight:600; }
+    .opt-item.wrong-tf { background:#fffafa; border-color:#fecaca; }
+    .badge-true, .badge-false { display:inline-block; font-size:.72rem; font-weight:800; padding:1px 6px; border-radius:5px; margin-right:4px; }
+    .badge-true { background:var(--true-bg); color:var(--true-ink); }
+    .badge-false { background:var(--false-bg); color:var(--false-ink); }
+    details.sol-box { margin-top:10px; background:var(--accent-bg); border:1px solid #99f6e4; border-radius:10px; padding:8px 12px; }
+    details.sol-box summary { cursor:pointer; font-weight:700; color:var(--accent); list-style:none; }
+    .sol-body { margin-top:8px; padding-top:8px; border-top:1px dashed #5eead4; font-size:.95rem; overflow-x:auto; }
+    .sol-tf-list { margin:4px 0; padding-left:18px; }
+    .sol-tf-list li { margin-bottom:6px; }
+    footer { text-align:center; color:var(--muted); font-size:.84rem; margin-top:28px; }
+    @media (max-width:600px) { .opts-mc,.opts-tf { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="code-pill">MÃ ĐỀ 2002</span>
+        <span class="title-main">ĐÁP ÁN &amp; LỜI GIẢI — TÍCH PHÂN</span>
+      </div>
+      <div class="nav-actions">
+        <a class="switch-link" href="index.html">Tất cả mã đề</a>
+        <button class="nav-btn primary" type="button" onclick="toggleAll(true)">Mở tất cả lời giải</button>
+        <button class="nav-btn" type="button" onclick="toggleAll(false)">Thu gọn</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="quick-key">
+      <h2>Bảng đáp án nhanh — Mã đề 2002</h2>
+      <div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần I. Trắc nghiệm nhiều phương án lựa chọn</div><div class="key-grid"><div class="key-chip">Câu 1: <span>D</span></div><div class="key-chip">Câu 2: <span>B</span></div><div class="key-chip">Câu 3: <span>A</span></div><div class="key-chip">Câu 4: <span>D</span></div><div class="key-chip">Câu 5: <span>C</span></div><div class="key-chip">Câu 6: <span>A</span></div><div class="key-chip">Câu 7: <span>C</span></div><div class="key-chip">Câu 8: <span>D</span></div><div class="key-chip">Câu 9: <span>B</span></div><div class="key-chip">Câu 10: <span>D</span></div><div class="key-chip">Câu 11: <span>B</span></div><div class="key-chip">Câu 12: <span>D</span></div></div><div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần II. Trắc nghiệm đúng sai</div><div class="key-grid"><div class="key-chip">Câu 1: <span>SSĐĐ</span></div><div class="key-chip">Câu 2: <span>SSĐS</span></div><div class="key-chip">Câu 3: <span>ĐSSĐ</span></div><div class="key-chip">Câu 4: <span>SSĐS</span></div></div><div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần III. Trắc nghiệm trả lời ngắn</div><div class="key-grid"><div class="key-chip">Câu 1: <span>$15$</span></div><div class="key-chip">Câu 2: <span>$18$</span></div><div class="key-chip">Câu 3: <span>$-4$</span></div><div class="key-chip">Câu 4: <span>$8$</span></div><div class="key-chip">Câu 5: <span>$150$</span></div><div class="key-chip">Câu 6: <span>$650$</span></div></div>
+    </section>
+    <h2 class="part-title" id="phan-1">Phần I. Trắc nghiệm nhiều phương án lựa chọn</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Cho hàm số $y=f(x)$ liên tục trên $\mathbb{R}$. Nếu $\int_{-3}^{3} f(x)\,\mathrm{d}x = 5$ thì $\int_{3}^{-3} 2f(x)\,\mathrm{d}x$ bằng</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $-15$</div><div class="opt-item"><strong>B.</strong> $10$</div><div class="opt-item"><strong>C.</strong> $15$</div><div class="opt-item correct"><strong>D.</strong> $-10$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $\int_{3}^{-3} 2f(x)\,\mathrm{d}x = -2\int_{-3}^{3} f(x)\,\mathrm{d}x = -10$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Cho hai hàm số $f(x), g(x)$ liên tục trên $[-1; 2]$ thỏa mãn $\int_{-1}^{2} [f(x) + g(x)]\,\mathrm{d}x = 2$ và $\int_{-1}^{2} [2f(x) - 3g(x)]\,\mathrm{d}x = 29$. Khi đó $\int_{-1}^{2} g(x)\,\mathrm{d}x$ bằng</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $-7$</div><div class="opt-item correct"><strong>B.</strong> $-5$</div><div class="opt-item"><strong>C.</strong> $5$</div><div class="opt-item"><strong>D.</strong> $7$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Đặt $I = \int_{-1}^{2} f(x)\,\mathrm{d}x$ và $J = \int_{-1}^{2} g(x)\,\mathrm{d}x$. Ta có hệ:<br> $$\begin{cases} I + J = 2 \\ 2I - 3J = 29 \end{cases} \Leftrightarrow \begin{cases} I = 7 \\ J = -5 \end{cases}.$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Cho hàm số $y = f(x)$ có đồ thị như hình dưới và diện tích hai phần $A$, $B$ lần lượt bằng $14$ và $2$.<br> Tính tích phân $\int_{-2}^1 f(x)\,\mathrm{d}x$.</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $12$</div><div class="opt-item"><strong>B.</strong> $-12$</div><div class="opt-item"><strong>C.</strong> $-16$</div><div class="opt-item"><strong>D.</strong> $16$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Dựa vào đồ thị, phần $A$ nằm phía trên trục $Ox$ và phần $B$ nằm phía dưới trục $Ox$.<br>Do đó $\int_{-2}^1 f(x)\,\mathrm{d}x = \int_{-2}^0 f(x)\,\mathrm{d}x + \int_0^1 f(x)\,\mathrm{d}x = S_A - S_B = 14 - 2 = 12$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Hình phẳng giới hạn bởi đồ thị hàm số $y = 3^x$, trục hoành và hai đường thẳng $x = 0$, $x = 5$ quay quanh trục $Ox$ tạo thành khối tròn xoay có thể tích bằng</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\int_0^{5} 3^{2x}\,\mathrm{d}x$</div><div class="opt-item"><strong>B.</strong> $\int_0^{5} |3^x|\,\mathrm{d}x$</div><div class="opt-item"><strong>C.</strong> $\pi \int_0^{5} 3^x\,\mathrm{d}x$</div><div class="opt-item correct"><strong>D.</strong> $\pi \int_0^{5} 3^{2x}\,\mathrm{d}x$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $V = \pi \int_0^{5} (3^x)^2\,\mathrm{d}x = \pi \int_0^{5} 3^{2x}\,\mathrm{d}x$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 5</span><span class="q-ans-pill">Đáp án: C</span></div>
+              <div class="q-stem">Cho hình phẳng $(H)$ giới hạn bởi đồ thị hàm số $y = x^2 - 4x$, trục hoành, trục tung và đường thẳng $x = 6$. Diện tích của hình phẳng $(H)$ được tính bằng công thức nào dưới đây?</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $S = \int_0^{6} (-x^2 + 4x)\,\mathrm{d}x$</div><div class="opt-item"><strong>B.</strong> $S = \int_{4}^{6} |x^2 - 4x|\,\mathrm{d}x$</div><div class="opt-item correct"><strong>C.</strong> $S = \int_0^{6} |x^2 - 4x|\,\mathrm{d}x$</div><div class="opt-item"><strong>D.</strong> $S = \int_{4}^{6} (x^2 - 4x)\,\mathrm{d}x$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Hình phẳng $(H)$ giới hạn bởi $y = x^2 - 4x$, $y = 0$, $x = 0$, $x = 6$ nên $S = \int_0^{6} |x^2 - 4x|\,\mathrm{d}x$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 6</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Cho hàm số $f(x) = 7x^{6}$, khẳng định nào dưới đây đúng?</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $\int f(x)\,\mathrm{d}x = x^{7} + C$</div><div class="opt-item"><strong>B.</strong> $\int f(x)\,\mathrm{d}x = \dfrac{1}{6}x^{7} + C$</div><div class="opt-item"><strong>C.</strong> $\int f(x)\,\mathrm{d}x = x^{6} + C$</div><div class="opt-item"><strong>D.</strong> $\int f(x)\,\mathrm{d}x = \dfrac{1}{7}x^{7} + C$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $\int 7x^{6}\,\mathrm{d}x = 7 \cdot \dfrac{x^{7}}{7} + C = x^{7} + C$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 7</span><span class="q-ans-pill">Đáp án: C</span></div>
+              <div class="q-stem">Cho $\int_{-1}^{2} f(x)\,\mathrm{d}x = 1$ và $\int_{-1}^{2} g(x)\,\mathrm{d}x = -1$. Tính $I = \int_{-1}^{2} [x + 3f(x) - 2g(x)]\,\mathrm{d}x$.</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $I = \dfrac{9}{2}$</div><div class="opt-item"><strong>B.</strong> $I = \dfrac{19}{2}$</div><div class="opt-item correct"><strong>C.</strong> $I = \dfrac{13}{2}$</div><div class="opt-item"><strong>D.</strong> $I = \dfrac{5}{2}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $I = \int_{-1}^{2} x\,\mathrm{d}x + 3\int_{-1}^{2} f(x)\,\mathrm{d}x - 2\int_{-1}^{2} g(x)\,\mathrm{d}x = \dfrac{3}{2} + 3\cdot 1 - 2\cdot(-1) = \dfrac{13}{2}$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 8</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Biết $F(x) = x^{2}$ là một nguyên hàm của hàm số $f(x)$ trên $\mathbb{R}$. Tích phân $\int_{1}^{2} [2 + f(x)]\,\mathrm{d}x$ có giá trị bằng</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $7$</div><div class="opt-item"><strong>B.</strong> $11$</div><div class="opt-item"><strong>C.</strong> $3$</div><div class="opt-item correct"><strong>D.</strong> $5$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $\int_{1}^{2} [2 + f(x)]\,\mathrm{d}x = \left(2x + F(x)\right)\Big|_{1}^{2} = \left(2x + x^{2}\right)\Big|_{1}^{2} = 5$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 9</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Nguyên hàm của hàm số $f(x) = 2\cos^2\dfrac{x}{2}$ là</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $x - \sin x + C$</div><div class="opt-item correct"><strong>B.</strong> $x + \sin x + C$</div><div class="opt-item"><strong>C.</strong> $4\cos\dfrac{x}{2} + C$</div><div class="opt-item"><strong>D.</strong> $\dfrac{2}{3}\cos^3\dfrac{x}{2} + C$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $2\cos^2\dfrac{x}{2} = 1 + \cos x \Rightarrow \int (1 + \cos x)\,\mathrm{d}x = x + \sin x + C$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 10</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Cho hình phẳng $(H)$ giới hạn bởi đồ thị $y = 2x - x^2$, trục hoành và hai đường thẳng $x = 0$, $x = 2$. Tính thể tích $V$ của khối tròn xoay sinh ra khi cho $(H)$ quay quanh trục $Ox$.</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $V = \dfrac{32\pi}{15}$</div><div class="opt-item"><strong>B.</strong> $V = \dfrac{16}{15}$</div><div class="opt-item"><strong>C.</strong> $V = \pi^2 \int_0^{2} (2x - x^2)^2\,\mathrm{d}x$</div><div class="opt-item correct"><strong>D.</strong> $V = \dfrac{16\pi}{15}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $V = \pi \int_0^{2} (2x - x^2)^2\,\mathrm{d}x = \dfrac{16\pi}{15}$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 11</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Cho $\int_{1}^{2} [2f(x) - 2x]\,\mathrm{d}x = 7$. Khi đó $\int_{1}^{2} f(x)\,\mathrm{d}x$ bằng</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $7$</div><div class="opt-item correct"><strong>B.</strong> $5$</div><div class="opt-item"><strong>C.</strong> $-5$</div><div class="opt-item"><strong>D.</strong> $-7$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $2\int_1^2 f(x)\,\mathrm{d}x - \int_1^2 2x\,\mathrm{d}x = 7 \Leftrightarrow 2\int_1^2 f(x)\,\mathrm{d}x - 3 = 7 \Leftrightarrow \int_1^2 f(x)\,\mathrm{d}x = 5$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 12</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Cho hàm số $f(x)$ liên tục và có đạo hàm trên $\mathbb{R}$ thỏa mãn $f(2) = 17$ và $\int_0^{2} f'(x)\,\mathrm{d}x = 12$. Giá trị của $f(0)$ bằng</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $-29$</div><div class="opt-item"><strong>B.</strong> $-5$</div><div class="opt-item"><strong>C.</strong> $29$</div><div class="opt-item correct"><strong>D.</strong> $5$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $\int_0^{2} f'(x)\,\mathrm{d}x = f(2) - f(0) \Leftrightarrow 12 = 17 - f(0) \Rightarrow f(0) = 17 - 12 = 5$.</div></details>
+            </article><h2 class="part-title" id="phan-2">Phần II. Trắc nghiệm đúng sai</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp án: SSĐĐ</span></div>
+              <div class="q-stem">Cho hàm số $f(x) = (-5x - 5)(x - 4)$. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item wrong-tf"><strong>a)</strong> <span class="badge-false">SAI</span> Biết $F(x) = \int f(x)\,\mathrm{d}x$ và $F(4) = 5$. Giá trị của $F(0)$ là $- \dfrac{274}{3}$</div><div class="opt-item wrong-tf"><strong>b)</strong> <span class="badge-false">SAI</span> Nguyên hàm của hàm số $y = f(x)$ là $F(x) = -\dfrac{5}{3}x^3 + 15x^2 + 20x + C$</div><div class="opt-item correct"><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Giá trị của tích phân $\int\limits_0^{5} f(x)\,\mathrm{d}x$ là $\dfrac{475}{6}$</div><div class="opt-item correct"><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Diện tích hình phẳng giới hạn bởi $y = f(x)$, trục hoành $y = 0$ được tính theo công thức $S = \int\limits_{-1}^{4} \left|-5x^2 + 15x + 20\right|\,\mathrm{d}x$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-false">SAI</span> Ta có $F(x) = -\dfrac{5}{3}x^3 + \dfrac{15}{2}x^2 + 20x + C$, suy ra $F(0) = C$.<br> Theo giả thiết $F(4) = 5$ nên $\dfrac{280}{3} + C = 5 \Leftrightarrow C = - \dfrac{265}{3}$.<br> Vậy $F(0) = - \dfrac{265}{3}$.</li><li><strong>b)</strong> <span class="badge-false">SAI</span> Ta có $f(x) = (-5x - 5)(x - 4) = -5x^2 + 15x + 20$.<br> Vậy $F(x) = \int f(x)\,\mathrm{d}x = \int \left(-5x^2 + 15x + 20\right)\,\mathrm{d}x = -\dfrac{5}{3}x^3 + \dfrac{15}{2}x^2 + 20x + C$.</li><li><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Ta có $f(x) = -5x^2 + 15x + 20$.<br> $$\int\limits_0^{5} f(x)\,\mathrm{d}x = \left.\left(-\dfrac{5}{3}x^3 + \dfrac{15}{2}x^2 + 20x\right)\right|_0^{5} = \dfrac{475}{6}.$$</li><li><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Phương trình hoành độ giao điểm: $(-5x - 5)(x - 4) = 0 \Leftrightarrow \hoac{&x = -1\\&x = 4}$.<br> Diện tích hình phẳng là: $$S = \int\limits_{-1}^{4} \left|-5x^2 + 15x + 20\right|\,\mathrm{d}x.$$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp án: SSĐS</span></div>
+              <div class="q-stem">Cho hàm số $F(x) = -4x^3 + 3x^2 + 9x + 9$, biết $F(x)$ là nguyên hàm của hàm số $f(x)$, gọi $V$ là thể tích của khối tròn xoay được giới hạn bởi $y=f(x),x=1,x=5$ khi quay quanh $Ox$. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item wrong-tf"><strong>a)</strong> <span class="badge-false">SAI</span> $\int_{-1}^{4} f(x) \mathrm{d}x =   -168$</div><div class="opt-item wrong-tf"><strong>b)</strong> <span class="badge-false">SAI</span> $f(x)   = -4x^4 + 3x^3 + 9x^2 + 9x + C$</div><div class="opt-item correct"><strong>c)</strong> <span class="badge-true">ĐÚNG</span> $\int_{-2}^{5} F(x) \mathrm{d}x =  - \dfrac{637}{2}$</div><div class="opt-item wrong-tf"><strong>d)</strong> <span class="badge-false">SAI</span> $V=\dfrac{23104}{5}\pi$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-false">SAI</span> $\int_{-1}^{4} f(x) \mathrm{d}x = \int_{-1}^{4} \left(-12x^2 + 6x + 9  \right) \mathrm{d}x = -170$</li><li><strong>b)</strong> <span class="badge-false">SAI</span> Ta có: $F(x)=\int f(x) \mathrm{d}x \Rightarrow f(x) = F'(x) = \left(-4x^3+3x^2+9x+9  \right)'=
+-12x^2+6x+9$</li><li><strong>c)</strong> <span class="badge-true">ĐÚNG</span> $\int_{-2}^{5} F(x) \mathrm{d}x =\int_{-2}^{5} \left(-4x^3 + 3x^2 + 9x + 9   \right) \mathrm{d}x = - \dfrac{637}{2}$</li><li><strong>d)</strong> <span class="badge-false">SAI</span> $V=\pi\int_{1}^{5} f^2(x) \mathrm{d}x=\pi \int_{1}^{5} \left(-12x^2 + 6x + 9 \right)^2 \mathrm{d}x = \dfrac{308436}{5}\pi$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp án: ĐSSĐ</span></div>
+              <div class="q-stem">Cho hàm số $f(x)= x^2 + 2x - 3$ và $F(x) = \int f(x) \mathrm{d}x$. Gọi $S$ là diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=f(x)$ và trục hoành. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> $S=  \int\limits_{-3}^1 \left|x^2 + 2x - 3\right|\mathrm{d}x$</div><div class="opt-item wrong-tf"><strong>b)</strong> <span class="badge-false">SAI</span> $\int\limits_{-1}^{1} f(x)\mathrm{d}x =  - \dfrac{10}{3}$</div><div class="opt-item wrong-tf"><strong>c)</strong> <span class="badge-false">SAI</span> $S = \dfrac{29}{3}$</div><div class="opt-item correct"><strong>d)</strong> <span class="badge-true">ĐÚNG</span> $F(9) = -8\Rightarrow F(3) =    -296$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Phương trình hoành độ giao điểm của $y=f(x)$ và trục hoành. Ta được $x^2 + 2x - 3 = 0 \Leftrightarrow \hoac{&x=-3\\&x=1 }$ <br> Vậy $S= \int\limits_{-3}^{1} \left|x^2 + 2x - 3\right|\mathrm{d}x$</li><li><strong>b)</strong> <span class="badge-false">SAI</span> $\int\limits_{-1}^{1} f(x)\mathrm{d}x =\int\limits_{-1}^{1}\left(x^2 + 2x - 3 \right)\mathrm{d}x =- \dfrac{16}{3}$</li><li><strong>c)</strong> <span class="badge-false">SAI</span> Phương trình hoành độ giao điểm của $y=f(x)$ và $y=0$. Ta được $x^2 + 2x - 3 = 0 \Leftrightarrow \hoac{&x=-3\\&x=1 }$ <br> Vậy $S= \int\limits_{-3}^1 \left|x^2 + 2x - 3\right|\mathrm{d}x = \dfrac{32}{3}$</li><li><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $F(x) = \int f(x) \mathrm{d}x =  \int \left(x^2 + 2x - 3 \right) \mathrm{d}x = \dfrac{1}{3}x^3 + x^2 - 3x + C$ <br> Ta có: $F(9) = -8 \Leftrightarrow \dfrac{1}{3}.9^3 + 1.9^2 - 3.9 + C = -8 \Leftrightarrow C = -305$ <br> Vậy $F(x) = \dfrac{1}{3}x^3 + x^2 - 3x - 305 \Rightarrow F(3) = -296$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp án: SSĐS</span></div>
+              <div class="q-stem">Một công ty $A$ sở hữu một khu khai thác dầu, bắt đầu khai thác tại thời điểm $t = 0$. Dựa trên ước tính trữ lượng dầu, giả sử tốc độ khai thác dự kiến được cho bởi $Q'(t) = 3t^2(40 - t)^2$, $0 \le t \le 40$, trong đó $Q$ được đo bằng triệu thùng, $t$ tính theo năm.</div>
+              
+              <div class="opts-tf"><div class="opt-item wrong-tf"><strong>a)</strong> <span class="badge-false">SAI</span> $Q''(t) = 6t(40 - t)(40 + 2t)$</div><div class="opt-item wrong-tf"><strong>b)</strong> <span class="badge-false">SAI</span> $Q(t) = 2400t^3 - 60t^4 + \dfrac{3}{5}t^5$</div><div class="opt-item correct"><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Tại thời điểm $t = 20$ năm thì tốc độ khai thác lớn nhất</div><div class="opt-item wrong-tf"><strong>d)</strong> <span class="badge-false">SAI</span> Lượng dầu được khai thác trong $30$ năm đầu tiên là $Q(30) = 9680000$ thùng</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">\begin{itemize} \item $Q''(t) = 6t(40 - t)(40 - 2t)$. (Ý a <strong>Sai</strong>) \item Hệ số của $t^3$ là $\dfrac{4800}{3} = 1600$, không phải $2400$. (Ý b <strong>Sai</strong>) \item $Q''(t) = 0$ tại $t = 20 \in (0;40)$ và đổi dấu từ dương sang âm nên đạt cực đại tại $t = 20$. (Ý c <strong>Đúng</strong>) \item $Q(30) = 9180000$ thùng. (Ý d <strong>Sai</strong>) \end{itemize}</div></details>
+            </article><h2 class="part-title" id="phan-3">Phần III. Trắc nghiệm trả lời ngắn</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp số: $15$</span></div>
+              <div class="q-stem">Biết rằng hàm số $F(x)$ là một nguyên hàm của hàm số $f(x) = 2x + 2$ trên $\mathbb{R}$ và $F(1) = 10$. Tính giá trị của $F(2)$.</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Họ nguyên hàm của hàm số $f(x) = 2x + 2$ là: <br> $F(x) = \displaystyle\int (2x + 2)\,\mathrm{d}x = x^2 + 2x + C$. <br> Vì $F(1) = 10 \implies 1^2 + 2(1) + C = 10 \implies C = 7$. <br> Do đó $F(x) = x^2 + 2x + 7$. <br> Vậy $F(2) = 2^2 + 2(2) + 7 = 15$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp số: $18$</span></div>
+              <div class="q-stem">Cho hai hàm số $f(x)$ và $g(x)$ liên tục trên $[0; 2]$. Biết rằng $\displaystyle\int_{0}^{2} f(x)\,\mathrm{d}x = 3$ và $\displaystyle\int_{0}^{2} g(x)\,\mathrm{d}x = 4$. Tính giá trị của tích phân $J = \displaystyle\int_{0}^{2} [2f(x) + 3g(x)]\,\mathrm{d}x$.</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Áp dụng tính chất tuyến tính của tích phân: <br> $J = \displaystyle\int_{0}^{2} [2f(x) + 3g(x)]\,\mathrm{d}x = 2\displaystyle\int_{0}^{2} f(x)\,\mathrm{d}x + 3\displaystyle\int_{0}^{2} g(x)\,\mathrm{d}x$ <br> $= 2(3) + 3(4) = 18$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp số: $-4$</span></div>
+              <div class="q-stem">Tính giá trị của tích phân $I = \displaystyle\int_{0}^{2} (3x^2 - 6x)\,\mathrm{d}x$.</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: <br> $I = \displaystyle\int_{0}^{2} (3x^2 - 6x)\,\mathrm{d}x = \left.\left(x^3 - 3x^2\right)\right|_{0}^{2} = (2^3 - 3 \cdot 2^2) - 0 = 8 - 12 = -4$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp số: $8$</span></div>
+              <div class="q-stem">Cho hình phẳng $(H)$ giới hạn bởi đồ thị hàm số $y = \sqrt{x}$, trục hoành $Ox$ và đường thẳng $x = 4$. Khi quay hình phẳng $(H)$ xung quanh trục $Ox$, ta được khối tròn xoay có thể tích là $V = k\pi$. Tính giá trị của $k$.</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Thể tích khối tròn xoay tạo thành khi quay $(H)$ quanh trục hoành $Ox$ là: <br> $V = \pi \displaystyle\int_{0}^{4} (\sqrt{x})^2\,\mathrm{d}x = \pi \displaystyle\int_{0}^{4} x\,\mathrm{d}x = \pi \left.\left(\dfrac{x^2}{2}\right)\right|_{0}^{4} = \dfrac{4^2}{2}\pi = 8\pi$. <br> Vậy $k = 8$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 5</span><span class="q-ans-pill">Đáp số: $150$</span></div>
+              <div class="q-stem">Một chiếc ca nô xuất phát từ trạng thái đứng yên tại bến ($v(0) = 0$) và tăng tốc với vận tốc tính theo thời gian là $v(t) = 0{,}3t^2 + t\text{ (m/s)}$ (với $t$ tính bằng giây). Tính quãng đường ca nô đi được trong $10$ giây đầu tiên (đơn vị mét).</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Quãng đường ca nô đi được trong $10$ giây đầu tiên là: <br> $s = \displaystyle\int_{0}^{10} (0{,}3t^2 + t)\,\mathrm{d}t = \left.\left(0{,}1t^3 + 0{,}5t^2\right)\right|_{0}^{10} = 0{,}1(10^3) + 0{,}5(10^2) = 100 + 50 = 150\text{ (m)}$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 6</span><span class="q-ans-pill">Đáp số: $650$</span></div>
+              <div class="q-stem">Một khinh khí cầu thay đổi vận tốc lên cao $v(t)$ theo biểu đồ bên. Nó khởi hành ở độ cao $450$ (mét) so với mực nước biển. Hỏi sau $200$ (giây), khinh khí cầu ở độ cao bao nhiêu mét so với mực nước biển?</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Độ cao của khinh khí cầu sau $200$ giây là $h(200) = h(0) + \int_0^{200} v(t)\,\mathrm{d}t$.<br>Ta có $\int_0^{50} v(t)\,\mathrm{d}t = 50 \cdot 4 = 200$; $\int_{50}^{100} v(t)\,\mathrm{d}t = \dfrac{1}{2} \cdot 50 \cdot 4 = 100$; $\int_{100}^{200} v(t)\,\mathrm{d}t = -\dfrac{1}{2} \cdot 100 \cdot 2 = -100$.<br>Vậy $h(200) = 450 + 200 + 100 + (-100) = 650$ (mét).</div></details>
+            </article>
+    <footer>TÍCH PHÂN • Mã đề 2002</footer>
+  </main>
+  <script>
+    function toggleAll(s) { document.querySelectorAll('details.sol-box').forEach(d => d.open = s); }
+  </script>
+</body>
+</html>
