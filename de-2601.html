@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lời giải chi tiết — XS CÓ ĐIỀU KIỆN — Mã đề 2601</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        macros: {
+          heva: ['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.', 1],
+          hoac: ['\\left[\\begin{aligned}#1\\end{aligned}\\right.', 1],
+          vec: ['\\overrightarrow{#1}', 1],
+          vt: ['\\overrightarrow{#1}', 1]
+        }
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#0f766e; --accent-soft:#ccfbf1; --accent-bg:#f0fdfa; --border:#e2e8f0; --true-bg:#dcfce7; --true-ink:#166534; --false-bg:#fee2e2; --false-ink:#991b1b; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    .topbar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:12px 16px; }
+    .topbar-inner { max-width:920px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .code-pill { background:#0f172a; color:#fff; font-weight:700; font-size:.85rem; padding:4px 10px; border-radius:999px; }
+    .title-main { font-weight:800; font-size:1.03rem; }
+    .nav-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .nav-btn, .switch-link { border:1px solid var(--border); background:#fff; color:var(--ink); border-radius:8px; padding:6px 11px; font-size:.84rem; font-weight:600; cursor:pointer; text-decoration:none; }
+    .nav-btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .container { max-width:920px; margin:18px auto 48px; padding:0 14px; }
+    .quick-key { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:20px; }
+    .quick-key h2 { margin:0 0 10px; font-size:1rem; color:var(--accent); }
+    .key-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:8px; margin-bottom:10px; }
+    .key-chip { background:#f1f5f9; border-radius:8px; padding:5px 8px; font-size:.86rem; text-align:center; font-weight:600; }
+    .key-chip span { color:var(--accent); font-weight:800; }
+    .part-title { margin:26px 0 12px; padding:10px 14px; background:linear-gradient(90deg,#0f766e,#115e59); color:#fff; border-radius:10px; font-size:1.02rem; font-weight:700; }
+    .q-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+    .q-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+    .q-num { font-weight:800; color:var(--accent); font-size:.98rem; }
+    .q-ans-pill { background:var(--accent-soft); color:#115e59; font-weight:700; font-size:.82rem; padding:3px 10px; border-radius:999px; }
+    .q-stem { margin-bottom:10px; overflow-x:auto; }
+    .graph-box { margin:12px auto; max-width:380px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:6px; }
+    .graph-svg { width:100%; height:auto; display:block; }
+    .graph-note { margin:8px 0; padding:6px 10px; background:#f1f5f9; border-radius:8px; font-size:.85rem; color:var(--muted); }
+    .opts-mc, .opts-tf { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:10px 0 12px; }
+    .opt-item { border:1px solid var(--border); border-radius:9px; padding:7px 10px; background:#f8fafc; font-size:.94rem; overflow-x:auto; }
+    .opt-item.correct { background:var(--true-bg); border-color:#86efac; color:var(--true-ink); font-weight:600; }
+    .opt-item.wrong-tf { background:#fffafa; border-color:#fecaca; }
+    .badge-true, .badge-false { display:inline-block; font-size:.72rem; font-weight:800; padding:1px 6px; border-radius:5px; margin-right:4px; }
+    .badge-true { background:var(--true-bg); color:var(--true-ink); }
+    .badge-false { background:var(--false-bg); color:var(--false-ink); }
+    details.sol-box { margin-top:10px; background:var(--accent-bg); border:1px solid #99f6e4; border-radius:10px; padding:8px 12px; }
+    details.sol-box summary { cursor:pointer; font-weight:700; color:var(--accent); list-style:none; }
+    .sol-body { margin-top:8px; padding-top:8px; border-top:1px dashed #5eead4; font-size:.95rem; overflow-x:auto; }
+    .sol-tf-list { margin:4px 0; padding-left:18px; }
+    .sol-tf-list li { margin-bottom:6px; }
+    .pdf-download-card { margin-top:26px; background:linear-gradient(135deg,#f0fdfa,#eff6ff); border:1.5px solid #5eead4; border-radius:16px; padding:18px 20px; text-align:center; }
+    .pdf-badge { display:inline-block; background:#0f766e; color:#fff; font-size:.74rem; font-weight:800; letter-spacing:.04em; padding:3px 10px; border-radius:999px; margin-bottom:8px; }
+    .pdf-download-card h3 { margin:0 0 6px; font-size:1.05rem; color:#0f172a; }
+    .pdf-download-card p { margin:0 0 14px; font-size:.9rem; color:#475569; }
+    .pdf-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    .pdf-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 18px; border-radius:10px; font-weight:700; font-size:.92rem; text-decoration:none; }
+    .pdf-btn.primary { background:#0f766e; color:#fff; }
+    .pdf-btn.primary:hover { background:#115e59; }
+    .pdf-btn.secondary { background:#fff; color:#0f766e; border:1.5px solid #0f766e; }
+    .pdf-btn.secondary:hover { background:#f0fdfa; }
+    footer { text-align:center; color:var(--muted); font-size:.84rem; margin-top:28px; }
+    @media (max-width:600px) { .opts-mc,.opts-tf { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="code-pill">MÃ ĐỀ 2601</span>
+        <span class="title-main">ĐÁP ÁN &amp; LỜI GIẢI — XS CÓ ĐIỀU KIỆN</span>
+      </div>
+      <div class="nav-actions">
+        <a class="switch-link" href="index.html">Tất cả mã đề</a>
+        <button class="nav-btn primary" type="button" onclick="toggleAll(true)">Mở tất cả lời giải</button>
+        <button class="nav-btn" type="button" onclick="toggleAll(false)">Thu gọn</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="quick-key">
+      <h2>Bảng đáp án nhanh — Mã đề 2601</h2>
+      <div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần I. Trắc nghiệm nhiều phương án lựa chọn</div><div class="key-grid"><div class="key-chip">Câu 1: <span>B</span></div><div class="key-chip">Câu 2: <span>D</span></div><div class="key-chip">Câu 3: <span>B</span></div><div class="key-chip">Câu 4: <span>A</span></div><div class="key-chip">Câu 5: <span>D</span></div><div class="key-chip">Câu 6: <span>B</span></div><div class="key-chip">Câu 7: <span>C</span></div><div class="key-chip">Câu 8: <span>C</span></div><div class="key-chip">Câu 9: <span>B</span></div><div class="key-chip">Câu 10: <span>A</span></div><div class="key-chip">Câu 11: <span>C</span></div><div class="key-chip">Câu 12: <span>D</span></div></div><div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần II. Trắc nghiệm đúng sai</div><div class="key-grid"><div class="key-chip">Câu 1: <span>ĐĐĐS</span></div><div class="key-chip">Câu 2: <span>SĐĐS</span></div><div class="key-chip">Câu 3: <span>SSĐS</span></div><div class="key-chip">Câu 4: <span>ĐĐSĐ</span></div></div><div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần III. Trắc nghiệm trả lời ngắn</div><div class="key-grid"><div class="key-chip">Câu 1: <span>$104$</span></div><div class="key-chip">Câu 2: <span>$0{,}53$</span></div><div class="key-chip">Câu 3: <span>$0{,}59$</span></div><div class="key-chip">Câu 4: <span>$0{,}43$</span></div><div class="key-chip">Câu 5: <span>$0{,}69$</span></div><div class="key-chip">Câu 6: <span>$37$</span></div></div>
+    </section>
+    <h2 class="part-title" id="phan-1">Phần I. Trắc nghiệm nhiều phương án lựa chọn</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Cho hai biến cố $A$ và $B$ có $P(A) = 0,8$; $P(B) = 0,6$ và $P(AB) = 0,2$. Xác suất $P(A|B)$ bằng</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{1}{4}$</div><div class="opt-item correct"><strong>B.</strong> $\dfrac{1}{3}$</div><div class="opt-item"><strong>C.</strong> $3$</div><div class="opt-item"><strong>D.</strong> $4$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $P(A|B) = \dfrac{P(AB)}{P(B)} = \dfrac{0,2}{0,6} = \dfrac{1}{3}$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Cho $P(A) = \dfrac{6}{7}$, $P(B | A) =\dfrac{7}{8}$. Giá trị của $P(AB)$ là</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{48}{49}$</div><div class="opt-item"><strong>B.</strong> $\dfrac{1}{4}$</div><div class="opt-item"><strong>C.</strong> $\dfrac{1}{49}$</div><div class="opt-item correct"><strong>D.</strong> $\dfrac{3}{4}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $$P(AB) = P(A).P(B | A) = \dfrac{6}{7} \times \dfrac{7}{8} =  \dfrac{3}{4}$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Một đội văn nghệ gồm $4$ bạn nam và $9$ bạn nữ. Chọn ra ngẫu nhiên 2 bạn để biểu diễn một tiết mục. Gọi $A$ là biến cố: &quot;Có ít nhất một bạn nam trong 2 bạn được chọn&quot;, $B$ là biến cố: &quot;Hai bạn được chọn có cùng giới tính&quot;. Xác suất $P(A|B)$ bằng:</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{17}{28}$</div><div class="opt-item correct"><strong>B.</strong> $\dfrac{1}{7}$</div><div class="opt-item"><strong>C.</strong> $\dfrac{6}{7}$</div><div class="opt-item"><strong>D.</strong> $\dfrac{5}{14}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Công thức tính xác suất có điều kiện : $P(A|B) = \dfrac{P(A \cap B)}{P(B)}$ <br> Ta đi tìm $P(B)$:<br> Chọn ngẫu nhiên 2 bạn trong $13 \Rightarrow C_{13}^2 = 78$ <br> Chọn hai bạn cùng giới tính (2 nam hoặc 2 nữ): $C_4^2 + C_9^2 = 6 + 36 = 42$ <br> Vậy xác suất của biến cố $B$ là $P(B)=\dfrac{42}{78} = \dfrac{7}{13}$ <br> Biến cố $A \cap B$ là chọn 2 bạn cùng giới tính và có ít nhất một bạn nam, tức là chọn 2 bạn nam $P(A \cap B) = \dfrac{C_4^2}{C_{13}^2} = \dfrac{1}{13}$ <br> Vậy $P(A|B) = \dfrac{P(A \cap B)}{P(B)} = \dfrac{\dfrac{1}{13}}{\dfrac{7}{13}} = \dfrac{1}{7}$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Cho hai biến cố $A$ và $B$ có $P(A) = 0,4$; $P(B) = 0,7$ và $P(A\cup B) = 0,8$. Xác suất của $A$ với điều kiện $B$</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $\dfrac{3}{7}$</div><div class="opt-item"><strong>B.</strong> $\dfrac{37}{70}$</div><div class="opt-item"><strong>C.</strong> $\dfrac{22}{35}$</div><div class="opt-item"><strong>D.</strong> $\dfrac{4}{7}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $P(A\cup B) =  P(A) + P(B) - P(AB)$ <br> $\Leftrightarrow 0,8 = 0,4 + 0,7 - P(AB) \Leftrightarrow P(AB) = (0,4 + 0,7) - 0,8 = 0.3$ <br> Tính $P(A|B) = \dfrac{P(AB)}{P(B)} = \dfrac{0.3}{0.7} = \dfrac{3}{7}$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 5</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Cho hai biến cố $A, B$ có xác suất $P(A) = 0.3$, $P(B) = 0.19$, $P(A|B) = 0.6$. Tính xác suất $P(B|A)$</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{443}{500}$</div><div class="opt-item"><strong>B.</strong> $\dfrac{57}{500}$</div><div class="opt-item"><strong>C.</strong> $\dfrac{31}{50}$</div><div class="opt-item correct"><strong>D.</strong> $\dfrac{19}{50}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Xác suất có điều kiện: $P(A|B) = \dfrac{P(AB)}{P(B)} \Rightarrow P(AB) = P(B).P(A|B) = 0.19\times 0.6 = 0.11399999999999999$ <br> Ta có: $P(B|A) = \dfrac{P(AB)}{P(A)} = \dfrac{ 0.11399999999999999 }{ 0.3 } = \dfrac{19}{50}$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 6</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Một nhóm $43$ học sinh có $17$ bạn biết chơi cầu lông mà không biết chơi bóng đá và $22$ bạn biết chơi bóng đá mà không biết chơi cầu lông. Biết rằng mỗi học sinh trong nhóm này biết chơi bóng đá hoặc cầu lông. Chọn ngẫu nhiên một học sinh trong nhóm. Tính xác suất học sinh này biết chơi bóng đá, biết rằng bạn ấy biết chơi cầu lông.</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{4}{17}$</div><div class="opt-item correct"><strong>B.</strong> $\dfrac{4}{21}$</div><div class="opt-item"><strong>C.</strong> $\dfrac{13}{17}$</div><div class="opt-item"><strong>D.</strong> $\dfrac{17}{21}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Gọi $A$ là biến cố &quot;học sinh được chọn biết chơi bóng đá&quot;<br> Gọi $B$ là biến cố &quot;học sinh được chọn biết chơi cầu lông&quot;<br> Số học sinh chỉ biết chơi bóng đá là : $22$ học sinh<br> Số học sinh chỉ biết chơi cầu lông là $17$ học sinh <br> Số học sinh biết chơi cả hai môn là $43-(17 + 22)=4$ học sinh<br> Vậy số học sinh biết chơi cầu lông là $17 + 4 = 21$ học sinh $\Rightarrow P(B) = \dfrac{21}{43}$ <br> Ta có: $A\cap B$ là biến cố học sinh biết chơi cả hai môn $\Rightarrow P(A \cap B) = \dfrac{4}{43}$ <br> Ta có: $A|B$ là biến cố học sinh biết chơi bóng đá, với điều kiện biết chơi cầu lông<br> Xác suất có điều kiện: $P(A|B) = \dfrac{P(A\cap B)}{P(B)} = \dfrac{ \dfrac{4}{43} }{\dfrac{21}{43} } =\dfrac{4}{21}$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 7</span><span class="q-ans-pill">Đáp án: C</span></div>
+              <div class="q-stem">Một công ty đấu thầu 2 dự án. Khả năng thắng thầu của các dự án I và II lần lượt là $0.7$ và $0.6$. Khả năng thắng thầu của hai dự án là $0.2$. Gọi $A, B$ lần lượt là biến cố thắng thầu dự án I và II. Biết công ty thắng thầu dự án I, tìm xác suất công ty thắng thầu dự án II.</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{1}{3}$</div><div class="opt-item"><strong>B.</strong> $\dfrac{2}{3}$</div><div class="opt-item correct"><strong>C.</strong> $\dfrac{2}{7}$</div><div class="opt-item"><strong>D.</strong> $\dfrac{5}{7}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">$A$ là biến cố thắng thầu dự án I $\Rightarrow P(A) = 0.7$ <br> $B$ là biến cố thắng thầu dự án II $\Rightarrow P(B) = 0.6$ <br> $A\cap B$ là biến cố thắng hai dự án I và II $\Rightarrow P(A\cap B) = 0.2$ <br> Vậy $B|A$ là biến cố thắng dự án II với điều kiện thắng dự án I<br> Ta có: $P(B|A) = \dfrac{ P(A\cap B) }{P(A)}   = \dfrac{ 0.2 }{ 0.7 } =\dfrac{2}{7}$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 8</span><span class="q-ans-pill">Đáp án: C</span></div>
+              <div class="q-stem">Một sinh viên làm 2 bài tập kế tiếp. Xác suất làm đúng bài thứ nhất là 0.7. Nếu làm đúng bài thứ nhất thì khả năng làm đúng bài thứ hai là 0.8, nhưng nếu làm sai bài thứ nhất thì khả năng làm đúng bài thứ hai là 0.3. Tính xác suất sinh viên làm ít nhất một bài.</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $0.77$</div><div class="opt-item"><strong>B.</strong> $0.81$</div><div class="opt-item correct"><strong>C.</strong> $0.79$</div><div class="opt-item"><strong>D.</strong> $0.75$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">$A$ là &quot;biến cố làm đúng bài thứ nhất&quot; $\Rightarrow P(A) = 0.7$ <br> $\Rightarrow$ Xác suất không làm đúng bài thứ nhất là $P(\overline{A}) = 1 - P(A) = 1 - 0.7 = 0.3$ <br> $B$ là &quot;biến cố làm đúng bài thứ hai&quot; <br> $\Rightarrow$ Xác suất làm đúng bài thứ hai sau khi làm đúng bài thứ nhất là $P(B|A) = 0.8$ <br> $\Rightarrow$ Xác suất làm đúng bài thứ hai sau khi làm sai bài thứ nhất là $P(B|\overline{A}) = 0.3$ <br> $\Rightarrow$ Xác suất làm sai bài thứ hai sau khi làm sai bài thứ nhất là $P(\overline{B}|\overline{A}) = 0.7$ <br> Vậy $\overline{A} \cap \overline{B}$ là biến cố làm sai hai bài. Vậy ta có: $$P(\overline{B}|\overline{A}) = \dfrac{P(\overline{A} \cap \overline{B}) }{P(\overline{A})}
+\Rightarrow P(\overline{A} \cap \overline{B}) = P(\overline{B}|\overline{A}).P(\overline{A}) = 0.7 \times 0.3 = 0.21$$ Vậy xác suất làm sai ít nhất một bài là $P(A \cup B) = 1 - P(\overline{A} \cap \overline{B}) = 1 - 0.21 = 0.79$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 9</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Một công ty vừa ra mắt sản phẩm $X$ và tổ chức ngày trải nghiệm sản phẩm. Họ thống kê được trong $150$ người đến tham quan ngày trải nghiệm có $57$ người là nam giới và $93$ người là nữ giới. Trong số những người được thống kê này, có $71$ người mua sản phẩm $X$, gồm $15$ khách hàng nam và $56$ khách hàng nữ, còn lại là không mua sản phẩm $X$. Chọn ngẫu nhiên một người trong số $150$ người được thống kê. Tính xác suất để người này mua sản phẩm $X$, biết rằng người được chọn là nữ giới</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{37}{93}$</div><div class="opt-item correct"><strong>B.</strong> $\dfrac{56}{93}$</div><div class="opt-item"><strong>C.</strong> $\dfrac{14}{71}$</div><div class="opt-item"><strong>D.</strong> $\dfrac{57}{71}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Gọi $N$ là biến cố người được chọn là nữ $\Rightarrow P(N) = \dfrac{93}{150} = \dfrac{31}{50}$ <br> Gọi $M$ là biến cố người được chọn mua sản phẩm $X$ <br> Xác suất chọn người mua sản phẩm $X \Rightarrow P(M) = \dfrac{71}{150 } = \dfrac{71}{150}$ <br> Vậy $M \cap N$ đồng thời một người được chọn vừa là nữ vừa mua sản phẩm $X \Rightarrow P(M\cap N) = \dfrac{ 56 }{ 150  } = \dfrac{28}{75}$ <br> Vậy xác suất để người này mua sản phẩm $X$, biết rằng người được chọn là nữ giới $$P(M|N)=\dfrac{P(M \cap N)}{P(N) } = \dfrac{\dfrac{28}{75}}{\dfrac{31}{50}} = \dfrac{56}{93}$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 10</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Một hộp kín có $24$ thẻ màu đỏ và $13$ thẻ màu xanh. Lấy ngẫu nhiên lần lượt 2 thẻ, không trả lại. Xác suất để lần thứ hai lấy được thẻ màu xanh, biết rằng lần thứ nhất đã lấy được thẻ màu đỏ</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $\dfrac{13}{36}$</div><div class="opt-item"><strong>B.</strong> $\dfrac{1}{3}$</div><div class="opt-item"><strong>C.</strong> $\dfrac{23}{36}$</div><div class="opt-item"><strong>D.</strong> $\dfrac{2}{3}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Gọi $A$ là biến cố &quot;lần thứ nhất lấy được thẻ màu đỏ&quot;<br> Gọi $B$ là biến cố &quot;lần thứ hai lấy được thẻ màu xanh&quot;.<br> Do đó xác suất để lần thứ hai lấy được thẻ màu xanh, biết rằng lần thứ nhất đã lấy được thẻ màu đỏ là $P\left( B|A \right)
+	= \dfrac{13}{36}$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 11</span><span class="q-ans-pill">Đáp án: C</span></div>
+              <div class="q-stem">Lớp 12A có $49$ học sinh trong đó có $24$ học sinh nam và $25$ học sinh nữ. Trong bài kiểm tra môn Toán cả lớp có $19$ học sinh đạt điểm giỏi (trong đó có $9$ học sinh nam và $10$ học sinh nữ). Giáo viên chọn ngẫu nhiên một học sinh từ danh sách lớp. Tính xác suất để giáo viên chọn được một học sinh đạt điểm giỏi môn Toán biết học sinh đó là học sinh nam.</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{24}{49}$</div><div class="opt-item"><strong>B.</strong> $\dfrac{5}{12}$</div><div class="opt-item correct"><strong>C.</strong> $\dfrac{3}{8}$</div><div class="opt-item"><strong>D.</strong> $\dfrac{30}{49}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Gọi $A$ là biến cố &quot;Chọn được một học sinh nam&quot; $\Rightarrow P(A) = \dfrac{24}{49}$ <br> Gọi $B$ là biến cố &quot;Chọn được một học sinh đạt điểm giỏi môn Toán&quot;.<br> $\Rightarrow A\cap B$ là biến cố &quot;Chọn được một học sinh vừa là nam vừa đạt điểm giỏi&quot; $\Rightarrow P(A\cap B) = \dfrac{9}{49}$ <br> Vậy $B|A$ là biến cố chọn được một học sinh đạt điểm giỏi môn Toán khi biết học sinh đó là nam $$P(B|A) = \dfrac{P(A\cap B)}{P(A) } = \dfrac{\dfrac{9}{49}}{ \dfrac{24}{49}} = \dfrac{3}{8}$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 12</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Một chiếc hộp chứa $14$ quả cầu gồm $5$ quả màu xanh, $5$ quả màu đỏ và $4$ quả màu vàng. Lấy ngẫu nhiên $3$ quả cầu từ hộp đó. Xác suất để lấy được $3$ quả màu xanh bằng</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\frac{177}{182}$</div><div class="opt-item"><strong>B.</strong> $\frac{1}{364}$</div><div class="opt-item"><strong>C.</strong> $\frac{5}{14}$</div><div class="opt-item correct"><strong>D.</strong> $\frac{5}{182}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Số phần tử của không gian mẫu là $n(\Omega) = \mathrm{C}_{14}^{3} = 364$. Số cách lấy được $3$ quả màu xanh là $n(A) = \mathrm{C}_{5}^{3} = 10$. Vậy xác suất cần tìm là $P(A) = \frac{10}{364} = \frac{5}{182}$.</div></details>
+            </article><h2 class="part-title" id="phan-2">Phần II. Trắc nghiệm đúng sai</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp án: ĐĐĐS</span></div>
+              <div class="q-stem">Một lớp học có $24$ học sinh nam và $20$ học sinh nữ. Cô giáo gọi ngẫu nhiên lần lượt 2 học sinh (có thứ tự) lên trả lời câu hỏi. Xét các biến cố: \begin{enumerate}[\faBomb] \item Gọi $A$ là biến cố &quot;Lần thứ nhất cô giáo gọi 1 học sinh nam&quot; \item Gọi $B$ là biến cố &quot;Lần thứ hai cô giáo gọi 1 học sinh nữ&quot; \end{enumerate} Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> $P(\overline{B}|\overline{A})$ $= \dfrac{24}{43}$</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> $P(B|\overline{A})$ $=\dfrac{19}{43}$</div><div class="opt-item correct"><strong>c)</strong> <span class="badge-true">ĐÚNG</span> $P(B|A)$ $=\dfrac{20}{43}$</div><div class="opt-item wrong-tf"><strong>d)</strong> <span class="badge-false">SAI</span> $P(\overline{B}|A)$ $= \dfrac{23}{44}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> $\overline{B}|\overline{A}$: là biến cố lần 2 gọi bạn nam với điều kiện lần 1 gọi bạn nữ<br> Vậy lần 1 chọn là nữ thì ta còn lại $24$ nam và $19$ nữ. Vậy tổng cộng còn $43$ học sinh sau khi đã chọn lần 1 $\Rightarrow P(\overline{B}|\overline{A}) = \dfrac{24}{43} = \dfrac{24}{43}$</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> $B|\overline{A}$: là biến cố lần 2 chọn là nữ với điều kiện lần 1 chọn là nữ<br> Vậy lần 1 chọn là nữ thì ta còn lại $24$ nam và $19$ nữ. Vậy tổng cộng còn $43$ học sinh sau khi đã chọn lần 1<br> $\Rightarrow P(B|\overline{A}) = \dfrac{19}{43} = \dfrac{19}{43}$</li><li><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Vậy $B|A$ là biến cố gọi được học sinh nữ lần 2 với điều kiện là đã gọi học sinh nam lần 1<br> Vậy khi lần đầu chọn nam thì ta còn lại $23$ nam và $20$ nữ. Vậy tổng cộng còn $43$ học sinh sau khi đã chọn lần 1<br> $\Rightarrow P(B|A)= \dfrac{20 }{43} = \dfrac{20}{43}$</li><li><strong>d)</strong> <span class="badge-false">SAI</span> $\overline{B}|A$: là biến cố lần 2 gọi là bạn nam với điều kiện lần 1 đã gọi bạn nam<br> Vậy khi lần đầu chọn nam thì ta còn lại $23$ nam và $20$ nữ. Vậy tổng cộng còn $43$ học sinh sau khi đã chọn lần 1<br> $\Rightarrow P(\overline{B}|A) = \dfrac{ 23 }{ 43 } = \dfrac{23}{43}$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp án: SĐĐS</span></div>
+              <div class="q-stem">Lớp 12A có $55$ học sinh, trong đó có 27 học sinh tham gia câu lạc bộ Tiếng Anh, $20$ học sinh tham gia câu lạc bộ Toán. Chọn ngẫu nhiên $1$ học sinh. Xét các biến cố sau: \begin{itemize} \item $A$: &quot;Học sinh được chọn tham gia câu lạc bộ Tiếng Anh&quot; \item $B$: &quot;Học sinh được chọn tham gia câu lạc bộ Toán&quot; \end{itemize} Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item wrong-tf"><strong>a)</strong> <span class="badge-false">SAI</span> $P(A) =$ $\dfrac{8}{55}$</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> $P(B) =$ $\dfrac{4}{11}$</div><div class="opt-item correct"><strong>c)</strong> <span class="badge-true">ĐÚNG</span> $P(B|A)=$$\dfrac{8}{27}$</div><div class="opt-item wrong-tf"><strong>d)</strong> <span class="badge-false">SAI</span> $P(A|B)=$$\dfrac{3}{5}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-false">SAI</span> $A$: &quot;Học sinh được chọn tham gia câu lạc bộ Tiếng Anh&quot;<br> $\Rightarrow n(A) = C_{27}^1 = 27$ <br> Vậy xác suất của biến cố $A$ là $P(A) = \dfrac{n(A)}{ n(\Omega) } = \dfrac{C_{27}^1}{C_{55}^1} = \dfrac{27}{55}$</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> $B$: &quot;Học sinh được chọn tham gia câu lạc bộ Toán&quot;<br> $\Rightarrow n(B) = C_{20}^1 = 27$ <br> Vậy xác suất của biến cố $B$ là $P(B) = \dfrac{n(B)}{ n(\Omega) } = \dfrac{C_{20}^1}{C_{55}^1} = \dfrac{4}{11}$</li><li><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Ta có: số học sinh tham gia cả hai câu lạc bộ là $55-(27 + 20) = 8$ <br> Vậy $A\cap B$: là biến cố học sinh tham gia cả hai câu lạc bộ $\Rightarrow P(AB) = \dfrac{C_{8}^1}{C_{55}^1} = \dfrac{8}{55}$ <br> Vậy $P(B|A)= \dfrac{P(AB) }{ P(A)} = \dfrac{\dfrac{8}{55}}{\dfrac{27}{55}} = \dfrac{8}{27}$</li><li><strong>d)</strong> <span class="badge-false">SAI</span> Ta có: số học sinh tham gia cả hai câu lạc bộ là $55-(27 + 20) = 8$ <br> Vậy $A\cap B$: là biến cố học sinh tham gia cả hai câu lạc bộ $\Rightarrow P(AB) = \dfrac{C_{8}^1}{C_{55}^1} = \dfrac{8}{55}$ <br> Vậy $P(A|B)= \dfrac{P(AB) }{ P(B)} = \dfrac{\dfrac{8}{55}}{\dfrac{4}{11}} = \dfrac{2}{5}$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp án: SSĐS</span></div>
+              <div class="q-stem">Hộp thứ nhất có $6$ viên bi xanh và $9$ viên bi đỏ. Hộp thứ hai có $5$ viên bi xanh và $7$ viên bi đỏ. Lấy ngẫu nhiên một viên bi từ hộp thứ nhất bỏ vào hộp thứ hai, sau đó lấy tiếp một viên từ hộp thứ hai . Xét các biến cố sau: \begin{itemize} \item $A$: &quot;Lần thứ nhất lấy bi đỏ&quot; \item $B$: &quot;Lần thứ hai lấy bi xanh&quot; \end{itemize} Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item wrong-tf"><strong>a)</strong> <span class="badge-false">SAI</span> $P(A\cap B) =$ $\dfrac{1}{5}$</div><div class="opt-item wrong-tf"><strong>b)</strong> <span class="badge-false">SAI</span> $P(B|\overline{A})=$ $\dfrac{8}{15}$</div><div class="opt-item correct"><strong>c)</strong> <span class="badge-true">ĐÚNG</span> $P(A) =$ $\dfrac{3}{5}$</div><div class="opt-item wrong-tf"><strong>d)</strong> <span class="badge-false">SAI</span> $P(B|A) =$ $\dfrac{7}{13}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-false">SAI</span> Ta có: $P(A) = \dfrac{3}{5}$ và $P(B|A) = \dfrac{5}{13}$ $\Rightarrow P(A \cap B) = P(B|A).P(A)=\dfrac{5}{13}\times \dfrac{3}{5} = \dfrac{3}{13}$</li><li><strong>b)</strong> <span class="badge-false">SAI</span> $B|\overline{A}$: Lần hai lấy bi xanh với điều kiện lần thứ nhất đã lấy bi đỏ bỏ vào hộp thứ hai<br> $\Rightarrow$ Hộp hai được thêm 1 bi xanh từ hộp một bỏ vào $\Rightarrow$ Hộp hai hiện có $13$ viên ($6$ xanh, $7$ đỏ)<br> $\Rightarrow P(B|A) = \dfrac{6}{13}$</li><li><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $A$ lần thứ nhất lấy bi đỏ $\Rightarrow P(A) = \dfrac{3}{5}$</li><li><strong>d)</strong> <span class="badge-false">SAI</span> $B|A$: Lần hai lấy bi xanh với điều kiện lần thứ nhất đã lấy bi đỏ bỏ vào hộp thứ hai<br> $\Rightarrow$ Hộp hai được thêm 1 bi đỏ từ hộp một bỏ vào $\Rightarrow$ Hộp hai hiện có $13$ viên ($5$ xanh, $8$ đỏ)<br> $\Rightarrow P(B|A) = \dfrac{5}{13}$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp án: ĐĐSĐ</span></div>
+              <div class="q-stem">Một công ty kim cương thống kê có $42 \%$ người mua kim cương là nam, có $38 \%$ số người mua kim cương là nam trên $50$ tuổi và $25 \%$ số người mua kim cương là nữ trên $50$ tuổi \begin{itemize} \item $A$: &quot;Người mua kim cương là nam&quot; \item $B$: &quot;Người mua kim cương trên 50 tuổi&quot; \end{itemize} Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Biết một người mua kim cương là nữ, xác suất người đó trên $50$ tuổi là $\dfrac{25}{58}$</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Xác suất một người nam mua kim cương của công ty trên là $0.42$</div><div class="opt-item wrong-tf"><strong>c)</strong> <span class="badge-false">SAI</span> Biết một người mua kim cương là nam, xác suất người đó trên $50$ tuổi là $\dfrac{2}{21}$</div><div class="opt-item correct"><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Xác suất một người nữ mua kim cương của công ty trên là $0.58$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Có $25\%$ số người mua kim cương là nữ trên 50 tuổi $\Rightarrow P(\ngang{A} \cap B) = 25\% = 0.25$ <br> $B|\ngang{A}$: Người mua trên 50 tuổi, biết người mua là nữ $\Rightarrow P(B|\ngang{A}) = \dfrac{P(\ngang{A} \cap B)}{P(\ngang{A})} = \dfrac{0.25}{0.58} = \dfrac{25}{58}$</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $A$: &quot;Người mua kim cương là nam&quot; $\Rightarrow P(A) = 42\% = 0.42$</li><li><strong>c)</strong> <span class="badge-false">SAI</span> Có $38\%$ số người mua kim cương là nam trên 50 tuổi $\Rightarrow P(A \cap B) = 38\% = 0.38$ <br> $B|A$: Người mua trên 50 tuổi, biết người mua là nam $\Rightarrow P(B|A) = \dfrac{P(A \cap B)}{P(A)} = \dfrac{0.38}{0.42} = \dfrac{19}{21}$</li><li><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $A$: &quot;Người mua kim cương là nam&quot; $\Rightarrow P(A) = 42\% = 0.42$ <br> Vậy $\ngang{A}$: &quot;Người mua kim cương là nữ&quot; $\Rightarrow P(\ngang{A}) = 58\% = 0.58$</li></ul></div></details>
+            </article><h2 class="part-title" id="phan-3">Phần III. Trắc nghiệm trả lời ngắn</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp số: $104$</span></div>
+              <div class="q-stem">Câu lạc bộ văn nghệ của trường X có $40$ bạn đều biết chơi ít nhất một trong hai loại đàn là organ và guitar, trong đó có $29$ bạn biết chơi đàn organ, $13$ bạn biết chơi đàn guitar. Chọn ngẫu nhiên 1 bạn. Xác suất chọn được bạn biết chơi đàn organ, biết bạn đó chơi được đàn guitar được viết dưới dạng phân số tối giản là $\dfrac{m}{n}$. Tính giá trị biểu $T=13m + 10n$</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Gọi $A$ là biến cố bạn biết chơi đàn organ $\Rightarrow n(A)  = 29 \Rightarrow P(A) = \dfrac{ 29 }{40} = \dfrac{29}{40}$ <br> Gọi $B$ là biến cố bạn biết chơi đàn guitar $\Rightarrow n(B) = 13 \Rightarrow P(B) = \dfrac{ 13 }{40} = \dfrac{13}{40}$ <br> Vậy số học sinh còn lại là biết chơi cả hai $n(A\cap B) = 40-(29 + 13) = -2 \Rightarrow P(A\cap B) = \dfrac{ -2}{40} = - \dfrac{1}{20}$ <br> Vậy chọn được bạn biết chơi đàn organ, biết bạn đó chơi được đàn guitar là $A|B$ <br> Ta có: $P(A|B) = \dfrac{P(A\cap B)}{ P(B) } = \dfrac{- \dfrac{1}{20}}{\dfrac{13}{40}} = - \dfrac{2}{13}$ <br> Vậy $m=-2$ và $n=13$. Vậy giá trị $T=13m + 10n= 13.-2 + 10.13=104$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp số: $0{,}53$</span></div>
+              <div class="q-stem">Lớp 12A có 49 học sinh, trong đó có 15 học sinh thích môn Tin học, 17 học sinh thích môn Tiếng Anh, 8 học sinh không thích môn nào trong hai môn trên. Chọn ngẫu nhiên 1 học sinh. Xác suất chọn được học sinh thích môn Tin học, biết học sinh đó thích môn Tiếng Anh, là bao nhiêu? (làm tròn đến chữ số hàng phần trăm)</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Gọi $A$ là biến cố bạn thích môn Tin $\Rightarrow P(A) = \dfrac{ 15 }{ 49 } = \dfrac{15}{49}$ <br> Gọi $B$ là biến cố bạn thích môn Anh $\Rightarrow P(B) = \dfrac{ 17 }{49}=\dfrac{17}{49}$ <br> Vậy $A \cap B$ là biến cố bạn thích cả hai môn <br> $\Rightarrow$ số bạn thích cả hai môn là $49-(15+17+8) = 9
+\Rightarrow P(A \cap B) = \dfrac{9}{49} = \dfrac{9}{49}$<br> Vậy $A|B$ là biến cố bạn thích môn Tin, biết bạn thích môn Anh<br> Ta có: $P(A|B) = \dfrac{P(A \cap B)}{P(B)} = \dfrac{\dfrac{9}{49}}{\dfrac{17}{49}} = \dfrac{9}{17} \approx  0.53$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp số: $0{,}59$</span></div>
+              <div class="q-stem">Một công ty bảo hiểm nhận thấy có $58\%$ số người mua bảo hiểm ô tô là phụ nữ và có $34\%$ số người mua bảo hiểm ô tô là phụ nữ trên 45 tuổi. Biết một người mua bảo hiểm ô tô là phụ nữ, tính xác suất người đó trên 45 tuổi. (làm tròn đến hàng phần trăm)</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">$A$: Một người mua bảo hiểm ô tô là phụ nữ $\Rightarrow P(A) = 58\% = 0.58$ <br> $B$: Một người mua bảo hiểm ô tô trên 45 tuổi <br> $\Rightarrow A\cap B$: Một người mua bảo hiểm ô tô là phụ nữ trên 45 tuổi $\Rightarrow P(A\cap B) = 34\% = 0.34$ <br> Xác suất một người đã biết là phụ nữ thì trên 45 tuổi là $P(B|A) = \dfrac{P(A\cap B)}{P(A)} = \dfrac{0.34}{0.58} = \dfrac{17}{29} \approx 0.59$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp số: $0{,}43$</span></div>
+              <div class="q-stem">Cho hai biến cố $A, B$ có $P(A) = 0.85$, $P(B) = 0.73$, $P(A|B) = 0.5$. Tính $P(B|A)$, (làm tròn kết quả đến hàng phần trăm)</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có công thức xác suất có điều kiện: $$P(A|B) = \dfrac{P(A \cap B)}{P(B)} \Rightarrow  P(A \cap B) = P(B).P(A|B) = 0.73\times 0.5  = 0.365$$ Tiếp theo, ta tính $P(B|A)$: $$P(B|A) = \dfrac{P(A \cap B)}{P(A)} = \dfrac{0.365}{0.85} = \dfrac{73}{170} \approx 0.43$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 5</span><span class="q-ans-pill">Đáp số: $0{,}69$</span></div>
+              <div class="q-stem">Cho hai biến cố $A, B$ có $P(A) = 0.64$, $P(B) = 0.84$, $P(A \cap B) = 0.2$. Tính xác suất biến cố $B$ không xảy ra với điều kiện biến cố $A$ xảy ra (làm tròn kết quả đến hàng phần trăm)</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Từ công thức xác suất có điều kiện: $$P(B | A) = \dfrac{P(A \cap B)}{P(A)} = \dfrac{ 0.2 }{0.64} = \dfrac{5}{16}$$ Tiếp theo, ta tính $P(\overline{B}|A)$: $$P(\overline{B}|A) =  1 - P(B | A) =  1 - \dfrac{5}{16} = \dfrac{11}{16} \approx 0.69$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 6</span><span class="q-ans-pill">Đáp số: $37$</span></div>
+              <div class="q-stem">Một lớp có 19 học sinh nữ, còn lại là học sinh nam. Trong giờ giáo dục thể chất thầy giáo khảo sát kết quả rèn luyện thể lực của học sinh bằng cách bốc thăm trong danh sách lớp để chọn hai bạn chạy tiếp sức. Biết xác suất để chọn được hai bạn tham gia khảo sát đều là nữ bằng $\dfrac{19}{74}$. Hỏi lớp đó có bao nhiêu học sinh?</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">\begin{itemize} \item Gọi $A$ là biến cố: “Lần thứ nhất chọn được bạn nữ” \item Gọi $B$ là biến cố: “Lần thứ hai chọn được bạn nữ” \end{itemize} Gọi số học sinh của lớp là $x$ <br> Theo đề bài ta có: $P(A) = \dfrac{19}{x}, \quad P(B|A) = \dfrac{18}{x - 1}$ <br> Do $P(AB) = P(BA) = P(B|A) \cdot P(A)   = \dfrac{19}{x}  \cdot \dfrac{18}{x - 1} = \dfrac{19}{74}$ <br> $\Leftrightarrow 342 = \dfrac{19}{74} x(x - 1) \Leftrightarrow \dfrac{19}{74} x^2 - \dfrac{19}{74} x - 342=0 \Leftrightarrow \hoac{&x = 37  \\ &x = -36}$ <br> Vậy $x = 37$</div></details>
+            </article>
+    
+    <section class="pdf-download-card" id="pdf-loigiai">
+      <div class="pdf-badge">FILE PDF ĐÁP ÁN / LỜI GIẢI CHI TIẾT</div>
+      <h3>Bản PDF Đáp án &amp; Lời giải chi tiết — Mã đề 2601</h3>
+      <p>Đầy đủ đề bài, bảng đáp án và lời giải chi tiết (biên soạn với chế độ <code>[loigiai]</code>) để xem toàn trang hoặc tải về máy.</p>
+      <div class="pdf-actions">
+        <a class="pdf-btn primary" href="de-2601-loigiai.pdf" target="_blank" rel="noopener">📄 Xem file PDF lời giải</a>
+        <a class="pdf-btn secondary" href="de-2601-loigiai.pdf" download>⬇️ Tải PDF về máy</a>
+      </div>
+    </section>
+    <footer>XS CÓ ĐIỀU KIỆN • Mã đề 2601</footer>
+  </main>
+  <script>
+    function toggleAll(s) { document.querySelectorAll('details.sol-box').forEach(d => d.open = s); }
+  </script>
+</body>
+</html>
