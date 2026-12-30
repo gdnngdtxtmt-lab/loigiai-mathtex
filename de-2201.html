@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lời giải chi tiết — Tích phân — Mã đề 2201</title>
+  <title>Lời giải chi tiết — TÍCH PHÂN — Mã đề 2201</title>
   <script>
     window.MathJax = {
       tex: {
@@ -11,265 +11,66 @@
         displayMath: [['$$', '$$'], ['\\[', '\\]']],
         macros: {
           heva: ['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.', 1],
-          hoac: ['\\left[\\begin{aligned}#1\\end{aligned}\\right.', 1]
+          hoac: ['\\left[\\begin{aligned}#1\\end{aligned}\\right.', 1],
+          vec: ['\\overrightarrow{#1}', 1],
+          vt: ['\\overrightarrow{#1}', 1]
         }
       },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
-      }
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --accent-bg: #f0fdfa;
-      --border: #e2e8f0;
-      --true-bg: #dcfce7;
-      --true-ink: #166534;
-      --false-bg: #fee2e2;
-      --false-ink: #991b1b;
-    }
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#0f766e; --accent-soft:#ccfbf1; --accent-bg:#f0fdfa; --border:#e2e8f0; --true-bg:#dcfce7; --true-ink:#166534; --false-bg:#fee2e2; --false-ink:#991b1b; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-    }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-    }
-    .topbar-inner {
-      max-width: 920px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .code-pill {
-      background: #0f172a;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.5px;
-    }
-    .title-main {
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--ink);
-    }
-    .nav-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .nav-btn, .switch-link {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--ink);
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.15s ease;
-    }
-    .nav-btn:hover, .switch-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .nav-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-    .container {
-      max-width: 920px;
-      margin: 18px auto 48px;
-      padding: 0 14px;
-    }
-    .quick-key {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    .quick-key h2 {
-      margin: 0 0 10px;
-      font-size: 1rem;
-      color: var(--accent);
-    }
-    .key-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .key-chip {
-      background: #f1f5f9;
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 0.86rem;
-      text-align: center;
-      font-weight: 600;
-    }
-    .key-chip span {
-      color: var(--accent);
-      font-weight: 800;
-    }
-    .part-title {
-      margin: 26px 0 12px;
-      padding: 10px 14px;
-      background: linear-gradient(90deg, #0f766e, #115e59);
-      color: #ffffff;
-      border-radius: 10px;
-      font-size: 1.02rem;
-      font-weight: 700;
-    }
-    .q-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    .q-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .q-num {
-      font-weight: 800;
-      color: var(--accent);
-      font-size: 0.98rem;
-    }
-    .q-ans-pill {
-      background: var(--accent-soft);
-      color: #115e59;
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .q-stem {
-      margin-bottom: 10px;
-      overflow-x: auto;
-    }
-    .graph-box {
-      margin: 12px auto;
-      max-width: 380px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px;
-    }
-    .graph-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .opts-mc, .opts-tf {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px;
-      margin: 10px 0 12px;
-    }
-    .opt-item {
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 7px 10px;
-      background: #f8fafc;
-      font-size: 0.94rem;
-      overflow-x: auto;
-    }
-    .opt-item.correct {
-      background: var(--true-bg);
-      border-color: #86efac;
-      color: var(--true-ink);
-      font-weight: 600;
-    }
-    .opt-item.wrong-tf {
-      background: #fffafa;
-      border-color: #fecaca;
-    }
-    .badge-true, .badge-false {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 5px;
-      margin-right: 4px;
-    }
-    .badge-true { background: var(--true-bg); color: var(--true-ink); }
-    .badge-false { background: var(--false-bg); color: var(--false-ink); }
-    details.sol-box {
-      margin-top: 10px;
-      background: var(--accent-bg);
-      border: 1px solid #99f6e4;
-      border-radius: 10px;
-      padding: 8px 12px;
-    }
-    details.sol-box summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--accent);
-      user-select: none;
-      list-style: none;
-    }
-    details.sol-box summary::-webkit-details-marker { display: none; }
-    .sol-body {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed #5eead4;
-      font-size: 0.95rem;
-      overflow-x: auto;
-    }
-    .sol-tf-list {
-      margin: 4px 0;
-      padding-left: 18px;
-    }
-    .sol-tf-list li {
-      margin-bottom: 6px;
-    }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
-      margin-top: 28px;
-    }
-    @media (max-width: 600px) {
-      .opts-mc, .opts-tf { grid-template-columns: 1fr; }
-      .q-card { padding: 14px; }
-    }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    .topbar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:12px 16px; }
+    .topbar-inner { max-width:920px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .code-pill { background:#0f172a; color:#fff; font-weight:700; font-size:.85rem; padding:4px 10px; border-radius:999px; }
+    .title-main { font-weight:800; font-size:1.03rem; }
+    .nav-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .nav-btn, .switch-link { border:1px solid var(--border); background:#fff; color:var(--ink); border-radius:8px; padding:6px 11px; font-size:.84rem; font-weight:600; cursor:pointer; text-decoration:none; }
+    .nav-btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .container { max-width:920px; margin:18px auto 48px; padding:0 14px; }
+    .quick-key { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:20px; }
+    .quick-key h2 { margin:0 0 10px; font-size:1rem; color:var(--accent); }
+    .key-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:8px; margin-bottom:10px; }
+    .key-chip { background:#f1f5f9; border-radius:8px; padding:5px 8px; font-size:.86rem; text-align:center; font-weight:600; }
+    .key-chip span { color:var(--accent); font-weight:800; }
+    .part-title { margin:26px 0 12px; padding:10px 14px; background:linear-gradient(90deg,#0f766e,#115e59); color:#fff; border-radius:10px; font-size:1.02rem; font-weight:700; }
+    .q-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+    .q-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+    .q-num { font-weight:800; color:var(--accent); font-size:.98rem; }
+    .q-ans-pill { background:var(--accent-soft); color:#115e59; font-weight:700; font-size:.82rem; padding:3px 10px; border-radius:999px; }
+    .q-stem { margin-bottom:10px; overflow-x:auto; }
+    .graph-box { margin:12px auto; max-width:380px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:6px; }
+    .graph-svg { width:100%; height:auto; display:block; }
+    .graph-note { margin:8px 0; padding:6px 10px; background:#f1f5f9; border-radius:8px; font-size:.85rem; color:var(--muted); }
+    .opts-mc, .opts-tf { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:10px 0 12px; }
+    .opt-item { border:1px solid var(--border); border-radius:9px; padding:7px 10px; background:#f8fafc; font-size:.94rem; overflow-x:auto; }
+    .opt-item.correct { background:var(--true-bg); border-color:#86efac; color:var(--true-ink); font-weight:600; }
+    .opt-item.wrong-tf { background:#fffafa; border-color:#fecaca; }
+    .badge-true, .badge-false { display:inline-block; font-size:.72rem; font-weight:800; padding:1px 6px; border-radius:5px; margin-right:4px; }
+    .badge-true { background:var(--true-bg); color:var(--true-ink); }
+    .badge-false { background:var(--false-bg); color:var(--false-ink); }
+    details.sol-box { margin-top:10px; background:var(--accent-bg); border:1px solid #99f6e4; border-radius:10px; padding:8px 12px; }
+    details.sol-box summary { cursor:pointer; font-weight:700; color:var(--accent); list-style:none; }
+    .sol-body { margin-top:8px; padding-top:8px; border-top:1px dashed #5eead4; font-size:.95rem; overflow-x:auto; }
+    .sol-tf-list { margin:4px 0; padding-left:18px; }
+    .sol-tf-list li { margin-bottom:6px; }
+    .pdf-download-card { margin-top:26px; background:linear-gradient(135deg,#f0fdfa,#eff6ff); border:1.5px solid #5eead4; border-radius:16px; padding:18px 20px; text-align:center; }
+    .pdf-badge { display:inline-block; background:#0f766e; color:#fff; font-size:.74rem; font-weight:800; letter-spacing:.04em; padding:3px 10px; border-radius:999px; margin-bottom:8px; }
+    .pdf-download-card h3 { margin:0 0 6px; font-size:1.05rem; color:#0f172a; }
+    .pdf-download-card p { margin:0 0 14px; font-size:.9rem; color:#475569; }
+    .pdf-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    .pdf-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 18px; border-radius:10px; font-weight:700; font-size:.92rem; text-decoration:none; }
+    .pdf-btn.primary { background:#0f766e; color:#fff; }
+    .pdf-btn.primary:hover { background:#115e59; }
+    .pdf-btn.secondary { background:#fff; color:#0f766e; border:1.5px solid #0f766e; }
+    .pdf-btn.secondary:hover { background:#f0fdfa; }
+    footer { text-align:center; color:var(--muted); font-size:.84rem; margin-top:28px; }
+    @media (max-width:600px) { .opts-mc,.opts-tf { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -277,249 +78,142 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="code-pill">MÃ ĐỀ 2201</span>
-        <span class="title-main">ĐÁP ÁN &amp; LỜI GIẢI TÍCH PHÂN</span>
+        <span class="title-main">ĐÁP ÁN &amp; LỜI GIẢI — TÍCH PHÂN</span>
       </div>
       <div class="nav-actions">
-        <a class="switch-link" href="de-2202.html">Xem Mã đề 2202</a>
+        <a class="switch-link" href="index.html">Tất cả mã đề</a>
         <button class="nav-btn primary" type="button" onclick="toggleAll(true)">Mở tất cả lời giải</button>
         <button class="nav-btn" type="button" onclick="toggleAll(false)">Thu gọn</button>
       </div>
     </div>
   </header>
-
   <main class="container">
     <section class="quick-key">
       <h2>Bảng đáp án nhanh — Mã đề 2201</h2>
       <div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần I. Trắc nghiệm nhiều phương án lựa chọn</div><div class="key-grid"><div class="key-chip">Câu 1: <span>D</span></div><div class="key-chip">Câu 2: <span>B</span></div><div class="key-chip">Câu 3: <span>B</span></div><div class="key-chip">Câu 4: <span>A</span></div><div class="key-chip">Câu 5: <span>A</span></div><div class="key-chip">Câu 6: <span>D</span></div><div class="key-chip">Câu 7: <span>D</span></div><div class="key-chip">Câu 8: <span>C</span></div><div class="key-chip">Câu 9: <span>C</span></div><div class="key-chip">Câu 10: <span>D</span></div><div class="key-chip">Câu 11: <span>C</span></div><div class="key-chip">Câu 12: <span>C</span></div></div><div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần II. Trắc nghiệm đúng sai</div><div class="key-grid"><div class="key-chip">Câu 1: <span>SSĐS</span></div><div class="key-chip">Câu 2: <span>SSĐĐ</span></div><div class="key-chip">Câu 3: <span>ĐĐSĐ</span></div><div class="key-chip">Câu 4: <span>ĐSĐĐ</span></div></div><div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần III. Trắc nghiệm trả lời ngắn</div><div class="key-grid"><div class="key-chip">Câu 1: <span>$58$</span></div><div class="key-chip">Câu 2: <span>$240$</span></div><div class="key-chip">Câu 3: <span>$75{,}7$</span></div><div class="key-chip">Câu 4: <span>$17{,}4$</span></div><div class="key-chip">Câu 5: <span>$861$</span></div><div class="key-chip">Câu 6: <span>$156$</span></div></div>
     </section>
-
     <h2 class="part-title" id="phan-1">Phần I. Trắc nghiệm nhiều phương án lựa chọn</h2>
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 1</span>
-                <span class="q-ans-pill">Đáp án: D</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp án: D</span></div>
               <div class="q-stem">Khẳng định nào sau đây <strong>sai</strong>?</div>
               
               <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\displaystyle\int\limits_{a}^{b}\left[f(x) + g(x)\right ]\,\mathrm{d} x=\displaystyle\int\limits_{a}^{b}f(x)\,\mathrm{d} x + \displaystyle\int\limits_{a}^{b}g(x)\,\mathrm{d} x$</div><div class="opt-item"><strong>B.</strong> $\displaystyle\int\limits_{a}^{b}f(x)\,\mathrm{d} x=\displaystyle\int\limits_{c}^{b}f(x)\,\mathrm{d} x + \displaystyle\int\limits_{a}^{c}f(x)\,\mathrm{d} x$</div><div class="opt-item"><strong>C.</strong> $\displaystyle \int\limits_{a}^{b} f(x) \,\mathrm{d}x =\displaystyle \int\limits_{a}^{b} f(t) \,\mathrm{d}t$</div><div class="opt-item correct"><strong>D.</strong> $\displaystyle\int\limits_{a}^{b} f(x)\,\mathrm{d}x =\displaystyle\int\limits_{b}^{a}f(x)\,\mathrm{d}x$</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Theo tính chất cơ bản của tích phân, khi đổi cận thì tích phân phải đổi dấu: $\displaystyle\int_a^b f(x)\,\mathrm{d}x = -\int_b^a f(x)\,\mathrm{d}x$. Do đó khẳng định $\displaystyle\int_a^b f(x)\,\mathrm{d}x = \int_b^a f(x)\,\mathrm{d}x$ là <strong>sai</strong>.</div>
-              </details>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Xem đáp án đúng được đánh dấu ở trên.</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 2</span>
-                <span class="q-ans-pill">Đáp án: B</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp án: B</span></div>
               <div class="q-stem">Cho hàm số $f(x)$ liên tục trên $[a;b]$. Hãy chọn mệnh đề <strong>sai </strong>dưới đây</div>
               
               <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\displaystyle\int\limits_a^b k\,\mathrm{d}x=k(b - a), \forall k \in \mathbb{R}$</div><div class="opt-item correct"><strong>B.</strong> $\displaystyle\int\limits_a^b f(x)\,\mathrm{d}x=\displaystyle\int\limits_b^a f(x)\,\mathrm{d}x$</div><div class="opt-item"><strong>C.</strong> $\displaystyle\int\limits_a^b f(x)\,\mathrm{d}x=-\displaystyle\int\limits_b^a f(x)\,\mathrm{d}x$</div><div class="opt-item"><strong>D.</strong> $\displaystyle\int\limits_a^b f(x)\,\mathrm{d}x=\displaystyle\int\limits_a^c f(x)\,\mathrm{d}x + \displaystyle\int\limits_c^b f(x)\,\mathrm{d}x$ với $c \in [a;b]$</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Khi đổi hai cận tích phân từ $a, b$ thành $b, a$ thì giá trị tích phân đổi dấu: $\displaystyle\int_a^b f(x)\,\mathrm{d}x = -\int_b^a f(x)\,\mathrm{d}x$. Do đó mệnh đề thiếu dấu trừ là <strong>sai</strong>.</div>
-              </details>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Xem đáp án đúng được đánh dấu ở trên.</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 3</span>
-                <span class="q-ans-pill">Đáp án: B</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp án: B</span></div>
               <div class="q-stem">Nếu $\int\limits_{-7}^{9} f(x)\mathrm{d}x = 3$ thì $\int\limits_{9}^{-7} f(x)\mathrm{d}x$ bằng</div>
               
               <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $3$</div><div class="opt-item correct"><strong>B.</strong> $-3$</div><div class="opt-item"><strong>C.</strong> $-63$</div><div class="opt-item"><strong>D.</strong> $2$</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Đổi cận tích phân: $\displaystyle\int_{9}^{-7} f(x)\,\mathrm{d}x = -\int_{-7}^{9} f(x)\,\mathrm{d}x = -3$.</div>
-              </details>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Xem đáp án đúng được đánh dấu ở trên.</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 4</span>
-                <span class="q-ans-pill">Đáp án: A</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp án: A</span></div>
               <div class="q-stem">Tính tích phân $I = \displaystyle\int_0^2 |x^2 - x|\, \mathrm{d}x$.</div>
               
               <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $I = 1$</div><div class="opt-item"><strong>B.</strong> $I = \dfrac{2}{3}$</div><div class="opt-item"><strong>C.</strong> $I = \dfrac{1}{6}$</div><div class="opt-item"><strong>D.</strong> $I = \dfrac{3}{4}$</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Xét dấu biểu thức $x^2 - x = x(x - 1)$: - Trên đoạn $[0; 1]$: $x^2 - x \le 0 \Rightarrow |x^2 - x| = -(x^2 - x) = -x^2 + x$. - Trên đoạn $[1; 2]$: $x^2 - x \ge 0 \Rightarrow |x^2 - x| = x^2 - x$. Khi đó: $$I = \int_0^1 (-x^2 + x)\, \mathrm{d}x + \int_1^2 (x^2 - x)\, \mathrm{d}x = \left[ -\dfrac{x^3}{3} + \dfrac{x^2}{2} \right]_0^1 + \left[ \dfrac{x^3}{3} - \dfrac{x^2}{2} \right]_1^2 = \dfrac{1}{6} + \dfrac{5}{6} = 1.$$</div>
-              </details>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Xét dấu biểu thức $x^2 - x = x(x - 1)$: - Trên đoạn $[0; 1]$: $x^2 - x \le 0 \Rightarrow |x^2 - x| = -(x^2 - x) = -x^2 + x$. - Trên đoạn $[1; 2]$: $x^2 - x \ge 0 \Rightarrow |x^2 - x| = x^2 - x$. Khi đó: $$I = \int_0^1 (-x^2 + x)\, \mathrm{d}x + \int_1^2 (x^2 - x)\, \mathrm{d}x = \left[ -\dfrac{x^3}{3} + \dfrac{x^2}{2} \right]_0^1 + \left[ \dfrac{x^3}{3} - \dfrac{x^2}{2} \right]_1^2 = \dfrac{1}{6} + \dfrac{5}{6} = 1.$$</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 5</span>
-                <span class="q-ans-pill">Đáp án: A</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 5</span><span class="q-ans-pill">Đáp án: A</span></div>
               <div class="q-stem">Cho hàm số $y = f(x)$ có đạo hàm liên tục trên $[3; 6]$ và đồng thời $f(3) = 4$, $f(6) = 11$. Tính $\displaystyle\int\limits_{3}^{6} f'(x)\,\mathrm{d}x$.</div>
               
               <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $7$</div><div class="opt-item"><strong>B.</strong> $15$</div><div class="opt-item"><strong>C.</strong> $-7$</div><div class="opt-item"><strong>D.</strong> $44$</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Ta có $\displaystyle\int\limits_{3}^{6} f'(x)\,\mathrm{d}x = f(6) - f(3) = 11 - 4 = 7$.</div>
-              </details>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $\displaystyle\int\limits_{3}^{6} f'(x)\,\mathrm{d}x = f(6) - f(3) = 11 - 4 = 7$.</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 6</span>
-                <span class="q-ans-pill">Đáp án: D</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 6</span><span class="q-ans-pill">Đáp án: D</span></div>
               <div class="q-stem">Cho $\int_{-3}^7 f(x)\mathrm{d}x = -9$ và $\int_{-3}^7 g(x)\mathrm{d}x = 6$. Tính $I=\int_{-3}^7\left[ 2x + 9f(x) - 9g(x)\right]\mathrm{d}x$</div>
               
               <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $-98$</div><div class="opt-item"><strong>B.</strong> $-94$</div><div class="opt-item"><strong>C.</strong> $-93$</div><div class="opt-item correct"><strong>D.</strong> $-95$</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Ta có: $I=\int_{-3}^7\left[ 2x + 9f(x) - 9g(x)\right]\mathrm{d}x$ <br> $=\int_{-3}^7  2x \mathrm{d}x + \int_{-3}^7 9f(x)\mathrm{d}x + \int_{-3}^7 - 9g(x)\mathrm{d}x$ <br> $=\left.1x^2\right|_{-3}^7 + 9\int_{-3}^7 f(x)\mathrm{d}x - 9\int_{-3}^7 g(x)\mathrm{d}x$ $=7^2 - (-3)^2 + 9.(-9) - 9.(6) = -95$</div>
-              </details>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $I=\int_{-3}^7\left[ 2x + 9f(x) - 9g(x)\right]\mathrm{d}x$ <br> $=\int_{-3}^7  2x \mathrm{d}x + \int_{-3}^7 9f(x)\mathrm{d}x + \int_{-3}^7 - 9g(x)\mathrm{d}x$ <br> $=\left.1x^2\right|_{-3}^7 + 9\int_{-3}^7 f(x)\mathrm{d}x - 9\int_{-3}^7 g(x)\mathrm{d}x$ $=7^2 - (-3)^2 + 9.(-9) - 9.(6) = -95$</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 7</span>
-                <span class="q-ans-pill">Đáp án: D</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 7</span><span class="q-ans-pill">Đáp án: D</span></div>
               <div class="q-stem">Cho hàm số $f(x)$ liên tục trên $\mathbb{R}$ và $\int\limits_{-4}^4\left[f(x) + 7x^2 \right] \mathrm{d}x = 16$. Vậy giá trị của $\int\limits_{-4}^4 f(x)\mathrm{d}x$ là</div>
               
               <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $- \dfrac{65}{3}$</div><div class="opt-item"><strong>B.</strong> $\dfrac{80}{3}$</div><div class="opt-item"><strong>C.</strong> $\dfrac{65}{3}$</div><div class="opt-item correct"><strong>D.</strong> $- \dfrac{80}{3}$</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Ta có: $\int\limits_{-4}^4\left[f(x)+7x^2 \right] \mathrm{d}x = 16
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $\int\limits_{-4}^4\left[f(x)+7x^2 \right] \mathrm{d}x = 16
 \Leftrightarrow \int\limits_{-4}^4 f(x) \mathrm{d}x +\int\limits_{-4}^4 7x^2 \mathrm{d}x = 16 $ <br> $\Leftrightarrow \int\limits_{-4}^4 f(x) \mathrm{d}x +\dfrac{7}{3}x^3 \bigg|_{-4}^4 = 16
 \Leftrightarrow \int\limits_{-4}^4 f(x) \mathrm{d}x +\dfrac{7}{3}\left(4^3-(-4)^3\right) = 16
-\Leftrightarrow \int\limits_{-4}^4 f(x) \mathrm{d}x =- \dfrac{80}{3}$</div>
-              </details>
+\Leftrightarrow \int\limits_{-4}^4 f(x) \mathrm{d}x =- \dfrac{80}{3}$</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 8</span>
-                <span class="q-ans-pill">Đáp án: C</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 8</span><span class="q-ans-pill">Đáp án: C</span></div>
               <div class="q-stem">Cho hàm số $y=f(x)$ có đạo hàm $f'(x)$ và liên tục trên $\mathbb{R}$, biết $f(5) = \mathrm{e}^5$ và $\int\limits_5^{\ln 6} f'(x) \mathrm{d}x  = -1 - \mathrm{e}^5$. Khi đó $f\left(\ln 6 \right)$ bằng</div>
               
               <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $-1 - 2\mathrm{e}^5$</div><div class="opt-item"><strong>B.</strong> $4$</div><div class="opt-item correct"><strong>C.</strong> $-1$</div><div class="opt-item"><strong>D.</strong> $-1 + \mathrm{e}^{10}$</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Ta có: $\int\limits_5^{\ln 6} f(x) \mathrm{d}x = f(x)\bigg|_5^{\ln 6} = f(\ln 6)-f(5) = -1-\mathrm{e}^5
-\Leftrightarrow f(\ln 6) = -1-\mathrm{e}^5+f(5) = -1-\mathrm{e}^5+\mathrm{e}^5=-1$</div>
-              </details>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $\int\limits_5^{\ln 6} f(x) \mathrm{d}x = f(x)\bigg|_5^{\ln 6} = f(\ln 6)-f(5) = -1-\mathrm{e}^5
+\Leftrightarrow f(\ln 6) = -1-\mathrm{e}^5+f(5) = -1-\mathrm{e}^5+\mathrm{e}^5=-1$</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 9</span>
-                <span class="q-ans-pill">Đáp án: C</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 9</span><span class="q-ans-pill">Đáp án: C</span></div>
               <div class="q-stem">Tích phân $\int_{1}^8 \dfrac{3}{-x} \mathrm{d}x=a\ln b$. Vậy giá trị của biểu thức $a + b$ là</div>
               
               <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $-5$</div><div class="opt-item"><strong>B.</strong> $-11$</div><div class="opt-item correct"><strong>C.</strong> $5$</div><div class="opt-item"><strong>D.</strong> $11$</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Ta có: $\int_{1}^8 \dfrac{3}{-x} \mathrm{d}x
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $\int_{1}^8 \dfrac{3}{-x} \mathrm{d}x
  = \int_{1}^8 -3\dfrac{1}{x} \mathrm{d}x = \left.-3 \ln |x| \right|_{1}^8
-= -3 \left(\ln |8|-\ln |1| \right)=-3\ln 8$<br> Vậy $a=-3;b = 8 \Rightarrow a + b =-3 + 8 = 5$</div>
-              </details>
+= -3 \left(\ln |8|-\ln |1| \right)=-3\ln 8$<br> Vậy $a=-3;b = 8 \Rightarrow a + b =-3 + 8 = 5$</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 10</span>
-                <span class="q-ans-pill">Đáp án: D</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 10</span><span class="q-ans-pill">Đáp án: D</span></div>
               <div class="q-stem">Cho hàm số $y=f(x)$ có đạo hàm liên tục trên đoạn $[-5;5]$, biết $f(5)=9$ và $f(-5)=-6$. Tính $I = \int_{-5}^5 \left[f^\prime(x) + 2 \right] \mathrm{d}x$</div>
               
               <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $25$</div><div class="opt-item"><strong>B.</strong> $15$</div><div class="opt-item"><strong>C.</strong> $23$</div><div class="opt-item correct"><strong>D.</strong> $35$</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">$I = \int_{-5}^5 \left[f^\prime(x) + 2 \right] \mathrm{d}x$ <br> $= \int_{-5}^5 f^\prime(x)  \mathrm{d}x + \int_{-5}^5 2\mathrm{d}x
- = f(x)|_{-5}^5+2x|_{-5}^5 = f(5)-f(-5)+2.5-2.(-5) = 9+ 6+20=35 $</div>
-              </details>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">$I = \int_{-5}^5 \left[f^\prime(x) + 2 \right] \mathrm{d}x$ <br> $= \int_{-5}^5 f^\prime(x)  \mathrm{d}x + \int_{-5}^5 2\mathrm{d}x
+ = f(x)|_{-5}^5+2x|_{-5}^5 = f(5)-f(-5)+2.5-2.(-5) = 9+ 6+20=35 $</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 11</span>
-                <span class="q-ans-pill">Đáp án: C</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 11</span><span class="q-ans-pill">Đáp án: C</span></div>
               <div class="q-stem">Biết rằng hàm số $f(x) = ax^2 + bx + c$ thỏa mãn $\displaystyle\int\limits_0^1 f(x)\,\mathrm{d}x = -\dfrac{4}{3}$, $\displaystyle\int\limits_0^2 f(x)\,\mathrm{d}x = \dfrac{16}{3}$ và $\displaystyle\int\limits_0^3 f(x)\,\mathrm{d}x = 26$. Tính $P = a + b + c$.</div>
               
               <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{3}{5}$</div><div class="opt-item"><strong>B.</strong> $-\dfrac{5}{3}$</div><div class="opt-item correct"><strong>C.</strong> $\dfrac{5}{3}$</div><div class="opt-item"><strong>D.</strong> $-\dfrac{3}{5}$</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Đặt $F(x) = \dfrac{a}{3}x^3 + \dfrac{b}{2}x^2 + cx$. Giải hệ $F(1)=-\dfrac{4}{3}, F(2)=\dfrac{16}{3}, F(3)=26$ ta được $a=3, b=2, c=-\dfrac{10}{3}$. Suy ra $P = a + b + c = \dfrac{5}{3}$.</div>
-              </details>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Đặt $F(x) = \dfrac{a}{3}x^3 + \dfrac{b}{2}x^2 + cx$. Giải hệ $F(1)=-\dfrac{4}{3}, F(2)=\dfrac{16}{3}, F(3)=26$ ta được $a=3, b=2, c=-\dfrac{10}{3}$. Suy ra $P = a + b + c = \dfrac{5}{3}$.</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 12</span>
-                <span class="q-ans-pill">Đáp án: C</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 12</span><span class="q-ans-pill">Đáp án: C</span></div>
               <div class="q-stem">Nếu $\displaystyle\int\limits_2^m x^3\,\mathrm{d}x = 8$ thì giá trị của $m$ bằng</div>
               
               <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $2\sqrt[4]{3}$</div><div class="opt-item"><strong>B.</strong> $-2\sqrt{3}$</div><div class="opt-item correct"><strong>C.</strong> $\pm 2\sqrt[4]{3}$</div><div class="opt-item"><strong>D.</strong> $-2\sqrt[4]{3}$</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Ta có $\left.\dfrac{x^4}{4}\right|_2^m = 8 \Leftrightarrow \dfrac{m^4}{4} - 4 = 8 \Leftrightarrow m^4 = 48 \Leftrightarrow m = \pm 2\sqrt[4]{3}$.</div>
-              </details>
-            </article>
-            <h2 class="part-title" id="phan-2">Phần II. Trắc nghiệm đúng sai</h2>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $\left.\dfrac{x^4}{4}\right|_2^m = 8 \Leftrightarrow \dfrac{m^4}{4} - 4 = 8 \Leftrightarrow m^4 = 48 \Leftrightarrow m = \pm 2\sqrt[4]{3}$.</div></details>
+            </article><h2 class="part-title" id="phan-2">Phần II. Trắc nghiệm đúng sai</h2>
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 1</span>
-                <span class="q-ans-pill">Đáp án: SSĐS</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp án: SSĐS</span></div>
               <div class="q-stem">Cho hai tích phân $\int\limits_{-2}^{7} f(x) \mathrm{d}x = -2$ và tích phân $\int\limits_{-2}^{7} g(x) \mathrm{d}x = -8$. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
               
               <div class="opts-tf"><div class="opt-item wrong-tf"><strong>a)</strong> <span class="badge-false">SAI</span> $\int\limits_{-2}^7 \left(-9f(x) - 7\right) \mathrm{d}x =$ $-17$</div><div class="opt-item wrong-tf"><strong>b)</strong> <span class="badge-false">SAI</span> $\int\limits_{-2}^7 \left(-f(x) - 2 g(x)\right) \mathrm{d}x =$ $-14$</div><div class="opt-item correct"><strong>c)</strong> <span class="badge-true">ĐÚNG</span> $\int\limits_{-2}^7 3g(x) \mathrm{d}x =$ $-24$</div><div class="opt-item wrong-tf"><strong>d)</strong> <span class="badge-false">SAI</span> $\int\limits_{-2}^7 \left(-9g(x) + 3x\right) \mathrm{d}x =$ $\dfrac{9}{2}$</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-false">SAI</span> $\int\limits_{-2}^7 \left(-9f(x)-7\right) \mathrm{d}x =
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-false">SAI</span> $\int\limits_{-2}^7 \left(-9f(x)-7\right) \mathrm{d}x =
 -9\int\limits_{-2}^7f(x)  \mathrm{d}x -7\int\limits_{-2}^7  \mathrm{d}x
  = -9 \times (-2)-7x\bigg|_{-2}^7 = 18-7(7+2) =  -45$</li><li><strong>b)</strong> <span class="badge-false">SAI</span> $\int\limits_{-2}^7 \left(-f(x)-2 g(x)\right) \mathrm{d}x =
 -\int\limits_{-2}^7 f(x) \mathrm{d}x - 2\int\limits_{-2}^7  g(x)  \mathrm{d}x =-1 \times (-2) -2 \times (-8) = 18 $</li><li><strong>c)</strong> <span class="badge-true">ĐÚNG</span> $\int\limits_{-2}^7 3g(x) \mathrm{d}x = 3\int\limits_{-2}^7 g(x) \mathrm{d}x = 3 \times (-8) = -24$</li><li><strong>d)</strong> <span class="badge-false">SAI</span> $\int\limits_{-2}^7 \left(-9g(x)+3x\right) \mathrm{d}x
 = -9\int\limits_{-2}^7 g(x) \mathrm{d}x +3\int\limits_{-2}^7 x \mathrm{d}x
 = -9\times (-8) +3\left( \dfrac{x^2}{2} \right)\bigg|_{-2}^7
-= 72+3\left(\dfrac{ 7^2 }{2}-\dfrac{ (-2)^2 }{2} \right) = \dfrac{279}{2} $</li></ul></div>
-              </details>
+= 72+3\left(\dfrac{ 7^2 }{2}-\dfrac{ (-2)^2 }{2} \right) = \dfrac{279}{2} $</li></ul></div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 2</span>
-                <span class="q-ans-pill">Đáp án: SSĐĐ</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp án: SSĐĐ</span></div>
               <div class="q-stem">Cho tích phân $I=\int\limits_{a}^{b} \left( -2x^2 + 5x - 6 \right) \mathrm{d}x$ và tích phân $J = \int\limits_{a}^{b} 8x^7 \mathrm{d}x$. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
               
               <div class="opts-tf"><div class="opt-item wrong-tf"><strong>a)</strong> <span class="badge-false">SAI</span> Với $a = -3; b=5$ thì $I = - \dfrac{334}{3}$</div><div class="opt-item wrong-tf"><strong>b)</strong> <span class="badge-false">SAI</span> $I + J=  \left(x^7 - \dfrac{2}{3}x^2 + \dfrac{5}{2}x - 6  \right)\bigg|_a^b$</div><div class="opt-item correct"><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Với $a=-5;b=9$ thì $J = 42656096$</div><div class="opt-item correct"><strong>d)</strong> <span class="badge-true">ĐÚNG</span> $\int\limits_a^b 8x^7 \mathrm{d}x =    \left(b^8 - a^8 \right)$</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-false">SAI</span> Ta có: $\int\limits_{-3}^5 \left(-2x^2+5x-6 \right) \mathrm{d}x
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-false">SAI</span> Ta có: $\int\limits_{-3}^5 \left(-2x^2+5x-6 \right) \mathrm{d}x
  = \left(- \dfrac{2}{3}x^3+\dfrac{5}{2}x^2-6x \right)\bigg|_{-3}^5= - \dfrac{328}{3}$</li><li><strong>b)</strong> <span class="badge-false">SAI</span> Ta có: $I+J =\int\limits_a^b \left(-2x^2+5x-6 \right) \mathrm{d}x +\int\limits_a^b 8x^7 \mathrm{d}x
  = \int\limits_a^b \left(8x^7-2x^2+5x-6 \right) \mathrm{d}x
   = \left(x^8- \dfrac{2}{3}x^3+\dfrac{5}{2}x^2-6x  \right)\bigg|_a^b$</li><li><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $\int\limits_{-5}^{9} 8x^7 \mathrm{d}x
 = x^8\bigg|_{-5}^{9} = 1.9^8-1.(-5)^8 = 42656096$</li><li><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $\int\limits_a^b 8x^7 \mathrm{d}x = x^8\bigg|_a^b = b^8-a^8
-= \left(b^8-a^8\right)$</li></ul></div>
-              </details>
+= \left(b^8-a^8\right)$</li></ul></div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 3</span>
-                <span class="q-ans-pill">Đáp án: ĐĐSĐ</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp án: ĐĐSĐ</span></div>
               <div class="q-stem">Tốc độ di chuyển $v(t)$ của một ca nô trong khoảng thời gian $t$ giây được xác định như hình vẽ bên. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
-              <div class="graph-box"><svg viewBox="0 0 360 220" class="graph-svg" role="img" aria-label="Đồ thị vận tốc theo thời gian">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-  </defs>
+              <div class="graph-box"><svg viewBox="0 0 360 220" class="graph-svg" role="img" aria-label="Đồ thị">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs>
   <polygon points="46.0,186.0 46.0,186.0 89.9,54.2 153.2,54.2 284.8,186.0 284.8,186.0" fill="rgba(20, 184, 166, 0.12)"/>
   <line x1="89.9" y1="186.0" x2="89.9" y2="54.2" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="46.0" y1="54.2" x2="89.9" y2="54.2" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="153.2" y1="186.0" x2="153.2" y2="54.2" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="46.0" y1="54.2" x2="153.2" y2="54.2" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/>
   <line x1="32.0" y1="186.0" x2="346" y2="186.0" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
@@ -527,31 +221,19 @@
   <polyline points="46.0,186.0 89.9,54.2 153.2,54.2 284.8,186.0" fill="none" stroke="#0f766e" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
   <circle cx="46.0" cy="186.0" r="3.2" fill="#0f766e"/><circle cx="89.9" cy="54.2" r="3.2" fill="#0f766e"/><circle cx="153.2" cy="54.2" r="3.2" fill="#0f766e"/><circle cx="284.8" cy="186.0" r="3.2" fill="#0f766e"/>
   <text x="40.0" y="201.0" text-anchor="end" font-size="11" font-weight="600" fill="#334155">O</text>
-  <text x="89.9" y="201.0" text-anchor="middle" font-size="11" fill="#334155">9</text><text x="153.2" y="201.0" text-anchor="middle" font-size="11" fill="#334155">22</text><text x="284.8" y="201.0" text-anchor="middle" font-size="11" fill="#334155">49</text>
-  <text x="39.0" y="58.2" text-anchor="end" font-size="11" fill="#334155">14</text>
+  <text x="89.9" y="201.0" text-anchor="middle" font-size="11" fill="#334155">9</text><text x="153.2" y="201.0" text-anchor="middle" font-size="11" fill="#334155">22</text><text x="284.8" y="201.0" text-anchor="middle" font-size="11" fill="#334155">49</text><text x="39.0" y="58.2" text-anchor="end" font-size="11" fill="#334155">14</text>
   <text x="350" y="203.0" text-anchor="end" font-size="11.5" font-style="italic" font-weight="600" fill="#0f172a">t (s)</text>
   <text x="54.0" y="16" text-anchor="start" font-size="11.5" font-style="italic" font-weight="600" fill="#0f172a">v (m/s)</text>
 </svg></div>
               <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Từ thời điểm $22$ giây đến $49$ giây vận tốc của ca nô được biểu diễn theo công thức $v(t)=- \dfrac{14}{27}t + \dfrac{686}{27}$</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Quãng đường ca nô đi được trong $9$ giây đầu tiên được tính theo công thức $s(t) = \int\limits_{0}^{9} \dfrac{14}{9}t \mathrm{d}t$</div><div class="opt-item wrong-tf"><strong>c)</strong> <span class="badge-false">SAI</span> Quãng đường ca nô đi được từ lúc bắt đầu đến lúc dừng lại là $371$ m</div><div class="opt-item correct"><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Tại thời điểm $t=9$ s vận tốc của ca nô là $v=14$ m/s</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Ta có: đồ thị hàm vận tốc $v(t) = at + b$ đi qua hai điểm $C(22;14)$ và $D(49;0)$ <br> Vậy ta có: $\heva{& 22a + b = 14 \\ & 49a + b=0 } \Leftrightarrow \heva{&a= - \dfrac{14}{27} \\& b = \dfrac{686}{27} }$. Vậy $v(t) = - \dfrac{14}{27}t + \dfrac{686}{27}$</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Ta có: trong $9$ giây đầu tiên thì hàm vận tốc của cano $v(t) = at + b$ đi qua điểm $O(0;0)$ và $A(9;14)$ <br> Vậy ta có: $\heva{& 0.a + b = 0 \\ & 9a + b=14 } \Leftrightarrow \heva{&a = \dfrac{14}{9} \\&b=0 }$. Vậy $v(t) = \dfrac{14}{9}t$ <br> Ta có quãng đường $s=\int\limits_{0}^{9} v(t) \mathrm{d}t = \int\limits_{0}^{9} \dfrac{14}{9}t  \mathrm{d}t$</li><li><strong>c)</strong> <span class="badge-false">SAI</span> Ta có ca nô đi từ lúc bắt đầu đến lúc dừng lại thì đi qua 3 giai đoạn. <br> Vậy quãng đường $s=\int\limits_{0}^{49} v(t) \mathrm{d}t
-= \int\limits_{0}^{9} v(t) \mathrm{d}t + \int\limits_{9}^{22} v(t) \mathrm{d}t + \int\limits_{22}^{49} v(t) \mathrm{d}t$ $= 63 + 182 + 189 = 434$ m</li><li><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Dựa vào đồ thị, thời điểm $t=9$ giây thì vận tốc là $v=14$ m/s</li></ul></div>
-              </details>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Ta có: đồ thị hàm vận tốc $v(t) = at + b$ đi qua hai điểm $C(22;14)$ và $D(49;0)$ <br> Vậy ta có: $\heva{& 22a + b = 14 \\ & 49a + b=0 } \Leftrightarrow \heva{&a= - \dfrac{14}{27} \\& b = \dfrac{686}{27} }$. Vậy $v(t) = - \dfrac{14}{27}t + \dfrac{686}{27}$</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Ta có: trong $9$ giây đầu tiên thì hàm vận tốc của cano $v(t) = at + b$ đi qua điểm $O(0;0)$ và $A(9;14)$ <br> Vậy ta có: $\heva{& 0.a + b = 0 \\ & 9a + b=14 } \Leftrightarrow \heva{&a = \dfrac{14}{9} \\&b=0 }$. Vậy $v(t) = \dfrac{14}{9}t$ <br> Ta có quãng đường $s=\int\limits_{0}^{9} v(t) \mathrm{d}t = \int\limits_{0}^{9} \dfrac{14}{9}t  \mathrm{d}t$</li><li><strong>c)</strong> <span class="badge-false">SAI</span> Ta có ca nô đi từ lúc bắt đầu đến lúc dừng lại thì đi qua 3 giai đoạn. <br> Vậy quãng đường $s=\int\limits_{0}^{49} v(t) \mathrm{d}t
+= \int\limits_{0}^{9} v(t) \mathrm{d}t + \int\limits_{9}^{22} v(t) \mathrm{d}t + \int\limits_{22}^{49} v(t) \mathrm{d}t$ $= 63 + 182 + 189 = 434$ m</li><li><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Dựa vào đồ thị, thời điểm $t=9$ giây thì vận tốc là $v=14$ m/s</li></ul></div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 4</span>
-                <span class="q-ans-pill">Đáp án: ĐSĐĐ</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp án: ĐSĐĐ</span></div>
               <div class="q-stem">Biểu đồ vận tốc -- thời gian của một chuyến tàu điện được minh hoạ trong biểu đồ bên cạnh. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
-              <div class="graph-box"><svg viewBox="0 0 360 220" class="graph-svg" role="img" aria-label="Đồ thị vận tốc theo thời gian">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-  </defs>
+              <div class="graph-box"><svg viewBox="0 0 360 220" class="graph-svg" role="img" aria-label="Đồ thị">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs>
   <polygon points="46.0,186.0 46.0,186.0 85.7,49.4 105.6,49.4 185.0,121.6 244.5,121.6 284.2,186.0 284.2,186.0" fill="rgba(20, 184, 166, 0.12)"/>
   <line x1="85.7" y1="186.0" x2="85.7" y2="49.4" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="46.0" y1="49.4" x2="85.7" y2="49.4" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="105.6" y1="186.0" x2="105.6" y2="49.4" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="46.0" y1="49.4" x2="105.6" y2="49.4" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="185.0" y1="186.0" x2="185.0" y2="121.6" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="46.0" y1="121.6" x2="185.0" y2="121.6" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="244.5" y1="186.0" x2="244.5" y2="121.6" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="46.0" y1="121.6" x2="244.5" y2="121.6" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/>
   <line x1="32.0" y1="186.0" x2="346" y2="186.0" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
@@ -559,26 +241,18 @@
   <polyline points="46.0,186.0 85.7,49.4 105.6,49.4 185.0,121.6 244.5,121.6 284.2,186.0" fill="none" stroke="#0f766e" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
   <circle cx="46.0" cy="186.0" r="3.2" fill="#0f766e"/><circle cx="85.7" cy="49.4" r="3.2" fill="#0f766e"/><circle cx="105.6" cy="49.4" r="3.2" fill="#0f766e"/><circle cx="185.0" cy="121.6" r="3.2" fill="#0f766e"/><circle cx="244.5" cy="121.6" r="3.2" fill="#0f766e"/><circle cx="284.2" cy="186.0" r="3.2" fill="#0f766e"/>
   <text x="40.0" y="201.0" text-anchor="end" font-size="11" font-weight="600" fill="#334155">O</text>
-  <text x="85.7" y="201.0" text-anchor="middle" font-size="11" fill="#334155">0.2</text><text x="105.6" y="201.0" text-anchor="middle" font-size="11" fill="#334155">0.3</text><text x="185.0" y="201.0" text-anchor="middle" font-size="11" fill="#334155">0.7</text><text x="244.5" y="201.0" text-anchor="middle" font-size="11" fill="#334155">1</text><text x="284.2" y="201.0" text-anchor="middle" font-size="11" fill="#334155">1.2</text>
-  <text x="39.0" y="125.6" text-anchor="end" font-size="11" fill="#334155">33</text><text x="39.0" y="53.4" text-anchor="end" font-size="11" fill="#334155">70</text>
+  <text x="85.7" y="201.0" text-anchor="middle" font-size="11" fill="#334155">0.2</text><text x="105.6" y="201.0" text-anchor="middle" font-size="11" fill="#334155">0.3</text><text x="185.0" y="201.0" text-anchor="middle" font-size="11" fill="#334155">0.7</text><text x="244.5" y="201.0" text-anchor="middle" font-size="11" fill="#334155">1</text><text x="284.2" y="201.0" text-anchor="middle" font-size="11" fill="#334155">1.2</text><text x="39.0" y="125.6" text-anchor="end" font-size="11" fill="#334155">33</text><text x="39.0" y="53.4" text-anchor="end" font-size="11" fill="#334155">70</text>
   <text x="350" y="203.0" text-anchor="end" font-size="11.5" font-style="italic" font-weight="600" fill="#0f172a">t (h)</text>
   <text x="54.0" y="16" text-anchor="start" font-size="11.5" font-style="italic" font-weight="600" fill="#0f172a">v(t) (km/h)</text>
 </svg></div>
               <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Từ phút thứ $18$ đến phút $60$, tàu điện di chuyển với vận tốc là $v(t)=\heva{& - \dfrac{185}{2}t + \dfrac{391}{4}       \text{khi}   0.3 \le t \le 0.7  \\& 33                     \text{khi}    0.7 \le t \le 1  }$</div><div class="opt-item wrong-tf"><strong>b)</strong> <span class="badge-false">SAI</span> Quãng đường vật đi được từ $0$ đến $72$ phút là $44.5$ km</div><div class="opt-item correct"><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Quãng đường đi được trong $42$ phút đầu tiên của tàu là $34.6$ km</div><div class="opt-item correct"><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Quãng đường đi được sau $12$ phút là $7$ km</div></div>
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Từ phút 18 đến phút $42$ tàu đi với vận tốc $v(t)$ đi qua $C(0.3;70)$ và $D(0.7;33)$ <br> Ta có: $\heva{&0.3a + b=70 \\& 0.7a + b=33 } \Leftrightarrow \heva{&a=- \dfrac{185}{2} \\ &b=\dfrac{391}{4} }$ <br> Vậy $v(t) = - \dfrac{185}{2}t + \dfrac{391}{4}$ <br> Từ phút thứ $42$ đến phút thứ $60$ tàu di chuyển với vận tốc không đổi là $v = 33$ km/h<br> Vậy từ phút thứ $18$ đến phút $60$, tàu di chuyển với công thức vận tốc (km/h) $$v(t) = \heva{& - \dfrac{185}{2}t + \dfrac{391}{4}       \text{khi}   0.3 \le t \le 0.7  \\& 33                     \text{khi}    0.7 \le t \le 1  }$$</li><li><strong>b)</strong> <span class="badge-false">SAI</span> Ta có: $\heva{&0a + b=0 \\& 0.2a + b=70 } \Leftrightarrow \heva{&a=350 \\ &b=0 }$ <br> Vậy $v(t) = 350t$. Vậy quãng đường đi được trong $12$ phút là $s=\int\limits_{0}^{0.2} v(t) \mathrm{d}t
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Từ phút 18 đến phút $42$ tàu đi với vận tốc $v(t)$ đi qua $C(0.3;70)$ và $D(0.7;33)$ <br> Ta có: $\heva{&0.3a + b=70 \\& 0.7a + b=33 } \Leftrightarrow \heva{&a=- \dfrac{185}{2} \\ &b=\dfrac{391}{4} }$ <br> Vậy $v(t) = - \dfrac{185}{2}t + \dfrac{391}{4}$ <br> Từ phút thứ $42$ đến phút thứ $60$ tàu di chuyển với vận tốc không đổi là $v = 33$ km/h<br> Vậy từ phút thứ $18$ đến phút $60$, tàu di chuyển với công thức vận tốc (km/h) $$v(t) = \heva{& - \dfrac{185}{2}t + \dfrac{391}{4}       \text{khi}   0.3 \le t \le 0.7  \\& 33                     \text{khi}    0.7 \le t \le 1  }$$</li><li><strong>b)</strong> <span class="badge-false">SAI</span> Ta có: $\heva{&0a + b=0 \\& 0.2a + b=70 } \Leftrightarrow \heva{&a=350 \\ &b=0 }$ <br> Vậy $v(t) = 350t$. Vậy quãng đường đi được trong $12$ phút là $s=\int\limits_{0}^{0.2} v(t) \mathrm{d}t
 = \int\limits_{0}^{0.2} 350t  \mathrm{d}t = 7$ km<br> Từ phút 12 đến phút $18$ tàu di chuyển với vận tốc không đổi là $70$ km/h $\Rightarrow s_2 = \int\limits_{0.2}^{0.3} 70 \mathrm{d}t =7$ km <br> Từ phút 18 đến phút $42$ tàu đi với vận tốc $v(t)$ đi qua $C(0.3;70)$ và $D(0.7;33)$ <br> Ta có: $\heva{&0.3a + b=70 \\& 0.7a + b=33 } \Leftrightarrow \heva{&a=- \dfrac{185}{2} \\ &b=\dfrac{391}{4} }$ <br> Vậy $v(t) = - \dfrac{185}{2}t + \dfrac{391}{4}$. Vậy quãng đường đi được từ phút $18$ đến phút $42$ là $s=\int\limits_{0.3}^{0.7} \left(- \dfrac{185}{2}t + \dfrac{391}{4}\right) \mathrm{d}t = 20.6$ km<br> Từ phút thứ $42$ đến phút thứ $60$ tàu di chuyển với vận tốc không đổi là $v = 33$ km/h $\Rightarrow \int\limits_{0.7}^{1} 33 \mathrm{d}t = 9.9$ <br> Từ phút 60 đến lúc dừng lại là phút thứ $72$ tàu di chuyển với vận tốc $v(t)$ đi qua điểm $F(0.7;33)$ và $G(1;0)$ <br> Ta có: $\heva{& 0.7a + b=33 \\& 1a + b=0 } \Leftrightarrow \heva{&a = -165\\ b = 198 }$ <br> Vậy quãng đường phút 60 đến lúc dừng lại là phút thứ $72$ tàu di chuyển được là $\int\limits_{1}^{1.2} \left(-165t + 198 \right) \mathrm{d}t = 3.3$ km<br> Vậy quãng đường tàu đi được cho đến lúc dừng lại là $s=47.8$ km</li><li><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Ta có: sau $12$ phút đầu, tàu đi với vận tốc $v(t)$ đi qua $O(0;0)$ và $A(0.2;70)$ <br> Ta có: $\heva{&0a + b=0 \\& 0.2a + b=70 } \Leftrightarrow \heva{&a=350 \\ &b=0 }$ <br> Vậy $v(t) = 350t$. Vậy quãng đường đi được trong $12$ phút là $s=\int\limits_{0}^{0.2} v(t) \mathrm{d}t
 = \int\limits_{0}^{0.2} 350t  \mathrm{d}t = 7$ km<br> Từ phút 12 đến phút $18$ tàu di chuyển với vận tốc không đổi là $70$ km/h $\Rightarrow s_2 = \int\limits_{0.2}^{0.3} 70 \mathrm{d}t =7$ km <br> Từ phút 18 đến phút $42$ tàu đi với vận tốc $v(t)$ đi qua $C(0.3;70)$ và $D(0.7;33)$ <br> Ta có: $\heva{&0.3a + b=70 \\& 0.7a + b=33 } \Leftrightarrow \heva{&a=- \dfrac{185}{2} \\ &b=\dfrac{391}{4} }$ <br> Vậy $v(t) = - \dfrac{185}{2}t + \dfrac{391}{4}$. Vậy quãng đường đi được từ phút $18$ đến phút $42$ là $s=\int\limits_{0.3}^{0.7} \left(- \dfrac{185}{2}t + \dfrac{391}{4}\right) \mathrm{d}t = 20.6$ km<br> Vậy quãng đường đi được trong $42$ phút đầu của tàu là $s=34.6$ km</li><li><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Ta có sau $12$ phút đầu, tàu đi với vận tốc $v(t)$ đi qua $O(0;0)$ và $A(0.2;70)$ <br> Ta có: $\heva{&0a + b=0 \\& 0.2a + b=70 } \Leftrightarrow \heva{&a=350 \\ &b=0 }$ <br> Vậy $v(t) = 350t$. Vậy quãng đường đi được trong $12$ phút là $s=\int\limits_{0}^{0.2} v(t) \mathrm{d}t
-= \int\limits_{0}^{0.2} 350t  \mathrm{d}t = 7$ km</li></ul></div>
-              </details>
-            </article>
-            <h2 class="part-title" id="phan-3">Phần III. Trắc nghiệm trả lời ngắn</h2>
+= \int\limits_{0}^{0.2} 350t  \mathrm{d}t = 7$ km</li></ul></div></details>
+            </article><h2 class="part-title" id="phan-3">Phần III. Trắc nghiệm trả lời ngắn</h2>
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 1</span>
-                <span class="q-ans-pill">Đáp số: $58$</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp số: $58$</span></div>
               <div class="q-stem">Biết rằng tốc độ (km/phút) của một ca nô cao tốc thay đổi theo thời gian $t$ phút như sau: $v(t) = \heva{
 &\dfrac{4}{3}t     \text{khi}       0\le t \le 3\\
 & 4    \text{khi}       3< t \le 9 \\
@@ -586,75 +260,43 @@
 }$. Tính quãng đường (km) ca nô di chuyển trong khoảng thời gian từ 0 phút đến 23 phút (làm tròn đến chữ số hàng đơn vị)</div>
               
               
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Quãng đường ca nô đi được là $$s = \int\limits_0^{23} v(t) \mathrm{d}t$$ $$= \int\limits_0^{23} v(t) \mathrm{d}t
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Quãng đường ca nô đi được là $$s = \int\limits_0^{23} v(t) \mathrm{d}t$$ $$= \int\limits_0^{23} v(t) \mathrm{d}t
  = \int\limits_0^{3} v(t) \mathrm{d}t + \int\limits_{3}^{9} v(t) \mathrm{d}t + \int\limits_{9}^{23} v(t) \mathrm{d}t
-=58km$$</div>
-              </details>
+=58km$$</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 2</span>
-                <span class="q-ans-pill">Đáp số: $240$</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp số: $240$</span></div>
               <div class="q-stem">Một ô tô đang chuyển động với vận tốc 30 m/s thì người lái xe đạp phanh. Từ thời điểm đó, ô tô chuyển động thẳng, chậm dần đều với vận tốc biến thiên theo thời gian được xác định bởi quy luật $v(t) = -5t + 30$ trong đó là khoảng thời gian tính bằng giây kể từ lúc người lái xe bắt đầu đạp phanh. Tính quãng đường (m) ô tô di chuyển được trong $11$ giây cuối cùng</div>
               
               
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Khi xe đang chạy thì vận tốc là 30 m/s $\Rightarrow t_1 =0$ <br> Khi xe dừng hẳn thì vận tốc là 0 m/s $\Rightarrow t_2 =6$ <br> Vậy thời gian lúc đạp phanh đến lúc xe dừng hẳn là $6$ giây<br> Vậy trong $11$ giây có $5$ giây xe di chuyển với vận tốc 30 m/s<br> Khi đó quãng đường oto di chuyển là $s = 30\cdot 5 + \int\limits_{0}^{6} v(t)\,\mathrm{d}t = 150 +
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Khi xe đang chạy thì vận tốc là 30 m/s $\Rightarrow t_1 =0$ <br> Khi xe dừng hẳn thì vận tốc là 0 m/s $\Rightarrow t_2 =6$ <br> Vậy thời gian lúc đạp phanh đến lúc xe dừng hẳn là $6$ giây<br> Vậy trong $11$ giây có $5$ giây xe di chuyển với vận tốc 30 m/s<br> Khi đó quãng đường oto di chuyển là $s = 30\cdot 5 + \int\limits_{0}^{6} v(t)\,\mathrm{d}t = 150 +
             \int\limits_{0}^{6} \left(-5t+30\right) \mathrm{d}t
             =\left.\left(- \dfrac{5}{2}t^2+30t \right) \right|_0^{6}
-            = - \dfrac{5}{2}.(6^2-0^2)+30.(6-0) = 150 +  90=240.0m$</div>
-              </details>
+            = - \dfrac{5}{2}.(6^2-0^2)+30.(6-0) = 150 +  90=240.0m$</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 3</span>
-                <span class="q-ans-pill">Đáp số: $75{,}7$</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp số: $75{,}7$</span></div>
               <div class="q-stem">Một vật di chuyển với gia tốc $a(t) = -\dfrac{ 16 }{(4 + 2t)^2 }$. Khi $t=0$ thì vận tốc của vật là $v(t) = 26$ m/s . Tính quãng đường (m) vật đó di chuyển được trong $3$ giây đầu tiên (làm tròn đến chữ số hàng phần mười)</div>
               
               
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Ta có: $v(t) = \int a(t) \mathrm{d}t = \int \left[ -\dfrac{ 16 }{(4+2t)^2 } \right] \mathrm{d}t
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $v(t) = \int a(t) \mathrm{d}t = \int \left[ -\dfrac{ 16 }{(4+2t)^2 } \right] \mathrm{d}t
 = \dfrac{ 8 }{4+2t} +C$<br> Khi $t=0$ thì vận tốc của vật là $v(t) = 26 \Rightarrow \dfrac{ 8 }{4 + 2.0} + C = 26$ $\Rightarrow C = 24$ <br> Vậy $v(t) = \dfrac{ 8 }{4 + 2t} + 24$ <br> Vậy quãng đường vật di chuyển trong $3$ giây đầu tiên là $s = \int\limits_0^3 \left(\dfrac{ 8 }{4+2t} + 24\right) \mathrm{d}t
- = 75.7$ m</div>
-              </details>
+ = 75.7$ m</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 4</span>
-                <span class="q-ans-pill">Đáp số: $17{,}4$</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp số: $17{,}4$</span></div>
               <div class="q-stem">Một ô tô bắt đầu chuyển động thẳng đều với vận tốc $v_0$, sau $6$ giây chuyển động thì gặp chướng ngại vật nên bắt đầu giảm tốc độ với vận tốc chuyển động $v(t) = -\dfrac{2}{3}t + a \quad (m/s), \quad (t \geq 6)$ cho đến khi dừng hẳn. Biết rằng kể từ lúc chuyển động đến lúc dừng thì ô tô đi được quãng đường là $186$ m. Tìm $v_0$ (\text{làm tròn đến hàng phần mười})</div>
               
               
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Ta có quãng đường xe đi được trong $6$ giây đầu là $s=v_0.t = 6v_0$ <br> Tại thời điểm $t = 6$, vận tốc chính là $v_0$: $v_0 = -\dfrac{2}{3}\times 6 + a \Rightarrow a=v_0 - 4$ <br> Khi xe dừng lại thì $v=0$ tức $-\dfrac{2}{3}t + a=0 \Rightarrow t = \dfrac{3}{2}.a$ $\Rightarrow t = \dfrac{3}{2}\times  \left(v_0 - 4\right) = \dfrac{3}{2}v_0 - 6$ <br> Khi bắt đầu xe giảm tốc thì $$s_2=\int\limits_{t_1}^{t2} v(t) \mathrm{d}t
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có quãng đường xe đi được trong $6$ giây đầu là $s=v_0.t = 6v_0$ <br> Tại thời điểm $t = 6$, vận tốc chính là $v_0$: $v_0 = -\dfrac{2}{3}\times 6 + a \Rightarrow a=v_0 - 4$ <br> Khi xe dừng lại thì $v=0$ tức $-\dfrac{2}{3}t + a=0 \Rightarrow t = \dfrac{3}{2}.a$ $\Rightarrow t = \dfrac{3}{2}\times  \left(v_0 - 4\right) = \dfrac{3}{2}v_0 - 6$ <br> Khi bắt đầu xe giảm tốc thì $$s_2=\int\limits_{t_1}^{t2} v(t) \mathrm{d}t
 = \int\limits_0^{ \dfrac{3}{2}v_0 - 6 } \left( -\dfrac{2}{3}t + v_0 - 4  \right)\mathrm{d}t
-= \left(-\dfrac{1}{3}t^2 + v_0.t - 4t\right)\bigg|_0^{\dfrac{3}{2}v_0 - 6}$$ $$=- \dfrac{1}{3} \left(\dfrac{3}{2}v_0 - 6\right)^2 + v_0\left(\dfrac{3}{2}v_0 - 6\right) - 4\left(\dfrac{3}{2}v_0 - 6\right)$$ $$=- \dfrac{1}{3} \left(\dfrac{9}{4}v_0^2 - 9v_0 + 36\right) + \dfrac{3}{2}v_0^2 - 6v_0 - 6v_0 + 24$$ $$=- \dfrac{3}{4}v_0^2 + 3v_0 - 12 + \dfrac{3}{2}v_0^2 - 6v_0 - 6v_0 + 24= \dfrac{3}{4}v_0^2 - 9v_0 + 12$$ Ta có: $s=s_1 + s_2 \Leftrightarrow 186 = 6v_0 + \dfrac{3}{4}v_0^2 - 9v_0 + 12$ $$\Leftrightarrow \dfrac{3}{4}v_0^2 - 3v_0 - 174=0 \Leftrightarrow \hoac{&v_0=17.362291495737217\\&v_0=-13.362291495737217 }$$ Vậy vận tốc $v_0 = 17.362291495737217 \approx 17.4$ m/s</div>
-              </details>
+= \left(-\dfrac{1}{3}t^2 + v_0.t - 4t\right)\bigg|_0^{\dfrac{3}{2}v_0 - 6}$$ $$=- \dfrac{1}{3} \left(\dfrac{3}{2}v_0 - 6\right)^2 + v_0\left(\dfrac{3}{2}v_0 - 6\right) - 4\left(\dfrac{3}{2}v_0 - 6\right)$$ $$=- \dfrac{1}{3} \left(\dfrac{9}{4}v_0^2 - 9v_0 + 36\right) + \dfrac{3}{2}v_0^2 - 6v_0 - 6v_0 + 24$$ $$=- \dfrac{3}{4}v_0^2 + 3v_0 - 12 + \dfrac{3}{2}v_0^2 - 6v_0 - 6v_0 + 24= \dfrac{3}{4}v_0^2 - 9v_0 + 12$$ Ta có: $s=s_1 + s_2 \Leftrightarrow 186 = 6v_0 + \dfrac{3}{4}v_0^2 - 9v_0 + 12$ $$\Leftrightarrow \dfrac{3}{4}v_0^2 - 3v_0 - 174=0 \Leftrightarrow \hoac{&v_0=17.362291495737217\\&v_0=-13.362291495737217 }$$ Vậy vận tốc $v_0 = 17.362291495737217 \approx 17.4$ m/s</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 5</span>
-                <span class="q-ans-pill">Đáp số: $861$</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 5</span><span class="q-ans-pill">Đáp số: $861$</span></div>
               <div class="q-stem">Một vật chuyển động thẳng với đồ thị vận tốc trong khoảng thời gian như hình vẽ bên. Tính giá trị $\int_0^{33} v(t) \mathrm{d}t$</div>
-              <div class="graph-box"><svg viewBox="0 0 360 220" class="graph-svg" role="img" aria-label="Đồ thị vận tốc theo thời gian">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-  </defs>
+              <div class="graph-box"><svg viewBox="0 0 360 220" class="graph-svg" role="img" aria-label="Đồ thị">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs>
   <polygon points="46.0,186.0 46.0,186.0 88.3,144.6 222.3,50.8 278.7,177.7 278.7,186.0" fill="rgba(20, 184, 166, 0.12)"/>
   <line x1="88.3" y1="186.0" x2="88.3" y2="144.6" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="46.0" y1="144.6" x2="88.3" y2="144.6" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="222.3" y1="186.0" x2="222.3" y2="50.8" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="46.0" y1="50.8" x2="222.3" y2="50.8" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="278.7" y1="186.0" x2="278.7" y2="177.7" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/><line x1="46.0" y1="177.7" x2="278.7" y2="177.7" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/>
   <line x1="32.0" y1="186.0" x2="346" y2="186.0" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
@@ -662,41 +304,35 @@
   <polyline points="46.0,186.0 88.3,144.6 222.3,50.8 278.7,177.7" fill="none" stroke="#0f766e" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
   <circle cx="46.0" cy="186.0" r="3.2" fill="#0f766e"/><circle cx="88.3" cy="144.6" r="3.2" fill="#0f766e"/><circle cx="222.3" cy="50.8" r="3.2" fill="#0f766e"/><circle cx="278.7" cy="177.7" r="3.2" fill="#0f766e"/>
   <text x="40.0" y="201.0" text-anchor="end" font-size="11" font-weight="600" fill="#334155">O</text>
-  <text x="88.3" y="201.0" text-anchor="middle" font-size="11" fill="#334155">6</text><text x="222.3" y="201.0" text-anchor="middle" font-size="11" fill="#334155">25</text><text x="278.7" y="201.0" text-anchor="middle" font-size="11" fill="#334155">33</text>
-  <text x="39.0" y="181.7" text-anchor="end" font-size="11" fill="#334155">3</text><text x="39.0" y="148.6" text-anchor="end" font-size="11" fill="#334155">15</text><text x="39.0" y="54.8" text-anchor="end" font-size="11" fill="#334155">49</text>
+  <text x="88.3" y="201.0" text-anchor="middle" font-size="11" fill="#334155">6</text><text x="222.3" y="201.0" text-anchor="middle" font-size="11" fill="#334155">25</text><text x="278.7" y="201.0" text-anchor="middle" font-size="11" fill="#334155">33</text><text x="39.0" y="181.7" text-anchor="end" font-size="11" fill="#334155">3</text><text x="39.0" y="148.6" text-anchor="end" font-size="11" fill="#334155">15</text><text x="39.0" y="54.8" text-anchor="end" font-size="11" fill="#334155">49</text>
   <text x="350" y="203.0" text-anchor="end" font-size="11.5" font-style="italic" font-weight="600" fill="#0f172a">t (s)</text>
   <text x="54.0" y="16" text-anchor="start" font-size="11.5" font-style="italic" font-weight="600" fill="#0f172a">v(t) (m/s)</text>
 </svg></div>
               
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Ta có: từ $0$ giây đến $6$ giây thì $v(t) = \dfrac{5}{2}t$ <br> Từ $6$ giây đến $25$ giây thì $v(t) = \dfrac{34}{19}t + \dfrac{81}{19}$ <br> Từ $25$ giây đến $33$ giây thì $v(t) = - \dfrac{23}{4}t + \dfrac{771}{4}$ <br> Vậy quãng đường từ $0$ giây đến $33$ giây là $$s = \int\limits_{0}^{33} v(t) \mathrm{d}t = \int\limits_{0}^{6} \dfrac{5}{2}t \mathrm{d}t + \int\limits_{6}^{25} \left( \dfrac{34}{19}t + \dfrac{81}{19} \right) \mathrm{d}t + \int\limits_{25}^{33} \left( - \dfrac{23}{4}t + \dfrac{771}{4} \right) \mathrm{d}t = 861\text{ m}$$</div>
-              </details>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: từ $0$ giây đến $6$ giây thì $v(t) = \dfrac{5}{2}t$ <br> Từ $6$ giây đến $25$ giây thì $v(t) = \dfrac{34}{19}t + \dfrac{81}{19}$ <br> Từ $25$ giây đến $33$ giây thì $v(t) = - \dfrac{23}{4}t + \dfrac{771}{4}$ <br> Vậy quãng đường từ $0$ giây đến $33$ giây là $$s = \int\limits_{0}^{33} v(t) \mathrm{d}t = \int\limits_{0}^{6} \dfrac{5}{2}t \mathrm{d}t + \int\limits_{6}^{25} \left( \dfrac{34}{19}t + \dfrac{81}{19} \right) \mathrm{d}t + \int\limits_{25}^{33} \left( - \dfrac{23}{4}t + \dfrac{771}{4} \right) \mathrm{d}t = 861\text{ m}$$</div></details>
             </article>
-            
             <article class="q-card">
-              <div class="q-head">
-                <span class="q-num">Câu 6</span>
-                <span class="q-ans-pill">Đáp số: $156$</span>
-              </div>
+              <div class="q-head"><span class="q-num">Câu 6</span><span class="q-ans-pill">Đáp số: $156$</span></div>
               <div class="q-stem">Một người đi xe máy đang di chuyển trên đường có tốc độ $19$ (m/s) thì gặp chướng ngại vật nên hãm phanh nên tốc độ của xe chậm dần theo thời gian $t$ (giây) và được tính bằng công thức $v(t) = -t + 19 \quad (t \geq 0).$ Tính quãng đường vật đi được trong khoảng thời gian kể từ lúc hãm phanh đến lúc tốc độ của xe còn $7$ (m/s)?</div>
               
               
-              <details class="sol-box" open>
-                <summary>Xem / Ẩn lời giải chi tiết</summary>
-                <div class="sol-body">Vận tốc ban đầu $t_0=0$ <br> Khi vận tốc còn $7 \Rightarrow t_1= 12$ <br> Vậy quãng đường xe di chuyển là $s=\int\limits_{t_0}^{t_1} v(t) \mathrm{d}t
-		= \int\limits_{0}^{12} \left(-t + 19\right) \mathrm{d}t = 156\text{ m}$</div>
-              </details>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Vận tốc ban đầu $t_0=0$ <br> Khi vận tốc còn $7 \Rightarrow t_1= 12$ <br> Vậy quãng đường xe di chuyển là $s=\int\limits_{t_0}^{t_1} v(t) \mathrm{d}t
+		= \int\limits_{0}^{12} \left(-t + 19\right) \mathrm{d}t = 156\text{ m}$</div></details>
             </article>
-            
-
-    <footer>Tài liệu ôn tập Tích phân — Môn Toán • Mã đề 2201</footer>
+    
+    <section class="pdf-download-card" id="pdf-loigiai">
+      <div class="pdf-badge">FILE PDF ĐÁP ÁN / LỜI GIẢI CHI TIẾT</div>
+      <h3>Bản PDF Đáp án &amp; Lời giải chi tiết — Mã đề 2201</h3>
+      <p>Đầy đủ đề bài, bảng đáp án và lời giải chi tiết (biên soạn với chế độ <code>[loigiai]</code>) để xem toàn trang hoặc tải về máy.</p>
+      <div class="pdf-actions">
+        <a class="pdf-btn primary" href="de-2201-loigiai.pdf" target="_blank" rel="noopener">📄 Xem file PDF lời giải</a>
+        <a class="pdf-btn secondary" href="de-2201-loigiai.pdf" download>⬇️ Tải PDF về máy</a>
+      </div>
+    </section>
+    <footer>TÍCH PHÂN • Mã đề 2201</footer>
   </main>
-
   <script>
-    function toggleAll(openState) {
-      document.querySelectorAll('details.sol-box').forEach(d => d.open = openState);
-    }
+    function toggleAll(s) { document.querySelectorAll('details.sol-box').forEach(d => d.open = s); }
   </script>
 </body>
 </html>
