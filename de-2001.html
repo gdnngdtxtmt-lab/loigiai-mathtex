@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lời giải chi tiết — TÍCH PHÂN — Mã đề 2001</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        macros: {
+          heva: ['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.', 1],
+          hoac: ['\\left[\\begin{aligned}#1\\end{aligned}\\right.', 1],
+          vec: ['\\overrightarrow{#1}', 1],
+          vt: ['\\overrightarrow{#1}', 1]
+        }
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#0f766e; --accent-soft:#ccfbf1; --accent-bg:#f0fdfa; --border:#e2e8f0; --true-bg:#dcfce7; --true-ink:#166534; --false-bg:#fee2e2; --false-ink:#991b1b; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    .topbar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:12px 16px; }
+    .topbar-inner { max-width:920px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .code-pill { background:#0f172a; color:#fff; font-weight:700; font-size:.85rem; padding:4px 10px; border-radius:999px; }
+    .title-main { font-weight:800; font-size:1.03rem; }
+    .nav-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .nav-btn, .switch-link { border:1px solid var(--border); background:#fff; color:var(--ink); border-radius:8px; padding:6px 11px; font-size:.84rem; font-weight:600; cursor:pointer; text-decoration:none; }
+    .nav-btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .container { max-width:920px; margin:18px auto 48px; padding:0 14px; }
+    .quick-key { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:20px; }
+    .quick-key h2 { margin:0 0 10px; font-size:1rem; color:var(--accent); }
+    .key-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:8px; margin-bottom:10px; }
+    .key-chip { background:#f1f5f9; border-radius:8px; padding:5px 8px; font-size:.86rem; text-align:center; font-weight:600; }
+    .key-chip span { color:var(--accent); font-weight:800; }
+    .part-title { margin:26px 0 12px; padding:10px 14px; background:linear-gradient(90deg,#0f766e,#115e59); color:#fff; border-radius:10px; font-size:1.02rem; font-weight:700; }
+    .q-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+    .q-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+    .q-num { font-weight:800; color:var(--accent); font-size:.98rem; }
+    .q-ans-pill { background:var(--accent-soft); color:#115e59; font-weight:700; font-size:.82rem; padding:3px 10px; border-radius:999px; }
+    .q-stem { margin-bottom:10px; overflow-x:auto; }
+    .graph-box { margin:12px auto; max-width:380px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:6px; }
+    .graph-svg { width:100%; height:auto; display:block; }
+    .graph-note { margin:8px 0; padding:6px 10px; background:#f1f5f9; border-radius:8px; font-size:.85rem; color:var(--muted); }
+    .opts-mc, .opts-tf { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:10px 0 12px; }
+    .opt-item { border:1px solid var(--border); border-radius:9px; padding:7px 10px; background:#f8fafc; font-size:.94rem; overflow-x:auto; }
+    .opt-item.correct { background:var(--true-bg); border-color:#86efac; color:var(--true-ink); font-weight:600; }
+    .opt-item.wrong-tf { background:#fffafa; border-color:#fecaca; }
+    .badge-true, .badge-false { display:inline-block; font-size:.72rem; font-weight:800; padding:1px 6px; border-radius:5px; margin-right:4px; }
+    .badge-true { background:var(--true-bg); color:var(--true-ink); }
+    .badge-false { background:var(--false-bg); color:var(--false-ink); }
+    details.sol-box { margin-top:10px; background:var(--accent-bg); border:1px solid #99f6e4; border-radius:10px; padding:8px 12px; }
+    details.sol-box summary { cursor:pointer; font-weight:700; color:var(--accent); list-style:none; }
+    .sol-body { margin-top:8px; padding-top:8px; border-top:1px dashed #5eead4; font-size:.95rem; overflow-x:auto; }
+    .sol-tf-list { margin:4px 0; padding-left:18px; }
+    .sol-tf-list li { margin-bottom:6px; }
+    footer { text-align:center; color:var(--muted); font-size:.84rem; margin-top:28px; }
+    @media (max-width:600px) { .opts-mc,.opts-tf { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="code-pill">MÃ ĐỀ 2001</span>
+        <span class="title-main">ĐÁP ÁN &amp; LỜI GIẢI — TÍCH PHÂN</span>
+      </div>
+      <div class="nav-actions">
+        <a class="switch-link" href="index.html">Tất cả mã đề</a>
+        <button class="nav-btn primary" type="button" onclick="toggleAll(true)">Mở tất cả lời giải</button>
+        <button class="nav-btn" type="button" onclick="toggleAll(false)">Thu gọn</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="quick-key">
+      <h2>Bảng đáp án nhanh — Mã đề 2001</h2>
+      <div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần I. Trắc nghiệm nhiều phương án lựa chọn</div><div class="key-grid"><div class="key-chip">Câu 1: <span>B</span></div><div class="key-chip">Câu 2: <span>A</span></div><div class="key-chip">Câu 3: <span>D</span></div><div class="key-chip">Câu 4: <span>B</span></div><div class="key-chip">Câu 5: <span>B</span></div><div class="key-chip">Câu 6: <span>B</span></div><div class="key-chip">Câu 7: <span>A</span></div><div class="key-chip">Câu 8: <span>B</span></div><div class="key-chip">Câu 9: <span>D</span></div><div class="key-chip">Câu 10: <span>B</span></div><div class="key-chip">Câu 11: <span>A</span></div><div class="key-chip">Câu 12: <span>C</span></div></div><div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần II. Trắc nghiệm đúng sai</div><div class="key-grid"><div class="key-chip">Câu 1: <span>SĐSĐ</span></div><div class="key-chip">Câu 2: <span>ĐSSĐ</span></div><div class="key-chip">Câu 3: <span>ĐSSĐ</span></div><div class="key-chip">Câu 4: <span>ĐĐSĐ</span></div></div><div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần III. Trắc nghiệm trả lời ngắn</div><div class="key-grid"><div class="key-chip">Câu 1: <span>$52$</span></div><div class="key-chip">Câu 2: <span>$13$</span></div><div class="key-chip">Câu 3: <span>$32$</span></div><div class="key-chip">Câu 4: <span>$5$</span></div><div class="key-chip">Câu 5: <span>$90$</span></div><div class="key-chip">Câu 6: <span>$400$</span></div></div>
+    </section>
+    <h2 class="part-title" id="phan-1">Phần I. Trắc nghiệm nhiều phương án lựa chọn</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Cho hàm số $f(x)$ liên tục trên khoảng $K$ và số thực $k \ne 0$. Mệnh đề nào sau đây luôn đúng?</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\displaystyle\int - 2f(x)\,\mathrm{d}x = \frac{1}{-2}\int f(x)\,\mathrm{d}x$</div><div class="opt-item correct"><strong>B.</strong> $\displaystyle\int - 2f(x)\,\mathrm{d}x = -2\int f(x)\,\mathrm{d}x$</div><div class="opt-item"><strong>C.</strong> $\displaystyle\int - 2f(x)\,\mathrm{d}x = -2 + \int f(x)\,\mathrm{d}x$</div><div class="opt-item"><strong>D.</strong> $\displaystyle\int - 2f(x)\,\mathrm{d}x = -2f(x) + C$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Theo tính chất cơ bản của nguyên hàm, với hằng số $k \ne 0$, ta có $\displaystyle\int k f(x)\,\mathrm{d}x = k \int f(x)\,\mathrm{d}x$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Cho hàm số $f(x)$ liên tục trên $\mathbb{R}$ và có $\displaystyle\int_0^2 f(x)\,\mathrm{d}x = 9$; $\displaystyle\int_2^4 f(x)\,\mathrm{d}x = 4$. Tính $I = \displaystyle\int_0^4 f(x)\,\mathrm{d}x$.</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $I = 13$</div><div class="opt-item"><strong>B.</strong> $I = 5$</div><div class="opt-item"><strong>C.</strong> $I = 16$</div><div class="opt-item"><strong>D.</strong> $I = 36$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Theo tính chất chèn cận liên tiếp của tích phân: \[I = \int_0^4 f(x)\,\mathrm{d}x = \int_0^2 f(x)\,\mathrm{d}x + \int_2^4 f(x)\,\mathrm{d}x = 9 + 4 = 13.\]</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Với $a, b$ là các tham số thực thì giá trị tích phân $I = \int_0^b (3x^2 - 2ax - 3)\,\mathrm{d}x$ bằng</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $b^3 - ba^2 - 3b$</div><div class="opt-item"><strong>B.</strong> $3b^2 - 2ab - 3$</div><div class="opt-item"><strong>C.</strong> $b^3 + b^2a + 3b$</div><div class="opt-item correct"><strong>D.</strong> $b^3 - b^2a - 3b$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $I = \left(x^3 - ax^2 - 3x\right)\Big|_0^b = b^3 - b^2a - 3b$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Cắt một vật thể bởi hai mặt phẳng vuông góc với trục $Ox$ tại $x = 0$ và $x = 2$. Một mặt phẳng tùy ý vuông góc với trục $Ox$ tại điểm có hoành độ $x$ ($0 \le x \le 2$) cắt vật thể đó có thiết diện là một hình vuông cạnh $x^{2}$. Tính thể tích của phần vật thể giới hạn bởi hai mặt phẳng trên.</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $V = \dfrac{8}{3}$</div><div class="opt-item correct"><strong>B.</strong> $V = \dfrac{32}{5}$</div><div class="opt-item"><strong>C.</strong> $V = \dfrac{32\pi}{5}$</div><div class="opt-item"><strong>D.</strong> $V = \dfrac{32}{3}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Diện tích thiết diện là $S(x) = (x^{2})^2 = x^{4}$.<br>Thể tích vật thể là $V = \int_0^{2} x^{4}\,\mathrm{d}x = \dfrac{x^{5}}{5}\Bigg|_0^{2} = \dfrac{32}{5}$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 5</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Cho hàm số $y = f(x)$ liên tục trên $[a; b]$. Gọi $(H)$ là hình phẳng giới hạn bởi đồ thị hàm số $y = f(x)$, trục hoành và hai đường thẳng $x = a$, $x = b$. Thể tích $V$ của vật thể tròn xoay được tạo ra khi cho $(H)$ quay xung quanh trục $Ox$ là</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $V = \pi^2 \int_a^b f^2(x)\,\mathrm{d}x$</div><div class="opt-item correct"><strong>B.</strong> $V = \pi \int_a^b f^2(x)\,\mathrm{d}x$</div><div class="opt-item"><strong>C.</strong> $V = \int_a^b f^2(x)\,\mathrm{d}x$</div><div class="opt-item"><strong>D.</strong> $V = \pi \int_a^b f(x)\,\mathrm{d}x$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Theo công thức tính thể tích khối tròn xoay quanh trục $Ox$: $V = \pi \int_a^b f^2(x)\,\mathrm{d}x$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 6</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Tính thể tích $V$ của khối tròn xoay tạo thành khi quay quanh trục hoành hình phẳng giới hạn bởi các đường $y = x^2 - 4x$, $y = 0$, $x = 0$ và $x = 1$.</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $V = \dfrac{56\pi}{15}$</div><div class="opt-item correct"><strong>B.</strong> $V = \dfrac{53\pi}{15}$</div><div class="opt-item"><strong>C.</strong> $V = \dfrac{8\pi}{7}$</div><div class="opt-item"><strong>D.</strong> $V = \dfrac{53}{15}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $V = \pi \int_0^1 (x^2 - 4x)^2\,\mathrm{d}x = \pi \int_0^1 \left(x^4 - 8x^3 + 16x^2\right)\mathrm{d}x = \dfrac{53\pi}{15}$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 7</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Diện tích hình phẳng giới hạn bởi các đường $y = x^2 - 4x + 2$, $y = 2x - 6$, $x = 3$, $x = 4$ là</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $\dfrac{2}{3}$</div><div class="opt-item"><strong>B.</strong> $-\dfrac{4}{3}$</div><div class="opt-item"><strong>C.</strong> $-\dfrac{2}{3}$</div><div class="opt-item"><strong>D.</strong> $\dfrac{4}{3}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $(x^2 - 4x + 2) - (2x - 6) = x^2 - 6x + 8 \le 0$ trên $[3; 4]$.<br>Do đó $S = \int_{3}^{4} \left|x^2 - 6x + 8\right|\mathrm{d}x = \dfrac{2}{3}$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 8</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Gọi $(H)$ là hình phẳng giới hạn bởi đồ thị hàm số $y = x^2 - 1x$ và trục hoành. Thể tích của khối tròn xoay sinh ra khi cho hình $(H)$ quay quanh trục hoành bằng</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{1\pi}{6}$</div><div class="opt-item correct"><strong>B.</strong> $\dfrac{1\pi}{30}$</div><div class="opt-item"><strong>C.</strong> $\dfrac{1}{6}$</div><div class="opt-item"><strong>D.</strong> $\dfrac{1}{30}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Phương trình hoành độ giao điểm: $x^2 - 1x = 0 \Leftrightarrow x = 0$ hoặc $x = 1$.<br>Vậy $V = \pi \int_{0}^{1} (x^2 - 1x)^2\,\mathrm{d}x = \dfrac{1\pi}{30}$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 9</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Cho hàm số $f(x) = 4x^{3}$, khẳng định nào dưới đây đúng?</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\int f(x)\,\mathrm{d}x = \dfrac{1}{3}x^{4} + C$</div><div class="opt-item"><strong>B.</strong> $\int f(x)\,\mathrm{d}x = x^{3} + C$</div><div class="opt-item"><strong>C.</strong> $\int f(x)\,\mathrm{d}x = \dfrac{1}{4}x^{4} + C$</div><div class="opt-item correct"><strong>D.</strong> $\int f(x)\,\mathrm{d}x = x^{4} + C$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $\int 4x^{3}\,\mathrm{d}x = 4 \cdot \dfrac{x^{4}}{4} + C = x^{4} + C$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 10</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Cho $\int_{-1}^{2} f(x)\,\mathrm{d}x = 3$ và $\int_{-1}^{2} g(x)\,\mathrm{d}x = -3$. Tính $I = \int_{-1}^{2} [x + 2f(x) - 3g(x)]\,\mathrm{d}x$.</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $I = \dfrac{29}{2}$</div><div class="opt-item correct"><strong>B.</strong> $I = \dfrac{33}{2}$</div><div class="opt-item"><strong>C.</strong> $I = \dfrac{39}{2}$</div><div class="opt-item"><strong>D.</strong> $I = -\dfrac{3}{2}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $I = \int_{-1}^{2} x\,\mathrm{d}x + 2\int_{-1}^{2} f(x)\,\mathrm{d}x - 3\int_{-1}^{2} g(x)\,\mathrm{d}x = \dfrac{3}{2} + 2\cdot 3 - 3\cdot(-3) = \dfrac{33}{2}$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 11</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Cho $\int_{0}^{1} f(x)\,\mathrm{d}x = 4$ và $\int_{0}^{2} f(x)\,\mathrm{d}x = -3$. Tích phân $\int_{1}^{2} f(x)\,\mathrm{d}x$ bằng</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $-7$</div><div class="opt-item"><strong>B.</strong> $1$</div><div class="opt-item"><strong>C.</strong> $7$</div><div class="opt-item"><strong>D.</strong> $11$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $\int_{1}^{2} f(x)\,\mathrm{d}x = \int_{0}^{2} f(x)\,\mathrm{d}x - \int_{0}^{1} f(x)\,\mathrm{d}x = -3 - 4 = -7$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 12</span><span class="q-ans-pill">Đáp án: C</span></div>
+              <div class="q-stem">Giá trị trung bình của hàm số $y = f(x)$ liên tục trên đoạn $[a; b]$ ($a < b$) được định nghĩa là $\dfrac{1}{b - a}\int_a^b f(x)\,\mathrm{d}x$. Khi đó, giá trị trung bình của hàm số $y = 2\cos x$ trên đoạn $\left[\dfrac{\pi}{6}; \dfrac{\pi}{2}\right]$ là</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{\pi}{3}$</div><div class="opt-item"><strong>B.</strong> $\dfrac{6}{2\pi}$</div><div class="opt-item correct"><strong>C.</strong> $\dfrac{3}{\pi}$</div><div class="opt-item"><strong>D.</strong> $\dfrac{2}{2}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $b - a = \dfrac{\pi}{2} - \dfrac{\pi}{6} = \dfrac{\pi}{3}$.<br>Giá trị trung bình là $\dfrac{3}{\pi}\int_{\pi/6}^{\pi/2} 2\cos x\,\mathrm{d}x = \dfrac{3}{\pi}\left(2\sin x\right)\Bigg|_{\pi/6}^{\pi/2} = \dfrac{3}{\pi}\cdot \dfrac{2}{2} = \dfrac{3}{\pi}$.</div></details>
+            </article><h2 class="part-title" id="phan-2">Phần II. Trắc nghiệm đúng sai</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp án: SĐSĐ</span></div>
+              <div class="q-stem">Cho hàm số $f(x)= -4 + \dfrac{8x + 5}{8x + 1}$. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item wrong-tf"><strong>a)</strong> <span class="badge-false">SAI</span> Hàm số $y=f(x)$ có nguyên hàm $F(x)$ là $-4x + \dfrac{1}{2}.\ln |8x + 1| + C$</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Hàm số $g(x)= 8x^2 + x$. Giá trị tích phân $\int\limits_{-6}^{9} f(x).g(x) \mathrm{d}x$ là $- \dfrac{15075}{2}$</div><div class="opt-item wrong-tf"><strong>c)</strong> <span class="badge-false">SAI</span> Giá trị của tích phân $\int\limits_0^{8} f(x) \mathrm{d}x$ là $\dfrac{1}{2}\ln 65 - \dfrac{1}{2}\ln 1$</div><div class="opt-item correct"><strong>d)</strong> <span class="badge-true">ĐÚNG</span> $F(x) =\int f(x) \mathrm{d}x$ và $F(-9) = 5$. Giá trị của $F(8)$ là $-46 + \dfrac{1}{2}\ln 65 - \dfrac{1}{2}\ln 71$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-false">SAI</span> Ta có: $\int f(x) \mathrm{d}x =
+\int \left( -4+\dfrac{8x+5}{8x+1}\right) \mathrm{d}x
+= \int \left(-3 + \dfrac{4}{8x+1} \right) \mathrm{d}x
+=-3x+\dfrac{1}{2}.\ln |8x+1| + C$</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $h(x)=f(x).g(x) = \left(-4 + \dfrac{8x + 5}{8x + 1}\right).\left(8x^2 + x\right)$ $=-24x^2 + x$ <br> Vậy $\int\limits_{-6}^{9} f(x).g(x) \mathrm{d}x =\int\limits_{-6}^{9} h(x) \mathrm{d}x
+= \int\limits_{-6}^{9} \left(-24x^2+x\right) \mathrm{d}x$ $= \left.\left(-8x^3 + \dfrac{1}{2}x^2\right)\right|_{-6}^{9}$ <br> $=\left(-8.9^3 + \dfrac{1}{2}.9^2\right) - \left(-8.(-6)^3 + \dfrac{1}{2}.(-6)^2\right)$ $=- \dfrac{11583}{2} - 1746 = - \dfrac{15075}{2}$</li><li><strong>c)</strong> <span class="badge-false">SAI</span> Ta có: $\int_0^{8} f(x) \mathrm{d}x$ $= \int_0^{8} \left( -4 + \dfrac{8x + 5}{8x + 1}\right) \mathrm{d}x$ $= \int_0^{8} \left(-3 + \dfrac{4}{8x + 1} \right) \mathrm{d}x$ $= \left.\left(-3x + \dfrac{1}{2}.\ln |8x + 1|\right)\right|_0^{8}$ <br> $= \left(-3.8 + \dfrac{1}{2}.\ln 65 \right) - \left(-3.0 + \dfrac{1}{2}.\ln 1 \right)$ $= -24 + \dfrac{1}{2}\ln 65 - \dfrac{1}{2}\ln 1$</li><li><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $F(x)=\int f(x) \mathrm{d}x = -3x + \dfrac{1}{2}.\ln |8x + 1| + C$ <br> Ta có: $F(-9) = 5 \Leftrightarrow -3.(-9)+\dfrac{1}{2}.\ln |8.(-9)+1| + C =5
+\Leftrightarrow 27 +\dfrac{1}{2}\ln 71 + C =5
+\Leftrightarrow C = -22-\dfrac{1}{2}\ln 71$ <br> $\Rightarrow F(x) = -3x + \dfrac{1}{2}.\ln |8x + 1|-22 - \dfrac{1}{2}\ln 71$ <br> Vậy $F(8) = -46 + \dfrac{1}{2}\ln 65 - \dfrac{1}{2}\ln 71$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp án: ĐSSĐ</span></div>
+              <div class="q-stem">Cho hàm số $F(x) = (2x + 2)(4x - 2)$, biết $F(x)$ là nguyên hàm của hàm số $f(x)$, gọi $V$ là thể tích của khối tròn xoay được giới hạn bởi $y=f(x),x=-1,x=4$ khi quay quanh $Ox$. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> $\int_{-4}^{5} f(x) \mathrm{d}x =   108$</div><div class="opt-item wrong-tf"><strong>b)</strong> <span class="badge-false">SAI</span> $V=\int_{-1}^{4} \left|16x + 4\right| \mathrm{d}x$</div><div class="opt-item wrong-tf"><strong>c)</strong> <span class="badge-false">SAI</span> $\int_{1}^{5} F(x) \mathrm{d}x =  \dfrac{1091}{3}$</div><div class="opt-item correct"><strong>d)</strong> <span class="badge-true">ĐÚNG</span> $f(x)   =16x + 4$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> $\int_{-4}^{5} f(x) \mathrm{d}x = \int_{-4}^{5} \left(16x + 4 \right) \mathrm{d}x = 108$</li><li><strong>b)</strong> <span class="badge-false">SAI</span> $V=\pi\int_{-1}^{4} f^2(x) \mathrm{d}x=\pi \int_{-1}^{4} \left(16x + 4\right)^2 \mathrm{d}x$</li><li><strong>c)</strong> <span class="badge-false">SAI</span> $\int_{1}^{5} F(x) \mathrm{d}x =\int_{1}^{5} \left(2x + 2\right)\left(4x - 2  \right) \mathrm{d}x = \dfrac{1088}{3}$</li><li><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $F(x)=\int f(x) \mathrm{d}x \Rightarrow f(x) = F'(x) = 2\left(4x-2 \right)+4\left(2x+2 \right)
+ = 8x-4+8x+8 = 16x+4$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp án: ĐSSĐ</span></div>
+              <div class="q-stem">Cho hàm số $y = f(x)$ có bảng biến thiên như hình vẽ: \begin{center}\end{center}</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> $\int_{1}^{2} f'(x)\,\mathrm{d}x = -1$</div><div class="opt-item wrong-tf"><strong>b)</strong> <span class="badge-false">SAI</span> $\int_{1}^{4} [2 + f'(x)]\,\mathrm{d}x = f(4) + 2$</div><div class="opt-item wrong-tf"><strong>c)</strong> <span class="badge-false">SAI</span> $\int_{1}^{2} f'(x)\,\mathrm{d}x = f(1) - f(2)$</div><div class="opt-item correct"><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Nếu $\int_{1}^{4} f'(x)\,\mathrm{d}x = 4$ thì $f(4) = 4$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">\begin{itemize} \item $\int_{1}^{2} f'(x)\,\mathrm{d}x = f(2) - f(1) = -1$. (Ý a <strong>Đúng</strong>) \item $\int_{1}^{4} [2 + f'(x)]\,\mathrm{d}x = f(4) + 6 \ne f(4) + 2$. (Ý b <strong>Sai</strong>) \item Phải là $f(2) - f(1)$ chứ không phải $f(1) - f(2)$. (Ý c <strong>Sai</strong>) \item $\int_{1}^{4} f'(x)\,\mathrm{d}x = f(4) - f(1) = 4 \Rightarrow f(4) = 4$. (Ý d <strong>Đúng</strong>) \end{itemize}</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp án: ĐĐSĐ</span></div>
+              <div class="q-stem">Cho hàm số $f(x) = x^2$.</div>
+              
+              <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> $\int_{3}^{3} f(x)\,\mathrm{d}x = 0$</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Diện tích hình thang cong giới hạn bởi đồ thị $y = f(x)$, trục hoành, trục tung và $x = 2$ là $\dfrac{8}{3}$</div><div class="opt-item wrong-tf"><strong>c)</strong> <span class="badge-false">SAI</span> $\int_0^2 [f(x) + 4]\,\mathrm{d}x = \dfrac{38}{3}$</div><div class="opt-item correct"><strong>d)</strong> <span class="badge-true">ĐÚNG</span> $\int_0^3 f(x)\,\mathrm{d}x = 9$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">\begin{itemize} \item Tích phân có hai cận bằng nhau nên $\int_{3}^{3} f(x)\,\mathrm{d}x = 0$. (Ý a <strong>Đúng</strong>) \item $S = \int_0^2 x^2\,\mathrm{d}x = \dfrac{8}{3}$. (Ý b <strong>Đúng</strong>) \item $\int_0^2 (x^2 + 4)\,\mathrm{d}x = \dfrac{32}{3} \ne \dfrac{38}{3}$. (Ý c <strong>Sai</strong>) \item $\int_0^3 x^2\,\mathrm{d}x = \dfrac{x^3}{3}\Bigg|_0^3 = 9$. (Ý d <strong>Đúng</strong>) \end{itemize}</div></details>
+            </article><h2 class="part-title" id="phan-3">Phần III. Trắc nghiệm trả lời ngắn</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp số: $52$</span></div>
+              <div class="q-stem">Tính tích phân $I = \displaystyle\int_{0}^{4} (4x + 5)\,\mathrm{d}x$.</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: <br> $I = \displaystyle\int_{0}^{4} (4x + 5)\,\mathrm{d}x = \left.\left(\dfrac{4x^2}{2} + 5x\right)\right|_{0}^{4} = \dfrac{4 \cdot 4^2}{2} + 5 \cdot 4 = 52$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp số: $13$</span></div>
+              <div class="q-stem">Cho hàm số $f(x)$ liên tục trên đoạn $[1; 5]$. Biết $\displaystyle\int_{1}^{3} f(x)\,\mathrm{d}x = 5$ và $\displaystyle\int_{3}^{5} f(x)\,\mathrm{d}x = 8$. Tính tích phân $I = \displaystyle\int_{1}^{5} f(x)\,\mathrm{d}x$.</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Áp dụng tính chất chèn cận của tích phân: <br> $I = \displaystyle\int_{1}^{5} f(x)\,\mathrm{d}x = \displaystyle\int_{1}^{3} f(x)\,\mathrm{d}x + \displaystyle\int_{3}^{5} f(x)\,\mathrm{d}x = 5 + 8 = 13$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp số: $32$</span></div>
+              <div class="q-stem">Cho hình phẳng $(H)$ giới hạn bởi đồ thị hàm số $y = \sqrt{x}$, trục hoành $Ox$ và đường thẳng $x = 8$. Khi quay hình phẳng $(H)$ xung quanh trục $Ox$, ta được khối tròn xoay có thể tích là $V = k\pi$. Tính giá trị của $k$.</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Thể tích khối tròn xoay tạo thành khi quay $(H)$ quanh trục hoành $Ox$ là: <br> $V = \pi \displaystyle\int_{0}^{8} (\sqrt{x})^2\,\mathrm{d}x = \pi \displaystyle\int_{0}^{8} x\,\mathrm{d}x = \pi \left.\left(\dfrac{x^2}{2}\right)\right|_{0}^{8} = \dfrac{8^2}{2}\pi = 32\pi$. <br> Vậy $k = 32$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp số: $5$</span></div>
+              <div class="q-stem">Cho hàm số $f(x)$ xác định trên $\mathbb{R}$ bởi công thức: $f(x) = \begin{cases} 2x + 1 & \text{khi } x \ge 1 \\ 3x^2 & \text{khi } x < 1 \end{cases}$. <br> Tính giá trị của tích phân $I = \displaystyle\int_{0}^{2} f(x)\,\mathrm{d}x$.</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Tách tích phân theo điểm ranh giới $x = 1$: <br> $I = \displaystyle\int_{0}^{1} f(x)\,\mathrm{d}x + \displaystyle\int_{1}^{2} f(x)\,\mathrm{d}x$ <br> $= \displaystyle\int_{0}^{1} 3x^2\,\mathrm{d}x + \displaystyle\int_{1}^{2} (2x + 1)\,\mathrm{d}x$ <br> $= \left.x^3\right|_{0}^{1} + \left.\left(x^2 + x\right)\right|_{1}^{2}$ <br> $= (1 - 0) + [(4 + 2) - (1 + 1)] = 1 + 4 = 5$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 5</span><span class="q-ans-pill">Đáp số: $90$</span></div>
+              <div class="q-stem">Một ô tô đang di chuyển với vận tốc $30\text{ m/s}$ thì người lái xe phát hiện chướng ngại vật và đạp phanh. Kể từ thời điểm đó, ô tô chuyển động chậm dần đều với vận tốc $v(t) = 30 - 5t\text{ (m/s)}$, trong đó $t$ là thời gian tính bằng giây kể từ lúc bắt đầu đạp phanh. Quãng đường ô tô di chuyển được từ lúc đạp phanh đến khi dừng hẳn là bao nhiêu mét?</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Khi ô tô dừng hẳn, vận tốc $v(t) = 0 \iff 30 - 5t = 0 \iff t = 6\text{ (giây)}$. <br> Quãng đường ô tô di chuyển được là: <br> $s = \displaystyle\int_{0}^{6} (30 - 5t)\,\mathrm{d}t = \left.\left(30t - \dfrac{5t^2}{2}\right)\right|_{0}^{6} = 30(6) - \dfrac{5(6^2)}{2} = 90\text{ (m)}$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 6</span><span class="q-ans-pill">Đáp số: $400$</span></div>
+              <div class="q-stem">Một khinh khí cầu thay đổi vận tốc lên cao $v(t)$ theo biểu đồ bên. Nó khởi hành ở độ cao $300$ (mét) so với mực nước biển. Hỏi sau $200$ (giây), khinh khí cầu ở độ cao bao nhiêu mét so với mực nước biển?</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Độ cao của khinh khí cầu sau $200$ giây là $h(200) = h(0) + \int_0^{200} v(t)\,\mathrm{d}t$.<br>Ta có $\int_0^{50} v(t)\,\mathrm{d}t = 50 \cdot 4 = 200$; $\int_{50}^{100} v(t)\,\mathrm{d}t = \dfrac{1}{2} \cdot 50 \cdot 4 = 100$; $\int_{100}^{200} v(t)\,\mathrm{d}t = -\dfrac{1}{2} \cdot 100 \cdot 4 = -200$.<br>Vậy $h(200) = 300 + 200 + 100 + (-200) = 400$ (mét).</div></details>
+            </article>
+    <footer>TÍCH PHÂN • Mã đề 2001</footer>
+  </main>
+  <script>
+    function toggleAll(s) { document.querySelectorAll('details.sol-box').forEach(d => d.open = s); }
+  </script>
+</body>
+</html>
