@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lời giải chi tiết — TÍCH PHÂN — Mã đề 0989</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        macros: {
+          heva: ['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.', 1],
+          hoac: ['\\left[\\begin{aligned}#1\\end{aligned}\\right.', 1],
+          vec: ['\\overrightarrow{#1}', 1],
+          vt: ['\\overrightarrow{#1}', 1]
+        }
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#0f766e; --accent-soft:#ccfbf1; --accent-bg:#f0fdfa; --border:#e2e8f0; --true-bg:#dcfce7; --true-ink:#166534; --false-bg:#fee2e2; --false-ink:#991b1b; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    .topbar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:12px 16px; }
+    .topbar-inner { max-width:920px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .code-pill { background:#0f172a; color:#fff; font-weight:700; font-size:.85rem; padding:4px 10px; border-radius:999px; }
+    .title-main { font-weight:800; font-size:1.03rem; }
+    .nav-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .nav-btn, .switch-link { border:1px solid var(--border); background:#fff; color:var(--ink); border-radius:8px; padding:6px 11px; font-size:.84rem; font-weight:600; cursor:pointer; text-decoration:none; }
+    .nav-btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .container { max-width:920px; margin:18px auto 48px; padding:0 14px; }
+    .quick-key { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:20px; }
+    .quick-key h2 { margin:0 0 10px; font-size:1rem; color:var(--accent); }
+    .key-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:8px; margin-bottom:10px; }
+    .key-chip { background:#f1f5f9; border-radius:8px; padding:5px 8px; font-size:.86rem; text-align:center; font-weight:600; }
+    .key-chip span { color:var(--accent); font-weight:800; }
+    .part-title { margin:26px 0 12px; padding:10px 14px; background:linear-gradient(90deg,#0f766e,#115e59); color:#fff; border-radius:10px; font-size:1.02rem; font-weight:700; }
+    .q-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+    .q-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+    .q-num { font-weight:800; color:var(--accent); font-size:.98rem; }
+    .q-ans-pill { background:var(--accent-soft); color:#115e59; font-weight:700; font-size:.82rem; padding:3px 10px; border-radius:999px; }
+    .q-stem { margin-bottom:10px; overflow-x:auto; }
+    .graph-box { margin:12px auto; max-width:380px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:6px; }
+    .graph-svg { width:100%; height:auto; display:block; }
+    .graph-note { margin:8px 0; padding:6px 10px; background:#f1f5f9; border-radius:8px; font-size:.85rem; color:var(--muted); }
+    .opts-mc, .opts-tf { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:10px 0 12px; }
+    .opt-item { border:1px solid var(--border); border-radius:9px; padding:7px 10px; background:#f8fafc; font-size:.94rem; overflow-x:auto; }
+    .opt-item.correct { background:var(--true-bg); border-color:#86efac; color:var(--true-ink); font-weight:600; }
+    .opt-item.wrong-tf { background:#fffafa; border-color:#fecaca; }
+    .badge-true, .badge-false { display:inline-block; font-size:.72rem; font-weight:800; padding:1px 6px; border-radius:5px; margin-right:4px; }
+    .badge-true { background:var(--true-bg); color:var(--true-ink); }
+    .badge-false { background:var(--false-bg); color:var(--false-ink); }
+    details.sol-box { margin-top:10px; background:var(--accent-bg); border:1px solid #99f6e4; border-radius:10px; padding:8px 12px; }
+    details.sol-box summary { cursor:pointer; font-weight:700; color:var(--accent); list-style:none; }
+    .sol-body { margin-top:8px; padding-top:8px; border-top:1px dashed #5eead4; font-size:.95rem; overflow-x:auto; }
+    .sol-tf-list { margin:4px 0; padding-left:18px; }
+    .sol-tf-list li { margin-bottom:6px; }
+    .pdf-download-card { margin-top:26px; background:linear-gradient(135deg,#f0fdfa,#eff6ff); border:1.5px solid #5eead4; border-radius:16px; padding:18px 20px; text-align:center; }
+    .pdf-badge { display:inline-block; background:#0f766e; color:#fff; font-size:.74rem; font-weight:800; letter-spacing:.04em; padding:3px 10px; border-radius:999px; margin-bottom:8px; }
+    .pdf-download-card h3 { margin:0 0 6px; font-size:1.05rem; color:#0f172a; }
+    .pdf-download-card p { margin:0 0 14px; font-size:.9rem; color:#475569; }
+    .pdf-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    .pdf-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 18px; border-radius:10px; font-weight:700; font-size:.92rem; text-decoration:none; }
+    .pdf-btn.primary { background:#0f766e; color:#fff; }
+    .pdf-btn.primary:hover { background:#115e59; }
+    .pdf-btn.secondary { background:#fff; color:#0f766e; border:1.5px solid #0f766e; }
+    .pdf-btn.secondary:hover { background:#f0fdfa; }
+    footer { text-align:center; color:var(--muted); font-size:.84rem; margin-top:28px; }
+    @media (max-width:600px) { .opts-mc,.opts-tf { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="code-pill">MÃ ĐỀ 0989</span>
+        <span class="title-main">ĐÁP ÁN &amp; LỜI GIẢI — TÍCH PHÂN</span>
+      </div>
+      <div class="nav-actions">
+        <a class="switch-link" href="index.html">Tất cả mã đề</a>
+        <button class="nav-btn primary" type="button" onclick="toggleAll(true)">Mở tất cả lời giải</button>
+        <button class="nav-btn" type="button" onclick="toggleAll(false)">Thu gọn</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="quick-key">
+      <h2>Bảng đáp án nhanh — Mã đề 0989</h2>
+      <div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần I. Trắc nghiệm nhiều phương án lựa chọn</div><div class="key-grid"><div class="key-chip">Câu 1: <span>A</span></div><div class="key-chip">Câu 2: <span>A</span></div><div class="key-chip">Câu 3: <span>A</span></div><div class="key-chip">Câu 4: <span>D</span></div><div class="key-chip">Câu 5: <span>C</span></div><div class="key-chip">Câu 6: <span>A</span></div><div class="key-chip">Câu 7: <span>C</span></div><div class="key-chip">Câu 8: <span>A</span></div><div class="key-chip">Câu 9: <span>D</span></div><div class="key-chip">Câu 10: <span>A</span></div><div class="key-chip">Câu 11: <span>C</span></div><div class="key-chip">Câu 12: <span>C</span></div></div><div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần II. Trắc nghiệm đúng sai</div><div class="key-grid"><div class="key-chip">Câu 1: <span>ĐĐSĐ</span></div><div class="key-chip">Câu 2: <span>SĐĐS</span></div><div class="key-chip">Câu 3: <span>ĐĐSS</span></div><div class="key-chip">Câu 4: <span>ĐĐĐS</span></div></div><div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần III. Trắc nghiệm trả lời ngắn</div><div class="key-grid"><div class="key-chip">Câu 1: <span>$16$</span></div><div class="key-chip">Câu 2: <span>$44$</span></div><div class="key-chip">Câu 3: <span>$32$</span></div><div class="key-chip">Câu 4: <span>$55$</span></div><div class="key-chip">Câu 5: <span>$14$</span></div><div class="key-chip">Câu 6: <span>$746$</span></div></div>
+    </section>
+    <h2 class="part-title" id="phan-1">Phần I. Trắc nghiệm nhiều phương án lựa chọn</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Cho $f(x)$ và $g(x)$ là hai hàm số liên tục trên $\mathbb{R}$; $a$ và $b$ là các hằng số. Khẳng định nào sau đây là <strong>sai</strong>?</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $\int_a^b [f(x) \cdot g(x)]\, \mathrm{d}x = \int_a^b f(x)\, \mathrm{d}x \cdot \int_a^b g(x)\, \mathrm{d}x$</div><div class="opt-item"><strong>B.</strong> $\int_a^b f(x)\, \mathrm{d}x = \int_a^b f(y)\, \mathrm{d}y$</div><div class="opt-item"><strong>C.</strong> $\int_a^a f(x)\, \mathrm{d}x = 0$</div><div class="opt-item"><strong>D.</strong> $\int_a^b [f(x) - g(x)]\, \mathrm{d}x = \int_a^b f(x)\, \mathrm{d}x - \int_a^b g(x)\, \mathrm{d}x$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Tích phân của một tích nói chung không bằng tích các tích phân: $$\int_a^b [f(x) \cdot g(x)]\, \mathrm{d}x \ne \int_a^b f(x)\, \mathrm{d}x \cdot \int_a^b g(x)\, \mathrm{d}x.$$ Do đó khẳng định sai là $\int_a^b [f(x) \cdot g(x)]\, \mathrm{d}x = \int_a^b f(x)\, \mathrm{d}x \cdot \int_a^b g(x)\, \mathrm{d}x$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Cho hàm số $f(x)$ có đạo hàm liên tục trên đoạn $[a;b]$ và $f(a) = -6$, $f(b) = -8$. Tính tích phân $T = \int_{a}^{b} f'(x) \mathrm{d}x$.</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $T = -2$</div><div class="opt-item"><strong>B.</strong> $T = -14$</div><div class="opt-item"><strong>C.</strong> $T = 14$</div><div class="opt-item"><strong>D.</strong> $T = 2$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Theo định lý cơ bản của tích phân (Công thức Newton-Leibniz), ta có: $$T = \int_{a}^{b} f'(x) \mathrm{d}x = f(x)\bigg|_{a}^{b} = f(b) - f(a)$$ Thay các giá trị $f(a) = -6$ và $f(b) = -8$ vào ta được: $$T = -8 - (-6) = -2$$ Vậy kết quả là $T = -2$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Biết $I=\int\limits_{-4}^b \left(8x + 5\right) \mathrm{d}x=-35$. Vậy giá trị của $b$ là</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $\hoac{&b=1 \\&b=- \dfrac{9}{4} }$</div><div class="opt-item"><strong>B.</strong> $b=0$</div><div class="opt-item"><strong>C.</strong> $b=- \dfrac{9}{4}$</div><div class="opt-item"><strong>D.</strong> $\hoac{&b=-1 \\&b=\dfrac{9}{4} }$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $I=\int_{-4}^b \left(8x +5\right) \mathrm{d}x
+= \left.\left(4x^2+5x\right)\right|_{-4}^b = \left(4.b^2+5.b\right)-\left[4.(-4)^2+5.(-4)\right]
+ = 4.b^2+5.b -44 = -35$<br> Vậy $4.b^2 + 5.b - 9 = 0 \Leftrightarrow \hoac{&b=1 \\&b=- \dfrac{9}{4} }$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Cho hàm số $f(x) = \begin{cases} 3x^2 + 2 & \text{khi } x \le 1 \\ 8x - 3 & \text{khi } x > 1 \end{cases}$. Khi đó giá trị của $\displaystyle\int_{-2}^2 f(x)\, \mathrm{d}x$ bằng</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $-6$</div><div class="opt-item"><strong>B.</strong> $0$</div><div class="opt-item"><strong>C.</strong> $-12$</div><div class="opt-item correct"><strong>D.</strong> $24$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta tách tích phân theo điểm phân nhánh $x = 1$: $$\int_{-2}^2 f(x)\, \mathrm{d}x = \int_{-2}^1 (3x^2 + 2)\, \mathrm{d}x + \int_1^2 (8x - 3)\, \mathrm{d}x.$$ Ta có: - $\displaystyle\int_{-2}^1 (3x^2 + 2)\, \mathrm{d}x = [x^3 + 2x]_{-2}^1 = (1 + 2) - (-8 - 4) = 3 - (-12) = 15$. - $\displaystyle\int_1^2 (8x - 3)\, \mathrm{d}x = [4x^2 - 3x]_1^2 = (16 - 6) - (4 - 3) = 10 - 1 = 9$. Vậy $\displaystyle\int_{-2}^2 f(x)\, \mathrm{d}x = 15 + 9 = 24$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 5</span><span class="q-ans-pill">Đáp án: C</span></div>
+              <div class="q-stem">Cho hai hàm số $f(x), g(x)$ xác định và liên tục trên đoạn $[0;1]$ thỏa mãn: $$\int_0^1 (2f(x) - g(x)) \mathrm{d}x = -10, \quad \int_0^1 (f(x) + 5g(x)) \mathrm{d}x = 17$$ Tính tích phân $I = \int_1^0 (f(x) + g(x)) \mathrm{d}x$.</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $I = -4$</div><div class="opt-item"><strong>B.</strong> $I = 1$</div><div class="opt-item correct"><strong>C.</strong> $I = -1$</div><div class="opt-item"><strong>D.</strong> $I = -3$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Đặt $X = \int_0^1 f(x) \mathrm{d}x$ và $Y = \int_0^1 g(x) \mathrm{d}x$. Từ giả thiết ta có hệ phương trình: $$\heva{& 2X - 1Y = -10 \\& 1X + 5Y = 17 } \Leftrightarrow \heva{& X = -3 \\& Y = 4 }$$ Tích phân cần tính là: $$I = \int_1^0 (f(x) + g(x)) \mathrm{d}x = -\int_0^1 (f(x) + g(x)) \mathrm{d}x = -(X + Y)$$ Thay $X = -3$ và $Y = 4$ vào: $$I = -(-3 + (4)) = -1$$ Vậy $I = -1$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 6</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Cho $I=\int_{2}^{5} f(5x) \mathrm{d}x=5$. Tính $J=\int_{10}^{25} f(x) \mathrm{d}x$</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $J=25$</div><div class="opt-item"><strong>B.</strong> $J=10$</div><div class="opt-item"><strong>C.</strong> $J=0$</div><div class="opt-item"><strong>D.</strong> $J=1$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $I=\int_{10}^{25} f(5x) \mathrm{d}x=5$ <br> Đặt $u=5x \Rightarrow du=5dx\Rightarrow \dfrac{1}{5}du=dx$ <br> Đổi cận $\heva{&x=5\Rightarrow u = 25\\&x=2\Rightarrow u = 10 }$ <br> Vậy $I = \int_{10}^{25} f(u) \dfrac{1}{5}\mathrm{d}u = \dfrac{1}{5}\int_{10}^{25} f(u) \mathrm{d}u$ $\Rightarrow I = \dfrac{1}{5}\int_{10}^{25} f(x) \mathrm{d}x = \dfrac{1}{5}.J \Leftrightarrow J=5I = 5.5=25$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 7</span><span class="q-ans-pill">Đáp án: C</span></div>
+              <div class="q-stem">Cho hàm số $f(x)$ liên tục trên $\mathbb{R}$ và thỏa mãn $f\left(x^2 - 4x + 7 \right)=12x - 1$. Tính $\int\limits_{28}^{84} f(x) \mathrm{d}x$</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $-3545$</div><div class="opt-item"><strong>B.</strong> $-1771$</div><div class="opt-item correct"><strong>C.</strong> $-3544$</div><div class="opt-item"><strong>D.</strong> $-1772$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $f\left(x^2 - 4x + 7 \right)=12x - 1 \Rightarrow (2x - 4)f\left(x^2 - 4x + 7 \right)=(2x - 4)(12x - 1)$ <br> Ta có: $\int\limits_{-3}^-7(2x - 4)f\left(x^2 - 4x + 7 \right) \mathrm{d}x =  \int\limits_{-3}^-7 (2x - 4)(12x - 1) \mathrm{d}x$ <br> Ta có: $\int\limits_{-3}^-7 (2x- 4)(12x- 1) \mathrm{d}x
+ = \int\limits_{-3}^-7 \left( 24x^2- 50x+4\right) \mathrm{d}x$ $$= \left.\left( 8x^3 - 25x^2 + 4x\right) \right|_{-3}^-7
+ = \left( 8.-7^3 - 25.-7^2 + 4.-7\right) - \left[ 8.(-3)^3 - 25.(-3)^2 + 4.(-3)\right]
+  = -3997 + 453=-3544    (1)$$ Ta có: $\int\limits_{-3}^-7(2x - 4)f\left(x^2 - 4x + 7 \right) \mathrm{d}x$ <br> Đặt $u = x^2 - 4x + 7 \Rightarrow du = (2x - 4)dx$ <br> Đổi cận $\heva{&x=-3 \Rightarrow u = 28 \\  &x =-7 \Rightarrow u = 84}$ <br> $\Rightarrow\int\limits_{-3}^-7(2x - 4)f\left(x^2 - 4x + 7 \right) \mathrm{d}x =  \int\limits_{28}^{84} f(u) \mathrm{d}u     (2)$ <br> Từ (1) và (2) nên $\int\limits_{28}^{84} f(x) \mathrm{d}x =  -3544$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 8</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Cho hàm số $f(x)$ có đạo hàm và liên tục trên $\mathbb{R}$ và thỏa mãn $xf'(x) - x^4=f(x)$ và $f(-7)=-8$. Tính $\int\limits_{-4}^{7} f(x) \mathrm{d}x$</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $\dfrac{649759}{210}$</div><div class="opt-item"><strong>B.</strong> $\dfrac{649549}{210}$</div><div class="opt-item"><strong>C.</strong> $\dfrac{650179}{210}$</div><div class="opt-item"><strong>D.</strong> $\dfrac{649969}{210}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $xf'(x)-x^4=f(x) \Leftrightarrow xf'(x)-f(x)=x^4
+\Leftrightarrow \dfrac{xf'(x)-f(x)}{x^2}=x^2 \Leftrightarrow \left[\dfrac{f(x)}{x}\right]^\prime=x^2$<br> $\Rightarrow \int \left[\dfrac{f(x)}{x}\right]^\prime \mathrm{d}x = \int x^2 \mathrm{d}x$ $\Leftrightarrow \dfrac{f(x)}{x} = \dfrac{ x^3 }{3} + C$ <br> Ta có: $f(-7)=-8 \Leftrightarrow \dfrac{f(-7)}{-7}=\dfrac{ (-7)^3 }{3}+C
+\Leftrightarrow \dfrac{-8}{-7}=\dfrac{ (-7)^3 }{3}+C\Leftrightarrow C = \dfrac{2425}{21}$<br> Vậy $\dfrac{f(x)}{x} = \dfrac{ x^3 }{3} + \dfrac{2425}{21} \Rightarrow f(x) = \dfrac{x^4}{3} + \dfrac{2425}{21}x$ <br> Vậy $$\int\limits_{-4}^{7} f(x) \mathrm{d}x = \int\limits_{-4}^{7} \left(\dfrac{x^4}{3} + \dfrac{2425}{21}x\right) \mathrm{d}x
+=\left. \left(\dfrac{x^{5} }{15} + \dfrac{2425}{42}x^2\right)\right|_{-4}^{7}$$ $$= \left[\dfrac{(7)^{5} }{15} + \dfrac{2425}{42}.(7)^2\right] - \left[\dfrac{(-4)^{5} }{15} + \dfrac{2425}{42}.(-4)^2\right]
+=\dfrac{649759}{210}$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 9</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Cho hàm số $f(x)$ thỏa mãn $f(5)=-5$ và $x\left(-8 - f'\left(x\right)\right)=f(x) - 3$ với mọi $x>0$. Tính $\int\limits_2^9 f(x) \mathrm{d}x$.</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $-133 + 60\ln \dfrac{2}{9}$</div><div class="opt-item"><strong>B.</strong> $-133 - 60\ln \dfrac{9}{2}$</div><div class="opt-item"><strong>C.</strong> $-133 + 30\ln \dfrac{9}{2}$</div><div class="opt-item correct"><strong>D.</strong> $-133 + 60\ln \dfrac{9}{2}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $x[-8 - f'(x)]=f(x) - 3 \Leftrightarrow - 8x - xf'(x)=f(x) - 3 \Leftrightarrow - 8x + 3=f(x) + xf'(x)$ <br> $\Leftrightarrow - 8x + 3=[x.f(x)]' \Rightarrow \int \left(-8x + 3\right) \mathrm{d}x = \int [x.f(x)]' \mathrm{d}x$ <br> $\Rightarrow x.f(x) = -4x^2 + 3x + C$ <br> Ta có: $f(5)=-5 \Leftrightarrow 5.(-5)=-4.5^2 + 3.5 + C \Rightarrow C = 60$ <br> $\Rightarrow x.f(x) = -4x^2 + 3x + 60 \Rightarrow f(x) = \dfrac{-4x^2 + 3x + 60}{x}$ <br> Vậy $\int\limits_2^9 f(x) \mathrm{d}x  = \int\limits_2^9 \dfrac{-4x^2+3x+60}{x} \mathrm{d}x
+= \int\limits_2^9 \left(\dfrac{-4x^2}{x}+\dfrac{3x}{x}+\dfrac{60}{x} \right)  \mathrm{d}x
+ = \int\limits_2^9 \left( -4x +3 + \dfrac{60}{x} \right)  \mathrm{d}x$ $$= \left.\left(-2x^2 + 3x + 60\ln |x| \right)\right|_2^9
+= \left(-2.9^2 + 3.9 + 60\ln |9| \right) - \left(-2.2^2 + 3.2 + 60\ln |2| \right)$$ $$=-133 + 60\ln \dfrac{9}{2}$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 10</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Một người lái xe ô tô đang chạy với vận tốc 12 m/s thì người lái xe phát hiện có hàng rào ngăn đường ở phía trước cách 30 m (tính từ vị trí đầu xe đến hàng rào). Người lái xe lập tức đạp phanh; từ thời điểm đó xe chuyển động chậm dần đều với vận tốc $v(t) = -3t + 12$ m/s, trong đó $t$ là khoảng thời gian tính bằng giây kể từ lúc bắt đầu đạp phanh. Hỏi từ lúc đạp phanh đến khi dừng hẳn, xe ô tô còn cách hàng rào ngăn cách bao nhiêu mét (tính từ vị trí đầu xe đến hàng rào)?</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $6$ m</div><div class="opt-item"><strong>B.</strong> $5$ m</div><div class="opt-item"><strong>C.</strong> $7$ m</div><div class="opt-item"><strong>D.</strong> $8$ m</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Khi xe dừng hẳn thì vận tốc của xe bằng $0$: $$v(t) = 0 \Leftrightarrow - 3t + 12 = 0 \Leftrightarrow t = 4 \text{ (s)}$$ Quãng đường xe đi được từ lúc đạp phanh đến khi dừng hẳn là: $$S = \int_0^{4} v(t) \mathrm{d}t = \int_0^{4} (-3t + 12) \mathrm{d}t$$ $$S = \left( -\dfrac{3}{2}t^2 + 12t \right) \bigg|_0^{4} = -\dfrac{3}{2} \cdot 4^2 + 12 \cdot 4 = 24 \text{ (m)}$$ Do khoảng cách ban đầu từ xe đến hàng rào là 30 m nên từ lúc đạp phanh đến khi dừng hẳn, xe còn cách hàng rào một khoảng là: $$d = 30 - 24 = 6 \text{ (m)}$$ Vậy xe còn cách hàng rào 6 m.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 11</span><span class="q-ans-pill">Đáp án: C</span></div>
+              <div class="q-stem">Cho $\displaystyle\int\limits_0^2 f(x)\,\mathrm{d}x = 4$ và $\displaystyle\int\limits_0^2 g(x)\,\mathrm{d}x = 6$, khi đó $\displaystyle\int\limits_0^2 [f(x) + 2g(x)]\,\mathrm{d}x$ bằng</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $-8$</div><div class="opt-item"><strong>B.</strong> $8$</div><div class="opt-item correct"><strong>C.</strong> $16$</div><div class="opt-item"><strong>D.</strong> $10$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $\displaystyle\int\limits_0^2 [f(x) + 2g(x)]\,\mathrm{d}x = 4 + 2\cdot 6 = 16$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 12</span><span class="q-ans-pill">Đáp án: C</span></div>
+              <div class="q-stem">Nếu $\displaystyle\int\limits_2^m x^3\,\mathrm{d}x = 4$ thì giá trị của $m$ bằng</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $2\sqrt[4]{2}$</div><div class="opt-item"><strong>B.</strong> $-2\sqrt{3}$</div><div class="opt-item correct"><strong>C.</strong> $\pm 2\sqrt[4]{2}$</div><div class="opt-item"><strong>D.</strong> $-2\sqrt[4]{2}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $\left.\dfrac{x^4}{4}\right|_2^m = 4 \Leftrightarrow \dfrac{m^4}{4} - 4 = 4 \Leftrightarrow m^4 = 32 \Leftrightarrow m = \pm 2\sqrt[4]{2}$.</div></details>
+            </article><h2 class="part-title" id="phan-2">Phần II. Trắc nghiệm đúng sai</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp án: ĐĐSĐ</span></div>
+              <div class="q-stem">Cho hàm số $f(x) = 5x^2 - 4x - 9$ và $g(x) = \dfrac{f(x)}{x}$, biết $F(x)$ là nguyên hàm của hàm số $f(x)$. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> $\int\limits_{-2}^2 \left[-4f(x) + 8\right]\mathrm{d}x = \dfrac{208}{3}$</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> $\int\limits_a^b f(x)\mathrm{d}x =   F(b) - F(a)$</div><div class="opt-item wrong-tf"><strong>c)</strong> <span class="badge-false">SAI</span> $\int\limits_{1}^5 g(x) \mathrm{d}x = a + \ln b$ với $a,b \in \mathbb{Q}$. Vậy $a + b= \dfrac{45000001}{1000000}$</div><div class="opt-item correct"><strong>d)</strong> <span class="badge-true">ĐÚNG</span> $\int\limits_{-1}^8 f(x) \mathrm{d}x = 648$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> $\int\limits_{-2}^2 \left[-4f(x)+8\right]\mathrm{d}x = -4\int\limits_{-2}^2 \left(5x^2-4x-9\right)\mathrm{d}x+8\int\limits_{-2}^2\mathrm{d}x
+=-4\left(\dfrac{5}{3}x^3-2x^2-9x \right)\bigg|_{-2}^2+8x\bigg|_{-2}^2= \dfrac{208}{3}$</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $\int\limits_a^b f(x)\mathrm{d}x = F(x)\bigg|_a^b = F(b) - F(a)$</li><li><strong>c)</strong> <span class="badge-false">SAI</span> $\int\limits_{1}^5 g(x) \mathrm{d}x = \int\limits_{1}^5 \dfrac{ 5x^2-4x-9 }{x} \mathrm{d}x =
+\int\limits_{1}^5 \left(5x-4+\dfrac{-9}{x} \right) \mathrm{d}x = \left(\dfrac{5}{2}x^2-4x-9\ln |x| \right)\bigg|_{1}^5
+= 44-9\ln 5 = 44+\ln \dfrac{1}{1000000}$<br> Vậy $a=44;b=\dfrac{1}{1000000}$. Vậy $a + b = 44 + \dfrac{1}{1000000} = \dfrac{44000001}{1000000}$</li><li><strong>d)</strong> <span class="badge-true">ĐÚNG</span> $\int\limits_{-1}^8 f(x) \mathrm{d}x = \int\limits_{-1}^8 \left(5x^2-4x-9 \right) \mathrm{d}x =
+\left(\dfrac{5}{3}x^3-2x^2-9x \right)\bigg|_{-1}^8 = 648$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp án: SĐĐS</span></div>
+              <div class="q-stem">Cho hàm số $f(x) = 4x^{2} - 2x^{\mathrm{e}}$ trên $(0; +\infty)$. Gọi $I = \int_{1}^{4} 4x^{2}\,\mathrm{d}x$ và $J = \int_{1}^{4} 2x^{\mathrm{e}}\,\mathrm{d}x$. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item wrong-tf"><strong>a)</strong> <span class="badge-false">SAI</span> Gọi $A = \int_{1}^{4} x^{2}\,\mathrm{d}x$ thì $A = \dfrac{65}{3}$</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Với cận tích phân từ $1$ đến $4$, ta có $I =$ $84$</div><div class="opt-item correct"><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Giá trị của $J$ bằng $\dfrac{2\left(4^{\mathrm{e} + 1} - 1^{\mathrm{e} + 1}\right)}{\mathrm{e} + 1}$</div><div class="opt-item wrong-tf"><strong>d)</strong> <span class="badge-false">SAI</span> $\int_{1}^{4} f(x)\,\mathrm{d}x =$ $I + J$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-false">SAI</span> Ta có $A = \int_{1}^{4} x^{2}\,\mathrm{d}x = \left.\dfrac{x^{3}}{3}\right|_{1}^{4} = \dfrac{4^{3} - 1^{3}}{3} = 21$.</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Ta có $I = \int_{1}^{4} 4x^{2}\,\mathrm{d}x = \left.\dfrac{4x^{3}}{3}\right|_{1}^{4} = \dfrac{4\left(4^{3} - 1^{3}\right)}{3} = 84$.</li><li><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Áp dụng công thức $\int x^\alpha\,\mathrm{d}x = \dfrac{x^{\alpha + 1}}{\alpha + 1} + C$ ($\alpha \ne - 1$), ta có: $$J = \int_{1}^{4} 2x^{\mathrm{e}}\,\mathrm{d}x = \left.\dfrac{2x^{\mathrm{e} + 1}}{\mathrm{e} + 1}\right|_{1}^{4} = \dfrac{2\left(4^{\mathrm{e} + 1} - 1^{\mathrm{e} + 1}\right)}{\mathrm{e} + 1}.$$</li><li><strong>d)</strong> <span class="badge-false">SAI</span> Theo tính chất tuyến tính của tích phân, ta có: $$\int_{1}^{4} f(x)\,\mathrm{d}x = \int_{1}^{4} 4x^{2}\,\mathrm{d}x - \int_{1}^{4} 2x^{\mathrm{e}}\,\mathrm{d}x = I - J.$$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp án: ĐĐSS</span></div>
+              <div class="q-stem">Một vật chuyển động thẳng với đồ thị vận tốc trong khoảng thời gian như hình vẽ bên. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Phương trình vận tốc từ $9$ giây đến $21$ giây là $v(t)=2t - 5$</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Vận tốc của vật tại thời điểm $t=21$ giây là $37$ m/s</div><div class="opt-item wrong-tf"><strong>c)</strong> <span class="badge-false">SAI</span> Quãng đường vật đi được từ $0$ đến $36$ giây là $5340$ m</div><div class="opt-item wrong-tf"><strong>d)</strong> <span class="badge-false">SAI</span> Quãng đường vật đi được trong $9$ giây đầu là $53.5$ m</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Trong khoảng thời gian $9$ giây đến $21$ giây, ta thấy hàm vận tốc $v(t)=at + b$ đi qua $A(9;13)$ và $B(21;37)$ <br> Vậy $\heva{&9a + b=13 \\& 21a + b=37 } \Leftrightarrow \heva{&a = 2 \\ & b = -5 }$ <br> Vậy $v(t) = 2t - 5$</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Dựa vào đồ thị hàm số thì ta thấy được tại thời điểm $t=21$ giây, vận tốc của vật là $v=37$ m/s</li><li><strong>c)</strong> <span class="badge-false">SAI</span> Ta có: từ $0$ giây đến $9$ giây thì $v(t) = \dfrac{13}{9}t$ <br> Từ $9$ giây đến $21$ giây thì $v(t) = 2t - 5$ <br> Từ $21$ giây đến $36$ giây thì $v(t) = - \dfrac{7}{3}t + 86$ <br> Vậy quãng đường từ $0$ giây đến $36$ giây là $$s = \int\limits_{0}^{36} v(t) \mathrm{d}t = \int\limits_{0}^{9} \dfrac{13}{9}t \mathrm{d}t + \int\limits_{9}^{21} \left( 2t - 5 \right) \mathrm{d}t + \int\limits_{21}^{36} \left( - \dfrac{7}{3}t + 86 \right) \mathrm{d}t = 651. \text{m}$$</li><li><strong>d)</strong> <span class="badge-false">SAI</span> Trong khoảng thời gian $9$ giây, ta thấy hàm vận tốc $v(t)=at + b$ đi qua $O(0;0)$ và $A(9;13)$ <br> Vậy $\heva{& 0.a + b=0 \\& 9a + b=13 } \Leftrightarrow \heva{& a =\dfrac{13}{9} \\ &b =0  }$. Vậy $v(t) = \dfrac{13}{9}t$ <br> Vậy quãng đường $\int\limits_{0}^{9} v(t) \mathrm{d}t = \int\limits_{0}^{9} \dfrac{13}{9}t \mathrm{d}t = 58.5$ m</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp án: ĐĐĐS</span></div>
+              <div class="q-stem">Biểu đồ vận tốc -- thời gian của một chuyến tàu điện được minh hoạ trong biểu đồ bên cạnh. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Quãng đường vật đi được từ $0$ đến $72$ phút là $52.55$ km</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Quãng đường đi được trong $48$ phút đầu tiên của tàu là $425$ km</div><div class="opt-item correct"><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Quãng đường đi được sau $12$ phút là $7.4$ km</div><div class="opt-item wrong-tf"><strong>d)</strong> <span class="badge-false">SAI</span> Vận tốc từ phút $18$ đến phút $48$ là $v(t)= 78t + \dfrac{487}{5}$ km</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $\heva{&0a + b=0 \\& 0.2a + b=74 } \Leftrightarrow \heva{&a=370 \\ &b=0 }$ <br> Vậy $v(t) = 370t$. Vậy quãng đường đi được trong $12$ phút là $s=\int\limits_{0}^{0.2} v(t) \mathrm{d}t
+= \int\limits_{0}^{0.2} 370t  \mathrm{d}t = 7.4$ km<br> Từ phút 12 đến phút $18$ tàu di chuyển với vận tốc không đổi là $74$ km/h $\Rightarrow s_2 = \int\limits_{0.2}^{0.3} 74 \mathrm{d}t =7.4$ km <br> Từ phút 18 đến phút $48$ tàu đi với vận tốc $v(t)$ đi qua $C(0.3;74)$ và $D(0.8;35)$ <br> Ta có: $\heva{&0.3a + b=74 \\& 0.8a + b=35 } \Leftrightarrow \heva{&a=-78 \\ &b=\dfrac{487}{5} }$ <br> Vậy $v(t) = -78t + \dfrac{487}{5}$. Vậy quãng đường đi được từ phút $18$ đến phút $48$ là $s=\int\limits_{0.3}^{0.8} \left(-78t + \dfrac{487}{5}\right) \mathrm{d}t = 27.25$ km<br> Từ phút thứ $48$ đến phút thứ $60$ tàu di chuyển với vận tốc không đổi là $v = 35$ km/h $\Rightarrow \int\limits_{0.8}^{1} 35 \mathrm{d}t = 7$ <br> Từ phút 60 đến lúc dừng lại là phút thứ $72$ tàu di chuyển với vận tốc $v(t)$ đi qua điểm $F(0.8;35)$ và $G(1;0)$ <br> Ta có: $\heva{& 0.8a + b=35 \\& 1a + b=0 } \Leftrightarrow \heva{&a = -175\\ b = 210 }$ <br> Vậy quãng đường phút 60 đến lúc dừng lại là phút thứ $72$ tàu di chuyển được là $\int\limits_{1}^{1.2} \left(-175t + 210 \right) \mathrm{d}t = 3.5$ km<br> Vậy quãng đường tàu đi được cho đến lúc dừng lại là $s=52.55$ km</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Ta có: sau $12$ phút đầu, tàu đi với vận tốc $v(t)$ đi qua $O(0;0)$ và $A(0.2;74)$ <br> Ta có: $\heva{&0a + b=0 \\& 0.2a + b=74 } \Leftrightarrow \heva{&a=370 \\ &b=0 }$ <br> Vậy $v(t) = 370t$. Vậy quãng đường đi được trong $12$ phút là $s=\int\limits_{0}^{0.2} v(t) \mathrm{d}t
+= \int\limits_{0}^{0.2} 370t  \mathrm{d}t = 7.4$ km<br> Từ phút 12 đến phút $18$ tàu di chuyển với vận tốc không đổi là $74$ km/h $\Rightarrow s_2 = \int\limits_{0.2}^{0.3} 74 \mathrm{d}t =7.4$ km <br> Từ phút 18 đến phút $48$ tàu đi với vận tốc $v(t)$ đi qua $C(0.3;74)$ và $D(0.8;35)$ <br> Ta có: $\heva{&0.3a + b=74 \\& 0.8a + b=35 } \Leftrightarrow \heva{&a=-78 \\ &b=\dfrac{487}{5} }$ <br> Vậy $v(t) = -78t + \dfrac{487}{5}$. Vậy quãng đường đi được từ phút $18$ đến phút $48$ là $s=\int\limits_{0.3}^{0.8} \left(-78t + \dfrac{487}{5}\right) \mathrm{d}t = 27.25$ km<br> Vậy quãng đường đi được trong $48$ phút đầu của tàu là $s=425$ km</li><li><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Ta có sau $12$ phút đầu, tàu đi với vận tốc $v(t)$ đi qua $O(0;0)$ và $A(0.2;74)$ <br> Ta có: $\heva{&0a + b=0 \\& 0.2a + b=74 } \Leftrightarrow \heva{&a=370 \\ &b=0 }$ <br> Vậy $v(t) = 370t$. Vậy quãng đường đi được trong $12$ phút là $s=\int\limits_{0}^{0.2} v(t) \mathrm{d}t
+= \int\limits_{0}^{0.2} 370t  \mathrm{d}t = 7.4$ km</li><li><strong>d)</strong> <span class="badge-false">SAI</span> Từ phút 18 đến phút $48$ tàu đi với vận tốc $v(t)$ đi qua $C(0.3;74)$ và $D(0.8;35)$ <br> Ta có: $\heva{&0.3a + b=74 \\& 0.8a + b=35 } \Leftrightarrow \heva{&a=-78 \\ &b=\dfrac{487}{5} }$ <br> Vậy $v(t) = -78t + \dfrac{487}{5}$</li></ul></div></details>
+            </article><h2 class="part-title" id="phan-3">Phần III. Trắc nghiệm trả lời ngắn</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp số: $16$</span></div>
+              <div class="q-stem">Một ô tô đang chuyển động với vận tốc 16 m/s thì người lái xe đạp phanh. Từ thời điểm đó, ô tô chuyển động thẳng, chậm dần đều với vận tốc biến thiên theo thời gian được xác định bởi quy luật $v(t) = -8t + 16$ trong đó là khoảng thời gian tính bằng giây kể từ lúc người lái xe bắt đầu đạp phanh. Quãng đường ô tô đi được từ lúc người lái xe bắt đầu đạp phanh đến khi xe dừng hẳn bằng (làm tròn đến hàng phần mười)</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Khi xe đang chạy thì vận tốc là 16 m/s $\Rightarrow t_1 =0$ <br> Khi xe dừng hẳn thì vận tốc là 0 m/s $\Rightarrow t_2 =2$ <br> Ta có: $s = \int\limits_{0}^{2} v(t) \mathrm{d}t =
+            \int\limits_{0}^{2} \left(-8t+16\right) \mathrm{d}t
+            =\left.\left(-4t^2+16t \right) \right|_0^{2}
+            = -4.(2^2-0^2)+16.(2-0) = 16m=16.0m$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp số: $44$</span></div>
+              <div class="q-stem">Một vật di chuyển với gia tốc $a(t) = -\dfrac{ 20 }{(1 + 2t)^2 }$. Khi $t=0$ thì vận tốc của vật là $v(t) = 28$ m/s . Tính quãng đường (m) vật đó di chuyển được trong $2$ giây đầu tiên (làm tròn đến chữ số hàng phần mười)</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $v(t) = \int a(t) \mathrm{d}t = \int \left[ -\dfrac{ 20 }{(1+2t)^2 } \right] \mathrm{d}t
+= \dfrac{ 10 }{1+2t} +C$<br> Khi $t=0$ thì vận tốc của vật là $v(t) = 28 \Rightarrow \dfrac{ 10 }{1 + 2.0} + C = 28$ $\Rightarrow C = 18$ <br> Vậy $v(t) = \dfrac{ 10 }{1 + 2t} + 18$ <br> Vậy quãng đường vật di chuyển trong $2$ giây đầu tiên là $s = \int\limits_0^2 \left(\dfrac{ 10 }{1+2t} + 18\right) \mathrm{d}t
+ = 44.0000000000000$ m</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp số: $32$</span></div>
+              <div class="q-stem">Một vật chuyển động với vận tốc được tính theo thời gian theo công thức $$v(t) = \heva{&\dfrac{4}{3}t     \text{khi}   0 \le t\le 6  \\& 8     \text{khi}   t>6  } \left(\text{m/s}\right)$$ Quãng đường mà vật di chuyển trong $7$ giây đầu là?</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: Quãng đường mà vật di chuyển trong $7$ giây đầu là $$s = \int_0^{7} v(t) \mathrm{d}t= \int_0^{6} v(t) \mathrm{d}t + \int_{6}^{7} v(t) \mathrm{d}t$$ $$= \int_0^{6} \dfrac{4}{3}t \mathrm{d}t + \int_{6}^{7} 8 \mathrm{d}t = 32.0000000000000 \text{m}$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp số: $55$</span></div>
+              <div class="q-stem">Một chất điểm $A$ xuất phát từ $O$, chuyển động thẳng với vận tốc biến thiên theo thời gian bởi quy luật $v(t) = \dfrac{1}{40} t^2 + \dfrac{10}{17} t \quad (m/s)$ trong đó $t$ (s) là khoảng thời gian tính từ lúc $A$ bắt đầu chuyển động. Từ trạng thái nghỉ, một chất điểm $B$ cũng xuất phát từ $O$, chuyển động thẳng cùng hướng với $A$ nhưng chậm hơn $7$ giây so với $A$ và có gia tốc bằng $a$ (m/s $^2$) ($a$ là hằng số). Sau khi $B$ xuất phát được 30 giây thì đuổi kịp $A$. Vận tốc của $B$ tại thời điểm đuổi kịp $A$ bằng bao nhiêu m/s? (\text{làm tròn đến hàng phần mười})</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $v_A (t)  = \dfrac{1}{40} t^2 + \dfrac{10}{17} t \Rightarrow s_A(t) = \int \left(\dfrac{1}{40} t^2 + \dfrac{10}{17} t\right) \mathrm{d}t$ <br> Ta có gia tốc của $B$ là $a \Rightarrow v_B(t) = \int a \mathrm{d}t = at + C$ . Ta có $v_B(0) = 0 \Rightarrow C=0 \Rightarrow v_B(t) = at$ <br> Sau khi $B$ xuất phát được $30$ giây thì đuổi kịp $A$ thì $s_A(37)=s_B(30)$ $$\Leftrightarrow \int\limits_0^{37} \left(\dfrac{1}{40} t^2 + \dfrac{10}{17} t\right) \mathrm{d}t = \int\limits_0^{30} at \mathrm{d}t$$ $$\Leftrightarrow 824.755392156863 = \dfrac{at^2}{2}\bigg|_0^{30} \Leftrightarrow a = 1.8328  \text{m}/\text{s}^2$$ Vậy khi $t=30s \Rightarrow v_B = 1.8328 \times 30 = 55.000  \text{m}/\text{s}$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 5</span><span class="q-ans-pill">Đáp số: $14$</span></div>
+              <div class="q-stem">Một vật chuyển động với tốc độ $v(t)=2t + 3 (dm/s)$, với thời gian $t$ tính bằng giây. Tính quãng đường (m) vật đi được trong khoảng thời gian từ $t=5$ đến $t=12$ (làm tròn đến hàng phần mười)</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Quãng đường vật đi được trong khoảng thời gian từ $t=5$ đến $t=12$ được tính bằng tích phân của vận tốc theo thời gian: $$s = \int\limits_{5}^{12} v(t) \mathrm{d}t = \int\limits_{5}^{12} \left(2t + 3\right) \mathrm{d}t = 140dm=14m$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 6</span><span class="q-ans-pill">Đáp số: $746$</span></div>
+              <div class="q-stem">Một vật chuyển động thẳng với đồ thị vận tốc trong khoảng thời gian như hình vẽ bên. Tính giá trị $\int_0^{35} v(t) \mathrm{d}t$</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: từ $0$ giây đến $7$ giây thì $v(t) = \dfrac{11}{7}t$ <br> Từ $7$ giây đến $18$ giây thì $v(t) = \dfrac{34}{11}t - \dfrac{117}{11}$ <br> Từ $18$ giây đến $35$ giây thì $v(t) = - \dfrac{43}{17}t + \dfrac{1539}{17}$ <br> Vậy quãng đường từ $0$ giây đến $35$ giây là $$s = \int\limits_{0}^{35} v(t) \mathrm{d}t = \int\limits_{0}^{7} \dfrac{11}{7}t \mathrm{d}t + \int\limits_{7}^{18} \left( \dfrac{34}{11}t - \dfrac{117}{11} \right) \mathrm{d}t + \int\limits_{18}^{35} \left( - \dfrac{43}{17}t + \dfrac{1539}{17} \right) \mathrm{d}t = 746.000000000000 \text{m}$$</div></details>
+            </article>
+    
+    <section class="pdf-download-card" id="pdf-loigiai">
+      <div class="pdf-badge">FILE PDF ĐÁP ÁN / LỜI GIẢI CHI TIẾT</div>
+      <h3>Bản PDF Đáp án &amp; Lời giải chi tiết — Mã đề 0989</h3>
+      <p>Đầy đủ đề bài, bảng đáp án và lời giải chi tiết (biên soạn với chế độ <code>[loigiai]</code>) để xem toàn trang hoặc tải về máy.</p>
+      <div class="pdf-actions">
+        <a class="pdf-btn primary" href="de-0989-loigiai.pdf" target="_blank" rel="noopener">📄 Xem file PDF lời giải</a>
+        <a class="pdf-btn secondary" href="de-0989-loigiai.pdf" download>⬇️ Tải PDF về máy</a>
+      </div>
+    </section>
+    <footer>TÍCH PHÂN • Mã đề 0989</footer>
+  </main>
+  <script>
+    function toggleAll(s) { document.querySelectorAll('details.sol-box').forEach(d => d.open = s); }
+  </script>
+</body>
+</html>
