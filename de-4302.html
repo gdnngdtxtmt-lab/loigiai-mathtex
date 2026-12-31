@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lời giải chi tiết — UDTP — Mã đề 4302</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        macros: {
+          heva: ['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.', 1],
+          hoac: ['\\left[\\begin{aligned}#1\\end{aligned}\\right.', 1],
+          vec: ['\\overrightarrow{#1}', 1],
+          vt: ['\\overrightarrow{#1}', 1]
+        }
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#0f766e; --accent-soft:#ccfbf1; --accent-bg:#f0fdfa; --border:#e2e8f0; --true-bg:#dcfce7; --true-ink:#166534; --false-bg:#fee2e2; --false-ink:#991b1b; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    .topbar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:12px 16px; }
+    .topbar-inner { max-width:920px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .code-pill { background:#0f172a; color:#fff; font-weight:700; font-size:.85rem; padding:4px 10px; border-radius:999px; }
+    .title-main { font-weight:800; font-size:1.03rem; }
+    .nav-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .nav-btn, .switch-link { border:1px solid var(--border); background:#fff; color:var(--ink); border-radius:8px; padding:6px 11px; font-size:.84rem; font-weight:600; cursor:pointer; text-decoration:none; }
+    .nav-btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .container { max-width:920px; margin:18px auto 48px; padding:0 14px; }
+    .quick-key { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:20px; }
+    .quick-key h2 { margin:0 0 10px; font-size:1rem; color:var(--accent); }
+    .key-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:8px; margin-bottom:10px; }
+    .key-chip { background:#f1f5f9; border-radius:8px; padding:5px 8px; font-size:.86rem; text-align:center; font-weight:600; }
+    .key-chip span { color:var(--accent); font-weight:800; }
+    .part-title { margin:26px 0 12px; padding:10px 14px; background:linear-gradient(90deg,#0f766e,#115e59); color:#fff; border-radius:10px; font-size:1.02rem; font-weight:700; }
+    .q-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+    .q-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+    .q-num { font-weight:800; color:var(--accent); font-size:.98rem; }
+    .q-ans-pill { background:var(--accent-soft); color:#115e59; font-weight:700; font-size:.82rem; padding:3px 10px; border-radius:999px; }
+    .q-stem { margin-bottom:10px; overflow-x:auto; }
+    .graph-box { margin:12px auto; max-width:380px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:6px; }
+    .graph-svg { width:100%; height:auto; display:block; }
+    .graph-note { margin:8px 0; padding:6px 10px; background:#f1f5f9; border-radius:8px; font-size:.85rem; color:var(--muted); }
+    .opts-mc, .opts-tf { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:10px 0 12px; }
+    .opt-item { border:1px solid var(--border); border-radius:9px; padding:7px 10px; background:#f8fafc; font-size:.94rem; overflow-x:auto; }
+    .opt-item.correct { background:var(--true-bg); border-color:#86efac; color:var(--true-ink); font-weight:600; }
+    .opt-item.wrong-tf { background:#fffafa; border-color:#fecaca; }
+    .badge-true, .badge-false { display:inline-block; font-size:.72rem; font-weight:800; padding:1px 6px; border-radius:5px; margin-right:4px; }
+    .badge-true { background:var(--true-bg); color:var(--true-ink); }
+    .badge-false { background:var(--false-bg); color:var(--false-ink); }
+    details.sol-box { margin-top:10px; background:var(--accent-bg); border:1px solid #99f6e4; border-radius:10px; padding:8px 12px; }
+    details.sol-box summary { cursor:pointer; font-weight:700; color:var(--accent); list-style:none; }
+    .sol-body { margin-top:8px; padding-top:8px; border-top:1px dashed #5eead4; font-size:.95rem; overflow-x:auto; }
+    .sol-tf-list { margin:4px 0; padding-left:18px; }
+    .sol-tf-list li { margin-bottom:6px; }
+    .pdf-download-card { margin-top:26px; background:linear-gradient(135deg,#f0fdfa,#eff6ff); border:1.5px solid #5eead4; border-radius:16px; padding:18px 20px; text-align:center; }
+    .pdf-badge { display:inline-block; background:#0f766e; color:#fff; font-size:.74rem; font-weight:800; letter-spacing:.04em; padding:3px 10px; border-radius:999px; margin-bottom:8px; }
+    .pdf-download-card h3 { margin:0 0 6px; font-size:1.05rem; color:#0f172a; }
+    .pdf-download-card p { margin:0 0 14px; font-size:.9rem; color:#475569; }
+    .pdf-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    .pdf-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 18px; border-radius:10px; font-weight:700; font-size:.92rem; text-decoration:none; }
+    .pdf-btn.primary { background:#0f766e; color:#fff; }
+    .pdf-btn.primary:hover { background:#115e59; }
+    .pdf-btn.secondary { background:#fff; color:#0f766e; border:1.5px solid #0f766e; }
+    .pdf-btn.secondary:hover { background:#f0fdfa; }
+    footer { text-align:center; color:var(--muted); font-size:.84rem; margin-top:28px; }
+    @media (max-width:600px) { .opts-mc,.opts-tf { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="code-pill">MÃ ĐỀ 4302</span>
+        <span class="title-main">ĐÁP ÁN &amp; LỜI GIẢI — UDTP</span>
+      </div>
+      <div class="nav-actions">
+        <a class="switch-link" href="index.html">Tất cả mã đề</a>
+        <button class="nav-btn primary" type="button" onclick="toggleAll(true)">Mở tất cả lời giải</button>
+        <button class="nav-btn" type="button" onclick="toggleAll(false)">Thu gọn</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="quick-key">
+      <h2>Bảng đáp án nhanh — Mã đề 4302</h2>
+      <div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần I. Trắc nghiệm nhiều phương án lựa chọn</div><div class="key-grid"><div class="key-chip">Câu 1: <span>B</span></div><div class="key-chip">Câu 2: <span>B</span></div><div class="key-chip">Câu 3: <span>C</span></div><div class="key-chip">Câu 4: <span>D</span></div><div class="key-chip">Câu 5: <span>A</span></div><div class="key-chip">Câu 6: <span>B</span></div><div class="key-chip">Câu 7: <span>A</span></div><div class="key-chip">Câu 8: <span>B</span></div><div class="key-chip">Câu 9: <span>A</span></div><div class="key-chip">Câu 10: <span>B</span></div><div class="key-chip">Câu 11: <span>B</span></div><div class="key-chip">Câu 12: <span>B</span></div></div><div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần II. Trắc nghiệm đúng sai</div><div class="key-grid"><div class="key-chip">Câu 1: <span>SĐĐS</span></div><div class="key-chip">Câu 2: <span>ĐSSS</span></div><div class="key-chip">Câu 3: <span>SĐSĐ</span></div><div class="key-chip">Câu 4: <span>ĐSĐS</span></div></div><div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần III. Trắc nghiệm trả lời ngắn</div><div class="key-grid"><div class="key-chip">Câu 1: <span>$280$</span></div><div class="key-chip">Câu 2: <span>$506$</span></div><div class="key-chip">Câu 3: <span>$330$</span></div><div class="key-chip">Câu 4: <span>$0{,}34$</span></div><div class="key-chip">Câu 5: <span>$131$</span></div><div class="key-chip">Câu 6: <span>$56{,}1$</span></div></div>
+    </section>
+    <h2 class="part-title" id="phan-1">Phần I. Trắc nghiệm nhiều phương án lựa chọn</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Diện tích phần gạch chéo của hình vẽ bên được tính theo công thức nào sau đây?</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\int_1^2 \left(x - 2^x\right) \mathrm{d}x$</div><div class="opt-item correct"><strong>B.</strong> $\int_1^2 \left(2^x - x\right) \mathrm{d}x$</div><div class="opt-item"><strong>C.</strong> $\int_1^2 \left(2^x + x\right) \mathrm{d}x$</div><div class="opt-item"><strong>D.</strong> $\int_1^2 \left(x - 2^x\right)^2 \mathrm{d}x$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Xem đáp án đúng được đánh dấu ở trên.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Ông A muốn làm cửa sắt được thiết kế như hình vẽ. Vòm cổng có hình dạng một parabol. Giá $1\,\mathrm{m^2}$ cửa sắt là $700\,000$ đồng. Cửa sắt có giá (nghìn đồng) là</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $9300$</div><div class="opt-item correct"><strong>B.</strong> $8400$</div><div class="opt-item"><strong>C.</strong> $7950$</div><div class="opt-item"><strong>D.</strong> $8850$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Phần hình chữ nhật có diện tích $10\,\mathrm{m^2}$. Vòm parabol có dây cung $5\,\mathrm{m}$ và chiều cao $0{,}6\,\mathrm{m}$ nên diện tích vòm là $\dfrac{2}{3}\cdot 5\cdot 0{,}6 = 2\,\mathrm{m^2}$. Tổng diện tích là $12\,\mathrm{m^2}$, giá cửa sắt là $12\cdot 700 = 8400$ (nghìn đồng).</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp án: C</span></div>
+              <div class="q-stem">Tìm diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=9x - 9$ và đường thẳng $x=-3,x=9$</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $365$</div><div class="opt-item"><strong>B.</strong> $359$</div><div class="opt-item correct"><strong>C.</strong> $360$</div><div class="opt-item"><strong>D.</strong> $361$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $S=\int\limits_{-3}^9 |f(x)|\mathrm{d}x = \int\limits_{-3}^9 |9x-9|\mathrm{d}x
+= \int\limits_{-3}^{1} (-9x+9) \mathrm{d}x + \int\limits_{1}^9 (9x-9) \mathrm{d}x$<br> $
+= \left.\left(- \dfrac{9}{2}x^2+9x\right)\right|_{-3}^{1} + \left.\left(\dfrac{9}{2}x^2-9x\right)\right|_{1}^9$<br> $= \left(- \dfrac{9}{2}.(1)^2+9.(1)\right)-\left(- \dfrac{9}{2}.(-3)^2+9.(-3)\right)
++\left(\dfrac{9}{2}.9^2-9.9\right)- \left(\dfrac{9}{2}.(1)^2-9.(1)\right)= 360$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Tìm diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=x^2 + 6x + 6$ và đường thẳng $y=6x + 7$</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{7}{3}$</div><div class="opt-item"><strong>B.</strong> $- \dfrac{2}{3}$</div><div class="opt-item"><strong>C.</strong> $\dfrac{1}{3}$</div><div class="opt-item correct"><strong>D.</strong> $\dfrac{4}{3}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Phương trình hoành độ giao điểm $x^2 + 6x + 6 = 6x + 7$ $\Leftrightarrow x^2 - 1=0 \Leftrightarrow \hoac{&x=-1 \\&x = 1 }$ <br> Ta có: $S=\int\limits_{-1}^1 |f(x) - g(x)|\mathrm{d}x = \int\limits_{-1}^1 |x^2-1|\mathrm{d}x
+ = \int\limits_{-1}^1 \left(-x^2+1\right)\mathrm{d}x
+  = \left.\left(-\dfrac{1}{3}x^3^2+x\right)\right|_{-1}^1
+  $<br> $ =\left(-\dfrac{1}{3}.1^3-0.1^2+1.1\right)-\left(-\dfrac{1}{3}.(-1)^3-0.(-1)^2+1.(-1)\right)
+   = \dfrac{4}{3}$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 5</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Giá trị dương của tham số $m$ sao cho diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=7x - 7$ và các đường thẳng $y=0,x=0,x=m$ bằng $\dfrac{35}{2}$</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $m=3$</div><div class="opt-item"><strong>B.</strong> $m=1$</div><div class="opt-item"><strong>C.</strong> $\hoac{&m=-1\\ &m=3  }$</div><div class="opt-item"><strong>D.</strong> $\hoac{&m=1\\ &m=-3  }$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $S = \int\limits_0^m \left|f(x) - g(x) \right| \mathrm{d}x
+ = \int\limits_0^m \left|7x-7\right| \mathrm{d}x
+ = \int\limits_0^1 \left(-7x+7 \right) \mathrm{d}x+ \int\limits_1^m\left(7x-7 \right) \mathrm{d}x $<br> $ = \left.\left(- \dfrac{7}{2}x^2+7x \right)\right|_0^1+\left.\left(\dfrac{7}{2}x^2-7x \right)\right|_1^m
+ = \left(- \dfrac{7}{2}.1^2+7.1 \right) + \left(\dfrac{7}{2}.m^2-7.m \right) - \left(\dfrac{7}{2}.1^2-7.1 \right)$<br> $= 7 + \dfrac{7}{2}x^2 - 7m$ <br> Ta có: $S=\dfrac{35}{2} \Leftrightarrow \dfrac{7}{2}x^2 - 7m + 7=\dfrac{35}{2} \Leftrightarrow \dfrac{7}{2}x^2 - 7m - \dfrac{21}{2}=0$ $\Leftrightarrow \hoac{&m=-1\\ &m=3  }$ <br> Vì $m$ dương nên có $m=3$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 6</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Thể tích của khối tròn xoay do hình phẳng giới hạn bởi các đường $y=\sqrt{8x}$, trục $Ox$ và hai đường thẳng $x=1;x=5$ khi quay quanh trục hoành được tính bởi công thức nào?</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\pi \int\limits_1^5 \left|\sqrt{8x}\right| \mathrm{d}x$</div><div class="opt-item correct"><strong>B.</strong> $\pi \int\limits_1^5 8x \mathrm{d}x$</div><div class="opt-item"><strong>C.</strong> $\int\limits_1^5 64x \mathrm{d}x$</div><div class="opt-item"><strong>D.</strong> $\pi^2 \int\limits_1^5 8x \mathrm{d}x$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">$V=\pi \int\limits_1^5 [f(x)-g(x)]^2 \mathrm{d}x
+ = \pi \int\limits_1^5 \left(\sqrt{8x}-0\right)^2 \mathrm{d}x = \pi \int\limits_1^5 8x \mathrm{d}x$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 7</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Gọi $S$ là diện tích hình phẳng giới hạn bởi đồ thị hàm số $y=f(x)$, trục hoành, $x=3$, $x=8$. Khi đó $S$ được tính theo công thức nào dưới đây?</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $S=-\int\limits_3^7 f(x) \mathrm{d}x + \int\limits_7^{8} f(x)  \mathrm{d}x$</div><div class="opt-item"><strong>B.</strong> $S=\int\limits_3^7 f(x) \mathrm{d}x + \int\limits_7^{8} f(x)  \mathrm{d}x$</div><div class="opt-item"><strong>C.</strong> $S=\int\limits_3^{8} f(x) \mathrm{d}x$</div><div class="opt-item"><strong>D.</strong> $S=-\int\limits_3^7 f(x) \mathrm{d}x - \int\limits_7^{8} f(x)  \mathrm{d}x$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Dựa trên đồ thị hàm số, ta có<br> $S = \int\limits_3^{8} \left|f(x) \right| \mathrm{d}x
+ =\int\limits_3^7 \left|f(x) \right| \mathrm{d}x+\int\limits_7^{8} \left|f(x) \right| \mathrm{d}x
+ =-\int\limits_3^7 f(x) \mathrm{d}x+\int\limits_7^{8} f(x)  \mathrm{d}x$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 8</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Gọi $D$ là hình phẳng giới hạn bởi đồ thị hàm số $y=\sqrt{7 - x}  (x\le 7)$, trục hoành và trục tung. Tính thể tích khối tròn xoay tạo thành khi quay $D$ quanh trục $Ox$</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{47}{2}\pi$</div><div class="opt-item correct"><strong>B.</strong> $\dfrac{49}{2}\pi$</div><div class="opt-item"><strong>C.</strong> $\dfrac{51}{2}\pi$</div><div class="opt-item"><strong>D.</strong> $\dfrac{53}{2}\pi$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Vậy thể tích cần tìm là $$V = \pi \int\limits_0^7 \left(\sqrt{7 - x}\right)^2\mathrm{d}x
+ = \pi \int\limits_0^7 \left(7 - x\right)\mathrm{d}x=
+ \pi \left(7x - \dfrac{1}{2}x^2 \right)\bigg|_0^7
+  = \dfrac{49}{2}\pi$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 9</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Viết công thức tính thể tích $V$ của vật thể nằm giữa hai mặt phẳng $x = 0$ và $x = \ln 2$, biết khi cắt vật thể bởi mặt phẳng vuông góc với trục hoành tại điểm có hoành độ $x$ ($0 \le x \le \ln 2$), ta được thiết diện là một hình vuông có độ dài cạnh là $\sqrt{x\mathrm{e}^x}$.</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $V = \int_0^{\ln 2} x\mathrm{e}^x \mathrm{d}x$</div><div class="opt-item"><strong>B.</strong> $V = \pi \int_0^{\ln 2} (x\mathrm{e}^x)^2 \mathrm{d}x$</div><div class="opt-item"><strong>C.</strong> $V = \pi \int_0^{\ln 2} x\mathrm{e}^x \mathrm{d}x$</div><div class="opt-item"><strong>D.</strong> $V = \int_0^{\ln 2} \sqrt{x\mathrm{e}^x} \mathrm{d}x$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Thể tích của vật thể giới hạn bởi hai mặt phẳng $x = a$ và $x = b$ có diện tích thiết diện vuông góc là $S(x)$ được tính theo công thức: $$V = \int_a^b S(x) \mathrm{d}x$$ Ở đây: - Giới hạn: $x = 0$ đến $x = \ln 2$. - Thiết diện là hình vuông cạnh $s = \sqrt{x\mathrm{e}^x}$, do đó diện tích thiết diện là: $$S(x) = s^2 = \left(\sqrt{x\mathrm{e}^x}\right)^2 = x\mathrm{e}^x$$ Thay các giá trị vào công thức, ta được: $$V = \int_0^{\ln 2} x\mathrm{e}^x \mathrm{d}x$$ (Lưu ý: Công thức tính thể tích vật thể theo diện tích thiết diện không chứa hằng số $\pi$).</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 10</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Tính thể tích $V$ của phần vật thể giới hạn bởi hai mặt phẳng $x = 0$ và $x = 3$, biết rằng thiết diện của vật thể bị cắt bởi mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ $x$ ($0 \le x \le 3$) là một hình tròn có đường kính bằng $\sqrt{36 - 3x^2}$.</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $V = 81$</div><div class="opt-item correct"><strong>B.</strong> $V = \dfrac{81\pi}{4}$</div><div class="opt-item"><strong>C.</strong> $V = \dfrac{81}{4}$</div><div class="opt-item"><strong>D.</strong> $V = 81\pi$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Thiết diện của vật thể vuông góc với trục $Ox$ là hình tròn có đường kính $d = \sqrt{36 - 3x^2}$. Do đó bán kính của hình tròn là: $$r = \dfrac{d}{2} = \dfrac{\sqrt{36 - 3x^2}}{2}$$ Diện tích thiết diện tại điểm có hoành độ $x$ là: $$S(x) = \pi r^2 = \pi \cdot \dfrac{36 - 3x^2}{4}$$ Thể tích của vật thể là: $$V = \int_0^{3} S(x) \mathrm{d}x = \int_0^{3} \pi \cdot \dfrac{36 - 3x^2}{4} \mathrm{d}x$$ $$V = \dfrac{\pi}{4} \int_0^{3} (36 - 3x^2) \mathrm{d}x = \dfrac{\pi}{4} \left( 36x - \dfrac{3}{3}x^3 \right) \bigg|_0^{3}$$ $$V = \dfrac{\pi}{4} \left( 36 \cdot 3 - \dfrac{3}{3} \cdot 3^3 \right) = \dfrac{\pi}{4} \left( 108 - 27 \right) = \dfrac{81\pi}{4}$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 11</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Cho các hàm số $y = f(x), y = g(x)$ liên tục trên đoạn $[a; b]$. Khối tròn xoay được tạo ra khi quay hình phẳng giới hạn bởi đồ thị hàm số $y = f(x), y = g(x)$ và hai đường thẳng $x = a, x = b$ quanh trục hoành có thể tích được tính bởi công thức:</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $V = \pi \int_a^b |f(x) - g(x)|\, \mathrm{d}x$</div><div class="opt-item correct"><strong>B.</strong> $V = \pi \int_a^b |f^2(x) - g^2(x)|\, \mathrm{d}x$</div><div class="opt-item"><strong>C.</strong> $V = \int_a^b |f^2(x) - g^2(x)|\, \mathrm{d}x$</div><div class="opt-item"><strong>D.</strong> $V = \pi \int_a^b [f(x) - g(x)]^2\, \mathrm{d}x$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Thể tích khối tròn xoay sinh ra khi quay hình phẳng giới hạn bởi hai đồ thị $y = f(x), y = g(x)$ ($f(x) \cdot g(x) \ge 0$) và $x = a, x = b$ quanh trục $Ox$ là: $$V = \pi \int_a^b |f^2(x) - g^2(x)|\, \mathrm{d}x.$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 12</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Một ô tô đang chạy với vận tốc $24\text{ m/s}$ thì người lái ô tô đạp phanh, từ thời điểm đó, ô tô chuyển động chậm dần đều với vận tốc $v(t) = -6t + 24\text{ (m/s)}$, trong đó $t$ là thời gian tính bằng giây. Hỏi từ lúc đạp phanh đến khi dừng hẳn, ô tô di chuyển được quãng đường bằng bao nhiêu mét?</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $50\text{ m}$</div><div class="opt-item correct"><strong>B.</strong> $48\text{ m}$</div><div class="opt-item"><strong>C.</strong> $46\text{ m}$</div><div class="opt-item"><strong>D.</strong> $44\text{ m}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ô tô dừng hẳn khi $v(t)=0 \Leftrightarrow t = 4\text{ (s)}$.<br>Quãng đường di chuyển là $S = \displaystyle\int_0^{4} (-6t + 24)\,\mathrm{d}t = 48\text{ (m)}$.</div></details>
+            </article><h2 class="part-title" id="phan-2">Phần II. Trắc nghiệm đúng sai</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp án: SĐĐS</span></div>
+              <div class="q-stem">Cho hàm số $y=f(x)= 8x^2 + x-9$. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item wrong-tf"><strong>a)</strong> <span class="badge-false">SAI</span> Diện tích hình phẳng giới hạn bởi $y=f(x)$ và $y=0$ là $\dfrac{891}{128}$</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Diện tích hình phẳng được giới hạn bởi $y=f(x)$ và hàm số $h(x) =-47x - 225$ được tính bởi công thức $S = \int\limits_{-3}^{9} \left|8x^2 + 48x + 216\right| \mathrm{d}x$</div><div class="opt-item correct"><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Hình phẳng $(S)$ được giới hạn bởi đồ thị $y=f(x)$, trục hoành và đường thẳng $x=0,x=4$. Thể tích của khối tròn xoay khi quay $(S)$ quanh trục $Ox$ là $\dfrac{168908}{15}\pi$</div><div class="opt-item wrong-tf"><strong>d)</strong> <span class="badge-false">SAI</span> Diện tích hình phẳng giới hạn bởi $y=f(x), g(x) =4x - 9$ và đường thẳng $x=0,x=1$ là $\dfrac{529}{384}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-false">SAI</span> Ta có: $8x^2+x-9 = 0 \Leftrightarrow
+\hoac{&x =1\\& x= - \frac{9}{8}}$<br> Vậy diện tích hình phẳng giới hạn bởi $y=f(x)$ và $y=0$ là $$S = \int\limits_{- \frac{9}{8}}^{1} \left|f(x) - 0\right|\mathrm{d}x
+=\int\limits_{- \frac{9}{8}}^{1} \left| 8x^2 + x-9 \right|\mathrm{d}x 
+= \int\limits_{- \frac{9}{8}}^{1} \left( -8x^2 - x+9 \right)\mathrm{d}x
+= \left.\left( - \frac{8}{3}x^3 - \frac{1}{2}x^2 + 9x\right) \right|_{- \frac{9}{8}}^1$$ $$= \left(- \frac{8}{3}.1^3 - \frac{1}{2}.1^2 + 9.1 \right) - \left[- \frac{8}{3}.\left(- \frac{9}{8}\right)^3 - \frac{1}{2}.\left(- \frac{9}{8}\right)^2 + 9.\left(- \frac{9}{8}\right)\right]
+ = \frac{35}{6} + \frac{891}{128} = \frac{4913}{384}$$</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Phương trình hoành độ giao điểm của $f(x)$ và $h(x)$ là: $$8x^2 + x-9=-47x - 225 \Leftrightarrow 8x^2 + 48x + 216=0 \Leftrightarrow \hoac{&x=-3\\&x=9 }$$ Diện tích hình phẳng giới hạn bởi $y=f(x)$ và hàm số $h(x) =-47x - 225$ là $$S = \int\limits_{-3}^{9} \left|f(x) - g(x) \right| \mathrm{d}x
+= \int\limits_{-3}^{9} \left|\left(8x^2 + x-9\right) - \left(-47x - 225\right) \right| \mathrm{d}x
+= \int\limits_{-3}^{9} \left|8x^2 + 48x + 216\right| \mathrm{d}x$$</li><li><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Thể tích khối tròn xoay $(S)$ được giới hạn bởi đồ thị $y=f(x)$, trục hoành và đường thẳng $x=0,x=4$ là $$V = \pi \int\limits_0^4 \left[f(x)\right]^2 \mathrm{d}x
+ = \pi \int\limits_0^4 \left(8x^2 + x-9\right)^2 \mathrm{d}x$$ $$= \pi \int\limits_0^4 \left(64x^4 + 16x^3 - 143x^2 - 18x + 81\right)\mathrm{d}x
+= \pi \left.\left( \dfrac{64}{5}x^5 + 4x^4 - \dfrac{143}{3}x^3 - 9x^2 + 8x\right)\right|_0^4$$ $$= \pi \left[
+\left( \dfrac{64}{5}.4^5 + 4.4^4 - \dfrac{143}{3}.4^3 - 9.4^2 + 81.4 \right) - \left( \dfrac{64}{5}.0^5 + 4.0^4 - \dfrac{143}{3}.0^3 - 9.0^2 + 81.0 \right) \right]$$ $$= \pi\left[\dfrac{168908}{15} - 0 \right] = \dfrac{168908}{15}\pi$$</li><li><strong>d)</strong> <span class="badge-false">SAI</span> Diện tích hình phẳng giới hạn bởi $y=f(x), g(x) =4x - 9$ và đường thẳng $x=0,x=1$ là $$S = \int\limits_{0}^{1} \left| f(x) - g(x) \right| \mathrm{d}x
+= \int\limits_{0}^{1} \left| \left(8x^2 + x-9 \right) - \left(4x - 9 \right) \right| \mathrm{d}x
+=\int\limits_{0}^{1} \left| 8x^2 - 3x \right| \mathrm{d}x$$ $$= \int\limits_{0}^{\frac{3}{8}} \left( -8x^2 + 3x \right) \mathrm{d}x + \int\limits_{\frac{3}{8}}^{1} \left( 8x^2 - 3x \right) \mathrm{d}x
+= \left.\left( - \frac{8}{3}x^3 + \frac{3}{2}x^2 \right)\right|_{0}^{\frac{3}{8}} + \left.\left( \frac{8}{3}x^3 - \frac{3}{2}x^2 \right)\right|_{\frac{3}{8}}^{1}$$ $$= \left(\frac{9}{128} - 0\right) + \left(\frac{7}{6} + \frac{9}{128}\right) = \frac{251}{192}$$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp án: ĐSSS</span></div>
+              <div class="q-stem">Một ly trà sữa dạng hình nón cụt, có đường kính đáy ly 9cm, đường kính miệng ly 18cm, chiều cao như hình minh họa, ở miệng ly có sử dụng một nắp đậy có hình dạng nửa mặt cầu và ở đỉnh của nửa mặt cầu này có một hình tròn có đường kính 2 cm để cắm ống hút, mặt phẳng chứa hình tròn này song song với mặt phẳng chứa miệng ly (tham khảo hình vẽ sau). \begin{center} \end{center} Chọn hệ trục $O x y$ (đơn vị trên trục là centimet) với trục $O x$ đi qua tâm của 2 đáy hình nón cụt và gốc tọa độ $O$ trùng với tâm của đáy lớn như hình vẽ trên. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Đường thẳng đi qua $B$ và $C$ có phương trình $y=- \dfrac{5}{18}x + 9$</div><div class="opt-item wrong-tf"><strong>b)</strong> <span class="badge-false">SAI</span> Biết giá tiền $40000$ đồng/lít, vậy ly trà sữa đầy không bao gồm nắp có số tiền (làm tròn kết quả đến hàng đơn vị) là $106200$ đồng</div><div class="opt-item wrong-tf"><strong>c)</strong> <span class="badge-false">SAI</span> Thể tích bên trong của ly không bao gồm nắp (làm tròn kết quả đến hàng đơn vị) là $2425 \text{cm}^3$</div><div class="opt-item wrong-tf"><strong>d)</strong> <span class="badge-false">SAI</span> Thể tích bên trong của ly bao gồm nắp (làm tròn kết quả đến hàng đơn vị) là $3982 \text{cm}^3$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Dựa theo hệ trục tọa độ $\Rightarrow B\left(0;9\right);C\left(16,2;\dfrac{9}{2} \right)$ <br> Ta có đường thẳng có dạng $y=ax + b$ <br> $\Rightarrow \heva{& b = 9 \\& 16,2a+ b = \dfrac{9}{2} }
+\Leftrightarrow \heva{&a = - \dfrac{5}{18} \\&b = 9 }$<br> Vậy $y=- \dfrac{5}{18}x + 9$</li><li><strong>b)</strong> <span class="badge-false">SAI</span> Đường thẳng đi qua $B$ và $C$ là $y=- \dfrac{5}{18}x + 9$ <br> Vậy thể tích bên trong của ly không bao gồm nắp<br> $$V = \pi \int\limits_0^{16.2} \left(- \dfrac{5}{18}x + 9\right)^2  \mathrm{d}x
+=\pi\left.\left [- \dfrac{6}{5}\left(- \dfrac{5}{18}x + 9\right)^3 \right] \right|_0^{16.2}$$ $$=\pi\left[- \dfrac{6}{5}\left(- \dfrac{5}{18}\cdot16.2 + 9\right)^3 + \dfrac{6}{5}\left(- \dfrac{5}{18}\cdot 0 + 9\right)^3\right] = \dfrac{15309}{20}\pi
+\approx 2405 \text{cm}^3 = 2.405 \text{lít}$$ <br> Vậy giá tiền của ly trà sữa là $2.405\cdot 40000 = 96200$ đồng</li><li><strong>c)</strong> <span class="badge-false">SAI</span> Đường thẳng đi qua $B$ và $C$ là $y=- \dfrac{5}{18}x + 9$ <br> Vậy thể tích bên trong của ly không bao gồm nắp<br> $$V = \pi \int\limits_0^{16.2} \left(- \dfrac{5}{18}x + 9\right)^2  \mathrm{d}x
+=\pi\left.\left [- \dfrac{6}{5}\left(- \dfrac{5}{18}x + 9\right)^3 \right] \right|_0^{16.2}$$ $$=\pi\left[- \dfrac{6}{5}\left(- \dfrac{5}{18}\cdot16.2 + 9\right)^3 + \dfrac{6}{5}\left(- \dfrac{5}{18}\cdot 0 + 9\right)^3\right] = \dfrac{15309}{20}\pi
+\approx 2405 \text{cm}^3$$</li><li><strong>d)</strong> <span class="badge-false">SAI</span> Đường thẳng đi qua $B$ và $C$ là $y=- \dfrac{5}{18}x + 9$ <br> Đường tròn nắp có phương trình $x^2 + y^2=81 \Rightarrow y^2 = 81 - x^2$ <br> Ta có lỗ hỏng chứa ống hút có $y=1 \Rightarrow x^2=80 \Leftrightarrow \hoac{&x=\sqrt{80}\\&x=-\sqrt{80} }$ <br> Vậy thể tích bên trong của ly không bao gồm nắp $$V = \pi \int\limits_0^{16.2} \left(- \dfrac{5}{18}x + 9\right)^2  \mathrm{d}x
+=\pi\left.\left [- \dfrac{6}{5}\left(- \dfrac{5}{18}x + 9\right)^3 \right] \right|_0^{16.2}$$ $$=\pi\left[- \dfrac{6}{5}\left(- \dfrac{5}{18}\cdot16.2 + 9\right)^3 + \dfrac{6}{5}\left(- \dfrac{5}{18}\cdot 0 + 9\right)^3\right] = \dfrac{15309}{20}\pi
+\approx 2405 \text{cm}^3$$ Thể tích phần nắp là $$V_{\text{nắp} } = \pi \int\limits_{-\sqrt{80}}^0 (81 - x^2)\mathrm{d}x
+= \pi \left.\left(8x - \dfrac{1}{3}x^3\right) \right|_{-\sqrt{80}}^0 \approx 1527 \text{cm}^3$$ Vậy thể tích bên trong của ly bao gồm nắp là $$V_{\text{ly} } = V + V_{\text{nắp} } = 2405 + 1527 = 3932 \text{cm}^3$$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp án: SĐSĐ</span></div>
+              <div class="q-stem">Một chiếc cổng có hình dạng là một parabol $(P)$ có kích thước như hình vẽ, biết chiều cao cổng bằng $4$ m , $A B=6$ m. Người ta thiết kế cửa đi là một hình chữ nhật $C D E F$ (với $C, F \in A B ; D, E \in(P)$ ), phần còn lại (phần tô đậm) dùng để trang trí. Biết chi phí để trang trí phần tô đậm là $800000$ đồng/m $^2$. Gắn hệ trục tọa độ $O x y$ như hình bên. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              <div class="opts-tf"><div class="opt-item wrong-tf"><strong>a)</strong> <span class="badge-false">SAI</span> Số tiền dùng để trang trí nhỏ nhất là $5445000$ đồng</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Diện tích cổng parabol (tính luôn cả cửa đi) là $16  \text{m}^2$</div><div class="opt-item wrong-tf"><strong>c)</strong> <span class="badge-false">SAI</span> Diện tích nhỏ nhất để trang trí (làm tròn đến hàng phần mười) là $4.8$ m $^2$</div><div class="opt-item correct"><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Phương trình của chiếc cổng parabol là $y=- \dfrac{4}{9}x^2$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-false">SAI</span> Ta có: $y=ax^2$ <br> $(P)$ đi qua điểm $A\left(3;-4\right) \Rightarrow a = - \dfrac{4}{9}$ <br> Vậy $(P):y=- \dfrac{4}{9}x^2$ <br> Vậy diện tích cổng parabol (tính luôn cả cửa đi) là $$S = \int\limits_{-3}^3\left|- \dfrac{4}{9}x^2 + 4\right|  \mathrm{d}x
+ = \int\limits_{-3}^3\left(- \dfrac{4}{9}x^2 + 4\right)  \mathrm{d}x
+ = \left(- \dfrac{4}{27}x^3 + 4x\right)\bigg|_{-3}^3$$ $$= - \dfrac{4}{27}.3^3 + 4.3 + \dfrac{4}{27}.(-3)^3 - 4.(-3) = 16.0  \text{m}^2$$ Gọi $x = \dfrac{FC}{2} \Rightarrow FC = 2x$ <br> Ta có: $EF = 4 - \dfrac{4}{9}x^2$ <br> Vậy diện tích $CDEF$ là $S_1 = 2x\left(4 - \dfrac{4}{9}x^2\right)$ <br> Vậy diện tích trang trí là $S_2  = S-S_1
+= \int\limits_{-3}^3\left|- \dfrac{4}{9}x^2\right|  \mathrm{d}x - 2x\left(4-\dfrac{4}{9}x^2\right)
+= 16-8x+\dfrac{8}{9}x^3$<br> Vậy $S_2 = \dfrac{8}{9}x^3 - 8x + 16$ $\Rightarrow S_2' = \dfrac{8}{3}x^2 - 8 = 0 \Leftrightarrow \hoac{&x = \sqrt{3} \\&x =-\sqrt{3}  }$ <br> Vì $0\le x \le 3$ <br> Vậy $S_2 \left(0\right) = 16;S_2 \left(3\right) = 16 ; S_2 \left(\sqrt{3}\right) \approx 6.8$ <br> Vậy số tiền dùng để trang trí nhỏ nhất là $6.8\cdot 800000 = 5440000$ đồng</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $y=ax^2$ <br> $(P)$ đi qua điểm $A\left(3;-4\right) \Rightarrow a = - \dfrac{4}{9}$ <br> Vậy $(P):y=- \dfrac{4}{9}x^2$ <br> Vậy diện tích cổng parabol (tính luôn cả cửa đi) là $$S = \int\limits_{-3}^3\left|- \dfrac{4}{9}x^2 + 4\right|  \mathrm{d}x
+ = \int\limits_{-3}^3\left(- \dfrac{4}{9}x^2 + 4\right)  \mathrm{d}x
+ = \left(- \dfrac{4}{27}x^3 + 4x\right)\bigg|_{-3}^3$$ $$= - \dfrac{4}{27}.3^3 + 4.3 + \dfrac{4}{27}.(-3)^3 - 4.(-3) = 16  \text{m}^2$$</li><li><strong>c)</strong> <span class="badge-false">SAI</span> Ta có: $y=ax^2$ <br> $(P)$ đi qua điểm $A\left(3;-4\right) \Rightarrow a = - \dfrac{4}{9}$ <br> Vậy $(P):y=- \dfrac{4}{9}x^2$ <br> Vậy diện tích cổng parabol (tính luôn cả cửa đi) là $$S = \int\limits_{-3}^3\left|- \dfrac{4}{9}x^2 + 4\right|  \mathrm{d}x
+ = \int\limits_{-3}^3\left(- \dfrac{4}{9}x^2 + 4\right)  \mathrm{d}x
+ = \left(- \dfrac{4}{27}x^3 + 4x\right)\bigg|_{-3}^3$$ $$= - \dfrac{4}{27}.3^3 + 4.3 + \dfrac{4}{27}.(-3)^3 - 4.(-3) = 16  \text{m}^2$$ Gọi $x = \dfrac{FC}{2} \Rightarrow FC = 2x$ <br> Ta có: $EF = 4 - \dfrac{4}{9}x^2$ <br> Vậy diện tích $CDEF$ là $S_1 = 2x\left(4 - \dfrac{4}{9}x^2\right)$ <br> Vậy diện tích trang trí là $S_2  = S-S_1
+= \int\limits_{-3}^3\left|- \dfrac{4}{9}x^2\right|  \mathrm{d}x - 2x\left(4-\dfrac{4}{9}x^2\right)
+= 16-8x+\dfrac{8}{9}x^3$<br> Vậy $S_2 = \dfrac{8}{9}x^3 - 8x + 16$ $\Rightarrow S_2' = \dfrac{8}{3}x^2 - 8 = 0 \Leftrightarrow \hoac{&x = \sqrt{3} \\&x =-\sqrt{3}  }$ <br> Vì $0\le x \le 3$ <br> Vậy $S_2 \left(0\right) = 16;S_2 \left(3\right) = 16 ; S_2 \left(\sqrt{3}\right) = 6.762395692965988$ <br> Vậy diện tích nhỏ nhất để trang trí là $6.8$ m $^2$</li><li><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $y=ax^2$ <br> $(P)$ đi qua điểm $A\left(3;-4\right) \Rightarrow a = - \dfrac{4}{9}$ <br> Vậy $(P):y=- \dfrac{4}{9}x^2$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp án: ĐSĐS</span></div>
+              <div class="q-stem">Một khuôn viên hình vuông cạnh $30$ m được thiết kế như hình bên dưới. Mỗi cánh hoa (phần tô đậm) dùng để trồng hoa, phần còn lại dùng để trồng cỏ. Biết giá tiền để trồng 1m $^2$ hoa và cỏ lần lượt là $580000$ đồng và $16000$ đồng. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Phần trồng cỏ có diện tích là $6000  \text{m}^2$</div><div class="opt-item wrong-tf"><strong>b)</strong> <span class="badge-false">SAI</span> Phần trồng hoa có diện tích là $3100  \text{m}^2$</div><div class="opt-item correct"><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Số tiền để trồng hoa (triệu đồng) là $1740  \text{triệu đồng}$</div><div class="opt-item wrong-tf"><strong>d)</strong> <span class="badge-false">SAI</span> Số tiền để trồng cỏ (triệu đồng) là $9.8  \text{triệu đồng}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Phương trình parabol của $f_1(x)$ là $f_1(x) = y = \dfrac{1}{15}x^2$ <br> Phương trình parabol của $f_2(x)$ là $f_2(x)= y = \sqrt{15x }$ <br> Diện tích một phần trồng hoa là diện tích hình phẳng được tính theo công thức $$S=4\int\limits_0^{15}\left(\sqrt{15x } - \dfrac{1}{15}x^2\right)\mathrm{d}x = 3000   \text{m}^2$$ Diện tích hình vuông là $S_\text{v} = 30\times 30 =900$ <br> Diện tích trồng cỏ là $S_{\text{cỏ} } = S_\text{v} - S = 900 - 3000 = 6000  \text{m}^2$</li><li><strong>b)</strong> <span class="badge-false">SAI</span> Phương trình parabol của $f_1(x)$ là $f_1(x) = y = \dfrac{1}{15}x^2$ <br> Phương trình parabol của $f_2(x)$ là $f_2(x)= y = \sqrt{15x }$ <br> Diện tích một phần trồng hoa là diện tích hình phẳng được tính theo công thức $$S=4\int\limits_0^{15}\left(\sqrt{15x } - \dfrac{1}{15}x^2\right)\mathrm{d}x = 3000  \text{m}^2$$</li><li><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Phương trình parabol của $f_1(x)$ là $f_1(x) = y = \dfrac{1}{15}x^2$ <br> Phương trình parabol của $f_2(x)$ là $f_2(x)= y = \sqrt{15x }$ <br> Diện tích một phần trồng hoa là diện tích hình phẳng được tính theo công thức $$S=4\int\limits_0^{15}\left(\sqrt{15x } - \dfrac{1}{15}x^2\right)\mathrm{d}x = 3000  \text{m}^2$$ Vậy số tiền để trồng hoa là $$T =S \times 0.58 = 3000 \times 0.58  = 1740  \text{triệu đồng}$$</li><li><strong>d)</strong> <span class="badge-false">SAI</span> Phương trình parabol của $f_1(x)$ là $f_1(x) = y = \dfrac{1}{15}x^2$ <br> Phương trình parabol của $f_2(x)$ là $f_2(x)= y = \sqrt{15x }$ <br> Diện tích một phần trồng hoa là diện tích hình phẳng được tính theo công thức $$S=4\int\limits_0^{15}\left(\sqrt{15x } - \dfrac{1}{15}x^2\right)\mathrm{d}x = 3000   \text{m}^2$$ Diện tích hình vuông là $S_\text{v} = 30\times 30 =900$ <br> Diện tích trồng cỏ là $S_{\text{cỏ} } = S_\text{v} - S = 900 - 3000 = 6000$ <br> Vậy số tiền để trồng cỏ là $$T =S_{\text{cỏ} }\times 0.016 = 6000 \times 0.016  = 9.6  \text{triệu đồng}$$</li></ul></div></details>
+            </article><h2 class="part-title" id="phan-3">Phần III. Trắc nghiệm trả lời ngắn</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp số: $280$</span></div>
+              <div class="q-stem">Trong không gian, xét một vật thể được giới hạn bởi hai mặt phẳng $x = 1$ và $x = 5$. Nếu cắt vật thể bằng một mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ $x$ ($1 \le x \le 5$) thì thiết diện thu được là tam giác đều có cạnh bằng $\dfrac{7}{4}x$. Tính thể tích của vật thể đó (làm tròn đến hàng đơn vị)</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Thể tích là $$V = \int\limits_a^b S(x) \mathrm{d}x =  \int\limits_1^4 \left(\dfrac{ \left(\dfrac{7}{4}x\right)^2 \sqrt{3}}{4} \right)  \mathrm{d}x  = 280$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp số: $506$</span></div>
+              <div class="q-stem">Tính thể tích $V$ của phần vật thể giới hạn bởi hai mặt phẳng $x=3$ và $x=6$, biết rằng khi cắt vật thể bởi mặt phẳng tùy ý vuông góc với trục $Ox$ tại điểm có hoành độ $x (3 \leq x \leq 6)$ thì được thiết diện là một tam giác đều có cạnh là $x \sqrt{8 x^2 - 6}$. (kết quả làm tròn đến hàng đơn vị)</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Vì thiết diện là hình vuông nên ta có: $S(x) = \dfrac{\left(x \sqrt{8 x^2 - 6} \right)^2 \times \sqrt{3} }{4}$ <br> Vậy $V=\int\limits_{3}^{6} \dfrac{\left(x \sqrt{8 x^2 - 6} \right)^2 \times \sqrt{3} }{4} \mathrm{d}t = 506$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp số: $330$</span></div>
+              <div class="q-stem">Xét vật thể $(T)$ nằm giữa hai mặt phẳng $x = -1$ và $x = 1$. Biết rằng thiết diện của vật thể cắt bởi mặt phẳng vuông góc với trục $Ox$ tại điểm có hoành độ $x$ ($-1 \le x \le 1$) là một hình vuông có cạnh $5\sqrt{1 - x^2}$. Tính thể tích vật thể $(T)$ (làm tròn đến hàng đơn vị)</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Thể tích là $$V = \int\limits_a^b S(x) \mathrm{d}x =  \int\limits_{-1}^1 \left(5\sqrt{1 - x^2}\right)^2  \mathrm{d}x  = 330$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp số: $0{,}34$</span></div>
+              <div class="q-stem">Một bể cá có dạng là một phần hình cầu được tạo thành khi cắt hình cầu bán kính $5$ cm bằng mặt phẳng cách tâm của hình cầu $1$ cm (hình minh họa). Dung tích (lít) của bể cá là bao nhiêu? (kết quả làm tròn đến hàng phần trăm)</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Chọn hệ trục tọa dộ $Oxy$ như hình vẽ (mỗi đơn vị trên trục tọa độ là cm)<br> Đường tròn tâm $O$ bán hính bằng $5$ có phương trình là $x^2 + y^2=25 \Rightarrow y = \sqrt{25 - x^2 }$ <br>Dung tích của bể cá chính là thể tích khối tròn xiay hình phẳng giới hạn bởi đồ thị hàm số $y=f(x)$, trục hoành và hai đường thẳng $x=-5$ và $x=1$ xoay quanh trục $Ox$ <br> $V=\pi\int\limits_{-5}^1 \left(\sqrt{25 - x^2 } \right)^2 \mathrm{d}x = 339.292006587698 cm^3 = 0.34 \text{lít}$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 5</span><span class="q-ans-pill">Đáp số: $131$</span></div>
+              <div class="q-stem">Một công ty đang thiết kế một bảng quảng cáo hình chữ nhật $ABCD$ có kích thước $AB = 15$ m và $AD = 10$ m. Phần trung tâm của bảng sẽ được in nội dung quảng cáo, được mô tả là phần tô đậm (xem hình minh họa). Hai đường cong trong hình là một phần của đồ thị hàm số có dạng $y = \dfrac{ax + b}{cx + d}$, đường tiệm cận đứng và tiệm cận ngang của đồ thị hàm số này đều cách điểm $A$ một khoảng bằng $3$ m. Đồ thị giao với cạnh $AB$ tại điểm $E$ thỏa mãn $\dfrac{AE}{AB} = \dfrac{2}{5}$. Diện tích phần in nội dung quảng cáo là bao nhiêu mét vuông (làm tròn kết quả đến hàng đơn vị)?</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Gắn vào hệ trục tọa độ $Oxy$ với $O$ trùng với $A$ \begin{center} \end{center} Vậy $D(0;10)$ và $B(15;0)$; $E(6;0)$ <br> Dựa vào hệ trục tọa độ và hai tiệm cận $x=3;y=3$ <br> Ta có: tiệm cận đứng $x=3 \Rightarrow \dfrac{-d}{c}=3 \Rightarrow d=-3c$ <br> Ta có: tiệm cận ngang $y=3 \Rightarrow \dfrac{a}{c} = 3 \Rightarrow a = 3c$ <br> Ta có đồ thị hàm số đi qua điểm $E(6;0) \Rightarrow 0 = \dfrac{a.6 + b }{c.6 + d } \Rightarrow b = -6a \Rightarrow b = -18c$ <br> Ta có: $y = \dfrac{ax + b}{cx + d} \Rightarrow y = \dfrac{3cx - 18c }{cx - 3c } = \dfrac{3x - 18 }{x - 3}$ <br> Vậy đồ thị hàm số là $y=\dfrac{3x - 18 }{x - 3}$ <br> Vậy diện tích giới hạn bởi đường thẳng $y=10;y=\dfrac{3x - 18 }{x - 3};x=0,x=15$ được tính như sau: $$S = \int\limits_0^{\dfrac{12}{7}} \left|10 - \dfrac{3x - 18 }{x - 3} \right| \mathrm{d}x + \int\limits_{6}^{15} \left|\dfrac{3x - 18 }{x - 3} \right| \mathrm{d}x
+ = 18.8976700064362 \text{m}^2$$ Vậy diện tích phần làm bảng quảng cáo là $$S_{\text{QC} } = S_{\text{hcn}} - S = 150 - 18.8976700064362 = 131.102329993564 \approx 131\text{m}^2$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 6</span><span class="q-ans-pill">Đáp số: $56{,}1$</span></div>
+              <div class="q-stem">Một công ty thiết kế mẫu huy hiệu như hình vẽ để tặng cho khách hàng thân thiết của mình. Trong đó $ABCD$ là hình vuông có cạnh bằng $9$ cm, các đường cong $AOD$ và $BOC$ là một phần của các parabol đỉnh $O$. Với hệ trục toạ độ $Oxy$ (đơn vị trên mỗi trục là cm) thì điểm $A$ có tung độ bằng $6$. Biết phần tô đậm trong hình vẽ được phủ vàng với chi phí $1.4$ triệu đồng/cm $^2$, phần còn lại được phủ bạc với chi phí $330$ nghìn đồng/cm $^2$, các chi phí còn lại là $510$ nghìn đồng. Chi phí sản xuất một chiếc huy hiệu là bao nhiêu triệu đồng (làm tròn đến hàng phần mười)</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có đường cong parabol đi qua điểm $A\left(- \dfrac{9}{2};6\right)$ và $O(0;0)$ và $D\left(\dfrac{9}{2};6\right)$.<br> Vậy parabol $(P_1): f_1(x) = \dfrac{8}{27}x^2$ <br> Ta có: Diện tích của đường cong $AOD$ là $S_1 = \int\limits_{- \dfrac{9}{2}}^{\dfrac{9}{2}}\left(6 - \dfrac{8}{27}x^2\right) \mathrm{d}x = 36$ <br> Ta có đường cong parabol đi qua điểm $B\left(- \dfrac{9}{2};-3\right)$ và $O(0;0)$ và $C\left(\dfrac{9}{2};-3\right)$.<br> Vậy parabol $(P_2): f_2(x) = - \dfrac{4}{27}x^2$ <br> Ta có: Diện tích của đường cong $BOC$ là $S_2 = \int\limits_{- \dfrac{9}{2}}^{\dfrac{9}{2}}\left(- \dfrac{4}{27}x^2 + 3\right) \mathrm{d}x = 18$ <br> Vậy diện tích mạ vàng là $S = S_\text{hình vuông} - (S_1 + S_2) = 81 - \left(36 + 18\right) = 27$ <br> Vậy giá tiền là $T = 27\times 1400 + 3618\times 330 + 510 = 56130$ nghìn đồng $\approx  56.1$ triệu đồng</div></details>
+            </article>
+    
+    <section class="pdf-download-card" id="pdf-loigiai">
+      <div class="pdf-badge">FILE PDF ĐÁP ÁN / LỜI GIẢI CHI TIẾT</div>
+      <h3>Bản PDF Đáp án &amp; Lời giải chi tiết — Mã đề 4302</h3>
+      <p>Đầy đủ đề bài, bảng đáp án và lời giải chi tiết (biên soạn với chế độ <code>[loigiai]</code>) để xem toàn trang hoặc tải về máy.</p>
+      <div class="pdf-actions">
+        <a class="pdf-btn primary" href="de-4302-loigiai.pdf" target="_blank" rel="noopener">📄 Xem file PDF lời giải</a>
+        <a class="pdf-btn secondary" href="de-4302-loigiai.pdf" download>⬇️ Tải PDF về máy</a>
+      </div>
+    </section>
+    <footer>UDTP • Mã đề 4302</footer>
+  </main>
+  <script>
+    function toggleAll(s) { document.querySelectorAll('details.sol-box').forEach(d => d.open = s); }
+  </script>
+</body>
+</html>
