@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lời giải chi tiết — PT MẶT PHẲNG — Mã đề 2510</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        macros: {
+          heva: ['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.', 1],
+          hoac: ['\\left[\\begin{aligned}#1\\end{aligned}\\right.', 1],
+          vec: ['\\overrightarrow{#1}', 1],
+          vt: ['\\overrightarrow{#1}', 1]
+        }
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#0f766e; --accent-soft:#ccfbf1; --accent-bg:#f0fdfa; --border:#e2e8f0; --true-bg:#dcfce7; --true-ink:#166534; --false-bg:#fee2e2; --false-ink:#991b1b; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    .topbar { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:12px 16px; }
+    .topbar-inner { max-width:920px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .code-pill { background:#0f172a; color:#fff; font-weight:700; font-size:.85rem; padding:4px 10px; border-radius:999px; }
+    .title-main { font-weight:800; font-size:1.03rem; }
+    .nav-actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .nav-btn, .switch-link { border:1px solid var(--border); background:#fff; color:var(--ink); border-radius:8px; padding:6px 11px; font-size:.84rem; font-weight:600; cursor:pointer; text-decoration:none; }
+    .nav-btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .container { max-width:920px; margin:18px auto 48px; padding:0 14px; }
+    .quick-key { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:20px; }
+    .quick-key h2 { margin:0 0 10px; font-size:1rem; color:var(--accent); }
+    .key-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:8px; margin-bottom:10px; }
+    .key-chip { background:#f1f5f9; border-radius:8px; padding:5px 8px; font-size:.86rem; text-align:center; font-weight:600; }
+    .key-chip span { color:var(--accent); font-weight:800; }
+    .part-title { margin:26px 0 12px; padding:10px 14px; background:linear-gradient(90deg,#0f766e,#115e59); color:#fff; border-radius:10px; font-size:1.02rem; font-weight:700; }
+    .q-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+    .q-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+    .q-num { font-weight:800; color:var(--accent); font-size:.98rem; }
+    .q-ans-pill { background:var(--accent-soft); color:#115e59; font-weight:700; font-size:.82rem; padding:3px 10px; border-radius:999px; }
+    .q-stem { margin-bottom:10px; overflow-x:auto; }
+    .graph-box { margin:12px auto; max-width:380px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:6px; }
+    .graph-svg { width:100%; height:auto; display:block; }
+    .graph-note { margin:8px 0; padding:6px 10px; background:#f1f5f9; border-radius:8px; font-size:.85rem; color:var(--muted); }
+    .opts-mc, .opts-tf { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:10px 0 12px; }
+    .opt-item { border:1px solid var(--border); border-radius:9px; padding:7px 10px; background:#f8fafc; font-size:.94rem; overflow-x:auto; }
+    .opt-item.correct { background:var(--true-bg); border-color:#86efac; color:var(--true-ink); font-weight:600; }
+    .opt-item.wrong-tf { background:#fffafa; border-color:#fecaca; }
+    .badge-true, .badge-false { display:inline-block; font-size:.72rem; font-weight:800; padding:1px 6px; border-radius:5px; margin-right:4px; }
+    .badge-true { background:var(--true-bg); color:var(--true-ink); }
+    .badge-false { background:var(--false-bg); color:var(--false-ink); }
+    details.sol-box { margin-top:10px; background:var(--accent-bg); border:1px solid #99f6e4; border-radius:10px; padding:8px 12px; }
+    details.sol-box summary { cursor:pointer; font-weight:700; color:var(--accent); list-style:none; }
+    .sol-body { margin-top:8px; padding-top:8px; border-top:1px dashed #5eead4; font-size:.95rem; overflow-x:auto; }
+    .sol-tf-list { margin:4px 0; padding-left:18px; }
+    .sol-tf-list li { margin-bottom:6px; }
+    .pdf-download-card { margin-top:26px; background:linear-gradient(135deg,#f0fdfa,#eff6ff); border:1.5px solid #5eead4; border-radius:16px; padding:18px 20px; text-align:center; }
+    .pdf-badge { display:inline-block; background:#0f766e; color:#fff; font-size:.74rem; font-weight:800; letter-spacing:.04em; padding:3px 10px; border-radius:999px; margin-bottom:8px; }
+    .pdf-download-card h3 { margin:0 0 6px; font-size:1.05rem; color:#0f172a; }
+    .pdf-download-card p { margin:0 0 14px; font-size:.9rem; color:#475569; }
+    .pdf-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    .pdf-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 18px; border-radius:10px; font-weight:700; font-size:.92rem; text-decoration:none; }
+    .pdf-btn.primary { background:#0f766e; color:#fff; }
+    .pdf-btn.primary:hover { background:#115e59; }
+    .pdf-btn.secondary { background:#fff; color:#0f766e; border:1.5px solid #0f766e; }
+    .pdf-btn.secondary:hover { background:#f0fdfa; }
+    footer { text-align:center; color:var(--muted); font-size:.84rem; margin-top:28px; }
+    @media (max-width:600px) { .opts-mc,.opts-tf { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="code-pill">MÃ ĐỀ 2510</span>
+        <span class="title-main">ĐÁP ÁN &amp; LỜI GIẢI — PT MẶT PHẲNG</span>
+      </div>
+      <div class="nav-actions">
+        <a class="switch-link" href="index.html">Tất cả mã đề</a>
+        <button class="nav-btn primary" type="button" onclick="toggleAll(true)">Mở tất cả lời giải</button>
+        <button class="nav-btn" type="button" onclick="toggleAll(false)">Thu gọn</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="quick-key">
+      <h2>Bảng đáp án nhanh — Mã đề 2510</h2>
+      <div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần I. Trắc nghiệm nhiều phương án lựa chọn</div><div class="key-grid"><div class="key-chip">Câu 1: <span>A</span></div><div class="key-chip">Câu 2: <span>D</span></div><div class="key-chip">Câu 3: <span>A</span></div><div class="key-chip">Câu 4: <span>B</span></div><div class="key-chip">Câu 5: <span>D</span></div><div class="key-chip">Câu 6: <span>B</span></div><div class="key-chip">Câu 7: <span>B</span></div><div class="key-chip">Câu 8: <span>C</span></div><div class="key-chip">Câu 9: <span>C</span></div><div class="key-chip">Câu 10: <span>C</span></div><div class="key-chip">Câu 11: <span>D</span></div><div class="key-chip">Câu 12: <span>A</span></div></div><div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần II. Trắc nghiệm đúng sai</div><div class="key-grid"><div class="key-chip">Câu 1: <span>ĐĐSĐ</span></div><div class="key-chip">Câu 2: <span></span></div><div class="key-chip">Câu 3: <span>ĐĐSS</span></div><div class="key-chip">Câu 4: <span>SĐĐĐ</span></div></div><div style="font-weight:700;margin:6px 0 4px;font-size:.9rem;color:#334155">Phần III. Trắc nghiệm trả lời ngắn</div><div class="key-grid"><div class="key-chip">Câu 1: <span></span></div><div class="key-chip">Câu 2: <span>$-1{,}7$</span></div><div class="key-chip">Câu 3: <span>$0{,}4$</span></div><div class="key-chip">Câu 4: <span>$3{,}5$</span></div><div class="key-chip">Câu 5: <span>$2{,}5$</span></div><div class="key-chip">Câu 6: <span>$8$</span></div></div>
+    </section>
+    <h2 class="part-title" id="phan-1">Phần I. Trắc nghiệm nhiều phương án lựa chọn</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$, mặt phẳng đi qua điểm $K(1; 1; 1)$ nhận $\vec{u} = (1; 0; 1), \vec{v} = (1; 1; 0)$ là cặp vec-tơ chỉ phương có phương trình tổng quát là</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $-x + y + z - 1 = 0$</div><div class="opt-item"><strong>B.</strong> $x + y - z - 1 = 0$</div><div class="opt-item"><strong>C.</strong> $x - y + z - 1 = 0$</div><div class="opt-item"><strong>D.</strong> $x + y + z - 3 = 0$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Vectơ pháp tuyến của mặt phẳng là: $$\vec{n} = [\vec{u}, \vec{v}] = (0 \cdot 0 - 1 \cdot 1; 1 \cdot 1 - 1 \cdot 0; 1 \cdot 1 - 0 \cdot 1) = (-1; 1; 1).$$ Phương trình mặt phẳng đi qua $K(1; 1; 1)$ có VTPT $\vec{n} = (-1; 1; 1)$ là: $$-1(x - 1) + 1(y - 1) + 1(z - 1) = 0 \Leftrightarrow - x + y + z - 1 = 0.$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$, cho ba điểm $A(2; 1; 1), B(3; 0; -1), C(2; 0; 3)$. Mặt phẳng $(\alpha)$ đi qua hai điểm $A, B$ và song song với đường thẳng $OC$ có phương trình là</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $4x + 2y + z - 11 = 0$</div><div class="opt-item"><strong>B.</strong> $3x + y - 2z - 5 = 0$</div><div class="opt-item"><strong>C.</strong> $x - y + z - 2 = 0$</div><div class="opt-item correct"><strong>D.</strong> $3x + 7y - 2z - 11 = 0$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $\vec{AB} = (1; -1; -2)$ và $\vec{OC} = (2; 0; 3)$. Vectơ pháp tuyến của $(\alpha)$ là: $$\vec{n} = [\vec{AB}, \vec{OC}] = (-3; -7; 2) = -(3; 7; -2).$$ Phương trình mặt phẳng $(\alpha)$ qua $A(2; 1; 1)$ là: $$3(x - 2) + 7(y - 1) - 2(z - 1) = 0 \Leftrightarrow 3x + 7y - 2z - 11 = 0.$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$, cho hai điểm $A(6;8;9)$ và $B(7;9;-9)$, phương trình mặt phẳng trung trực đoạn $AB$ có véctơ pháp tuyến là</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $\vec{n}=\left(1;1;-18\right)$</div><div class="opt-item"><strong>B.</strong> $\vec{n}=\left(1;-1;18\right)$</div><div class="opt-item"><strong>C.</strong> $\vec{n}=\left(1;1;18\right)$</div><div class="opt-item"><strong>D.</strong> $\vec{n}=\left(-1;1;18\right)$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có trung điểm $AB$ là $I\left(\dfrac{6 + 7}{2};\dfrac{8 + 9}{2};\dfrac{9 - 9}{2}  \right)$ $\Rightarrow I\left(\dfrac{13}{2};\dfrac{17}{2};0 \right)$ <br> Gọi $(P)$ là mặt phẳng trung trực của đoạn $AB$ <br> Ta có: $(P)$ có VTPT là $\vec{AB} = (1;1;-18)$ và đi qua điểm $I\left(\dfrac{13}{2};\dfrac{17}{2};0 \right)$ <br> $\Rightarrow 1\left(x - \dfrac{13}{2}\right) + 1\left(y - \dfrac{17}{2}\right) - 18\left(z - 0\right)=0$ $\Leftrightarrow x + y - 18z - 15=0$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$ cho ba điểm $A(-5;6;0), B(0;-1;-2),C(9;-3;7)$. Véctơ pháp tuyến của mặt phẳng $(ABC)$ là</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $(-67;0;53)$</div><div class="opt-item correct"><strong>B.</strong> $(-67;-63;53)$</div><div class="opt-item"><strong>C.</strong> $(-67;-9;7)$</div><div class="opt-item"><strong>D.</strong> $(5;-63;53)$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $\vec{AB} = (5;-7;-2)$ và $\vec{AC}=(14;-9;7)$ <br> Ta có véc tơ pháp tuyến của $(ABC)$ là $\vec{n} = \left[\vec{AB},\vec{AC}\right]=(-67;-63;53)$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 5</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$, cho hai điểm $A(-5;0;5)$ và $B(-5;3;-4)$, phương trình mặt phẳng trung trực đoạn $AB$ là</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $-5x + \dfrac{3}{2}y + \dfrac{1}{2}z + 0=0$</div><div class="opt-item"><strong>B.</strong> $3y - 9z - 0=0$</div><div class="opt-item"><strong>C.</strong> $-5x + \dfrac{3}{2}y + \dfrac{1}{2}z - 0=0$</div><div class="opt-item correct"><strong>D.</strong> $3y - 9z + 0=0$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có trung điểm $AB$ là $I\left(\dfrac{-5 - 5}{2};\dfrac{0 + 3}{2};\dfrac{5 - 4}{2}  \right)$ $\Rightarrow I\left(-5;\dfrac{3}{2};\dfrac{1}{2} \right)$ <br> Gọi $(P)$ là mặt phẳng trung trực của đoạn $AB$ <br> Ta có: $(P)$ có VTPT là $\vec{AB} = (0;3;-9)$ và đi qua điểm $I\left(-5;\dfrac{3}{2};\dfrac{1}{2} \right)$ <br> $\Rightarrow 0\left(x + 5\right) + 3\left(y - \dfrac{3}{2}\right) - 9\left(z - \dfrac{1}{2}\right)=0$ $\Leftrightarrow 3y - 9z + 0=0$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 6</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$ cho mặt phẳng $(Q)$ và $(P): 9x - 5y + 8z - 8=0$. Biết $(P)$ song song với $(Q)$. Vậy véctơ pháp tuyến của $(Q)$ là</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\left(9;5;8 \right)$</div><div class="opt-item correct"><strong>B.</strong> $\left(9;-5;8 \right)$</div><div class="opt-item"><strong>C.</strong> $\left(-9;-5;8 \right)$</div><div class="opt-item"><strong>D.</strong> $\left(9;-5;-8 \right)$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $(P): 9x - 5y + 8z - 8=0$ $\Rightarrow$ VTPT của $(P)$ là $n_{(P)} = \left(9;-5;8 \right)$ <br> Vì $(Q)//(P) \Rightarrow$ VTPT của $(P)$ cũng là VTPT của $(Q) \Rightarrow n_{(Q)} = n_{(P)} = \left(9;-5;8 \right)$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 7</span><span class="q-ans-pill">Đáp án: B</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$ cho mặt phẳng $(P): 5x + 3y - 6z - 2=0$. Điểm nào sau đây thuộc mặt phẳng $(P)$</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $A\left(7;-1;14\right)$</div><div class="opt-item correct"><strong>B.</strong> $A\left(-1;7;\dfrac{7}{3}\right)$</div><div class="opt-item"><strong>C.</strong> $A\left(1;7;-14\right)$</div><div class="opt-item"><strong>D.</strong> $A\left(-1;2;- \dfrac{7}{3}\right)$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $A(-1;7;z)$ thuộc $(P) \Rightarrow 5.(-1) + 3.(7) - 6.z - 2=0 \Leftrightarrow  z = \dfrac{7}{3}$ <br> Vậy điểm thuộc $(P)$ là $A\left(1;2;\dfrac{7}{3}\right)$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 8</span><span class="q-ans-pill">Đáp án: C</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$ cho mặt phẳng $(P): 2x - 2y + 3z + 6=0$. Khoảng cách từ điểm $A(-3;-4;-9)$ đến mặt phẳng $(P)$ là</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{17 }{ 19}$</div><div class="opt-item"><strong>B.</strong> $\dfrac{\sqrt{17} }{ 19}$</div><div class="opt-item correct"><strong>C.</strong> $\dfrac{19 \sqrt{17}}{17}$</div><div class="opt-item"><strong>D.</strong> $\dfrac{ 19}{17 }$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $d_{ (A,(P))  } = \dfrac{\left| 2.(-3) - 2.(-4) + 3.(-9) + 6 \right|  }{\sqrt{ (2)^2+(-2)^2+(3)^2 } } = \dfrac{19 \sqrt{17}}{17}$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 9</span><span class="q-ans-pill">Đáp án: C</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$, có $A(3;-3;1),B(4;-5;1),C(-4;2;-5),S(-5;-2;-4)$. Tính chiều cao của hình chóp $S.ABC$</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $\dfrac{44 \sqrt{29}}{87}$</div><div class="opt-item"><strong>B.</strong> $\dfrac{46 \sqrt{29}}{87}$</div><div class="opt-item correct"><strong>C.</strong> $\dfrac{15 \sqrt{29}}{29}$</div><div class="opt-item"><strong>D.</strong> $\dfrac{47 \sqrt{29}}{87}$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">$(ABC)$ đi qua điểm $A(3;-3;1),B(4;-5;1),C(-4;2;-5)$ có véc tơ pháp tuyến là $\vec{n} = \left[\vec{AB},\vec{AC} \right]$ <br> Ta có: $\vec{AB} = (1;-2;0)$ và $\vec{AC} = (-7;5;-6)$ <br> Vậy véc tơ pháp tuyến của $(ABC)$ là $\vec{n} = \left[\vec{AB},\vec{AC} \right] = (12;6;-9)$ <br> Vậy phương trình mặt $(ABC)$ là: $12(x - 3) + 6(x + 3) - 9(x - 1) = 0 \Leftrightarrow 12x + 6y - 9z - 9 = 0$ <br> Vậy chiều cao của hình chóp là $$SH = d_{ (S,(ABC))  } = \dfrac{\left|12.(-5) + 6.(-2) - 9.(-4) - 9 \right| }{\sqrt{ (12)^2+(6)^2+(-9)^2 } }
+= \dfrac{15 \sqrt{29}}{29}$$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 10</span><span class="q-ans-pill">Đáp án: C</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$ cho mặt phẳng $(P): 5x + 7y - 9z - 2=0$. Mặt phẳng $(P)$ song song với mặt phẳng nào dưới đây?</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $8x - 2y + 7z - 9=0$</div><div class="opt-item"><strong>B.</strong> $-3x + 3y - z+5=0$</div><div class="opt-item correct"><strong>C.</strong> $20x + 28y - 36z - 6=0$</div><div class="opt-item"><strong>D.</strong> $2x + 6y - 2z - 7=0$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $\dfrac{5 }{20} = \dfrac{7}{28} = \dfrac{-9}{-36} \ne \dfrac{-2}{-6}$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 11</span><span class="q-ans-pill">Đáp án: D</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$, cho $\vec{u} = (-5;0;7); \vec{v} = (5;1;8)$ và $\vec{x} = (0;-5;-2m + 5)$. Tìm $m$ để ba véctơ $\vec{u}$, $\vec{v}$, $\vec{x}$ đồng phẳng</div>
+              
+              <div class="opts-mc"><div class="opt-item"><strong>A.</strong> $m=39$</div><div class="opt-item"><strong>B.</strong> $m=43$</div><div class="opt-item"><strong>C.</strong> $m=41$</div><div class="opt-item correct"><strong>D.</strong> $m=40$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $\vec{n} = \left[\vec{u},\vec{v} \right]=(-7;75;-5)$ <br> Để $\vec{u}$, $\vec{v}$, $\vec{x}$ đồng phẳng thì $\left[\vec{u},\vec{v} \right].\vec{x} = 0$ <br> $\Leftrightarrow - 7.(0) + 75.(-5) - 5.(-2m + 5)=0 \Leftrightarrow 10m - 400=0 \Leftrightarrow m=40$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 12</span><span class="q-ans-pill">Đáp án: A</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$, có $A(-3;-3;8),B(2;7;2),C(-5;-1;1)$. Tính diện tích tam giác $ABC$</div>
+              
+              <div class="opts-mc"><div class="opt-item correct"><strong>A.</strong> $\dfrac{\sqrt{6473}}{2}$</div><div class="opt-item"><strong>B.</strong> $\dfrac{6473}{2}$</div><div class="opt-item"><strong>C.</strong> $\sqrt{6473}$</div><div class="opt-item"><strong>D.</strong> $6473$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $\vec{AB} = (5;10;-6)$ và $\vec{AC} = (-2;2;-7)$ <br> Vậy $\vec{n} = \left[\vec{AB},\vec{AC} \right] = (-58;47;30)$ <br> Vậy $S_{\Delta\text{ABC} } = \dfrac{1}{2}\left|\left[\vec{AB},\vec{AC} \right]\right|
+=\dfrac{1}{2}\sqrt{ (-58)^2+(47)^2+(30)^2} =  \dfrac{\sqrt{6473}}{2}$</div></details>
+            </article><h2 class="part-title" id="phan-2">Phần II. Trắc nghiệm đúng sai</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Đáp án: ĐĐSĐ</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$, cho ba điểm $A\left (4;-3;-7 \right)$, $B\left (-7;-9;9\right)$ và $C\left (2;-5;-4\right)$. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> $\vec{n}_{\left(ABC \right)}  =\left(14;1;54\right)$</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Cho $D\left(-1;3;-1\right)$. Vậy $d_{\left[D,(ABC)\right]} = \dfrac{260 \sqrt{3113}}{3113}$</div><div class="opt-item wrong-tf"><strong>c)</strong> <span class="badge-false">SAI</span> $\left(ABC \right): 14x + 1y + 54z - 325=0$</div><div class="opt-item correct"><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Mặt phẳng trung trực đoạn thẳng $AB$ là $-1x - 6y + 16z - \dfrac{137}{2}=0$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $\vec{AB} = \left(-11;-6;16 \right)$ và $\vec{AC} = \left(-2;-2;3\right)$ <br> Ta có: $\vec{n}_{(ABC)} = \left[ \vec{AB},\vec{AC} \right] = \left(14;1;54\right)$</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Ta có: $(ABC):14x + 1y + 54z + 325=0$ <br> Vậy $d_{\left[D,(ABC)\right]} = \dfrac{\left|14.(-1)+1.(3)+54.(-1)+325 \right| }{\sqrt{ (14)^2+(1)^2+(54)^2 } }
+= \dfrac{260 \sqrt{3113}}{3113}$</li><li><strong>c)</strong> <span class="badge-false">SAI</span> Ta có: $\vec{AB} = \left(-11;-6;16 \right)$ và $\vec{AC} = \left(-2;-2;3\right) \Rightarrow \vec{n}_{(ABC)} = \left[ \vec{AB},\vec{AC} \right] = \left(14;1;54\right)$ <br> $(ABC)$ có VTPT là $\vec{n}_{(ABC)}$ và đi qua $A$ nên $(ABC)$ có dạng: $$14\left(x - 4\right) + 1\left(y + 3\right) + 54\left(z + 7\right) =0
+\Leftrightarrow 14x + 1y + 54z + 325=0$$</li><li><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Ta có: trung điểm $AB$ là $I\left(\dfrac{4-7}{2}; \dfrac{-3-9}{2};\dfrac{-7+9}{2} \right)
+\Rightarrow I\left(9;4;-13 \right)$<br> Ta có: Mặt phẳng trung trực của $AB$ nên $\vec{AB}$ là VTPT và đi qua trung điểm $I$ nên $$-11\left(x - 9\right) - 6\left(y - 4\right) + 16\left(z + 13\right)=0$$ $$\Leftrightarrow - 1x - 6y + 16z - \dfrac{137}{2}=0$$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp án: </span></div>
+              <div class="q-stem">Trong không gian $Oxyz$, cho phương trình mặt phẳng $(P): 6x - 8y - 5z + 7 = 0$. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-false">SAI</span> Gọi $\Delta$ là đường thẳng đi qua $E\left(8;6;9\right)$ và vuông góc với $(P): 6x - 8y - 5z + 7=0$ <br> $\Rightarrow$ VTPT của $(P)$ cũng là VTCP của $\Delta$ $\Rightarrow \vec{n}_{(P)} = \vec{u}_{\Delta} = \left(6;-8;-5\right)$ <br> Nên $\Delta$ có dạng: $$\heva{&x = 8 + 6t \\&y = 6 - 8t \\& z = 9 - 5t}$$ Gọi $E^\prime$ là hình chiếu của $E$ lên mặt phẳng $(P) \Rightarrow E^\prime = d \cap (P)$ $\Rightarrow E^\prime\left(8 + 6t;6 - 8t;9 - 5t\right)$ <br> Thế vào mặt phẳng $(P)$ ta được: $$6.(8 + 6t) - 8.(6 - 8t) - 5.(9 - 5t) + 7=0 \Leftrightarrow 125t - 38 = 0 \Leftrightarrow t = \dfrac{38}{125}$$ Thế $t = \dfrac{38}{125}$ vào ta được $E^\prime\left(\dfrac{1228}{125};\dfrac{446}{125};\dfrac{187}{25}\right)$ <br> Vậy hình chiếu của $E$ lên $(P)$ là $E^\prime\left(\dfrac{1228}{125};\dfrac{446}{125};\dfrac{187}{25}\right)$</li><li><strong>b)</strong> <span class="badge-false">SAI</span> Vì mặt cầu $(S)$ có tâm là $I\left(1;-7;6\right)$ và tiếp xúc với mặt phẳng $P$ $\Rightarrow d_{(I,(P))}=R$ $$\Rightarrow R = d_{(I,(P))}= \dfrac{|6.(1) - 8.(-7) - 5.(6) + 7 |}{\sqrt{(6)^2+(-8)^2+(-5)^2 }}  = \dfrac{39}{5 \sqrt{5}}$$ Ta có $(S)$ có tâm $I\left(1;-7;6\right)$ và có $R = \dfrac{39}{5 \sqrt{5}}$ <br> Vậy mặt cầu $(S)$ có dạng $$(x - 1)^2+(y + 7)^2+(z - 6)^2 = R^2$$ $$\Leftrightarrow (x - 1)^2+(y + 7)^2+(z - 6)^2 = \left(\dfrac{39}{5 \sqrt{5}} \right)^2$$ $$\Leftrightarrow (x - 1)^2+(y + 7)^2+(z - 6)^2 = \dfrac{1521}{125}$$</li><li><strong>c)</strong> <span class="badge-false">SAI</span> Khoảng cách từ $D$ đến mặt phẳng $(P)$ là $$d_{(D,(P))} = \dfrac{|6.(8) - 8.(-7) - 5.(5) + 7|}{\sqrt{(6)^2+(-8)^2+(-5)^2}}
+= \dfrac{86}{5 \sqrt{5}} = \dfrac{86 \sqrt{5}}{25}$$</li><li><strong>d)</strong> <span class="badge-false">SAI</span> Vì $(R)$ đi qua $A\left(9;6;6\right), B\left(-4;-4;6\right)$ và vuông góc với mặt phẳng $(P):6x - 8y - 5z + 7=0$ <br> $\Rightarrow$ VTPT của mặt phẳng $(R)$ là $\vec{n}_{(R)} = [\vec{AB},\vec{n}_{(P)}]$ <br> Ta có: $\vec{AB} = \left(-13;-10;0\right)$ và $\vec{n}_{(P)} = \left(6;-8;-5\right)$ $$\Rightarrow \vec{n}_{(R)} = [\vec{AB},\vec{n}_{(P)}] = \left(50;-65;164\right)$$ Ta có: $(R)$ đi qua $A\left(9;6;6\right)$ và có VTPT $\vec{n}_{(R)} = \left(50;-65;164\right) \Rightarrow (R)$ có dạng: $$50.(x - 9) - 65.(y - 6) + 164.(z - 6)=0 \Leftrightarrow 5 - 450 - 65y + 390 + 164z - 984 = 0 \Leftrightarrow 5 - 65y + 164z - 1044 = 0$$ Vậy mặt phẳng $(R):5 - 65y + 164z - 1044 = 0$</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp án: ĐĐSS</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$, cho mặt phẳng $\left(\alpha\right): -5x + 4y + 4z + 5 = 0$. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item correct"><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Mặt phẳng $(\alpha)$ cắt mặt phẳng $x - 2y - 3z + 6 = 0$</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Góc giữa $(\alpha)$ và $(\beta): 3x + y + 4z - 2 = 0$ xấp xỉ $82,5^\circ$</div><div class="opt-item wrong-tf"><strong>c)</strong> <span class="badge-false">SAI</span> Một vectơ pháp tuyến của $(\alpha)$ là $\vec{n}_{(\alpha)} = (4; 4; 5)$</div><div class="opt-item wrong-tf"><strong>d)</strong> <span class="badge-false">SAI</span> Điểm không thuộc mặt phẳng $(\alpha)$ là $N\left(1; -2; 2\right)$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-true">ĐÚNG</span> Mặt phẳng $(\alpha)$ có vectơ pháp tuyến $\vec{n}_{(\alpha)} = (-5; 4; 4)$.<br> Mặt phẳng $x - 2y - 3z + 6 = 0$ có vectơ pháp tuyến $\vec{n} = (1; -2; -3)$.<br> Vì hai vectơ pháp tuyến không cùng phương nên hai mặt phẳng cắt nhau.</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Ta có $\vec{n}_{(\alpha)} = (-5; 4; 4)$ và $\vec{n}_{(\beta)} = (3; 1; 4)$.<br> $$\cos\left((\alpha), (\beta)\right) = \dfrac{\left|-5\cdot(3) + (4)\cdot(1) + (4)\cdot(4)\right|}{\sqrt{(-5)^2 + (4)^2 + (4)^2}\cdot\sqrt{(3)^2 + (1)^2 + (4)^2}} = \dfrac{5}{\sqrt{1482}} \Rightarrow \left((\alpha), (\beta)\right) \approx 82,5^\circ.$$</li><li><strong>c)</strong> <span class="badge-false">SAI</span> Từ phương trình $(\alpha): -5x + 4y + 4z + 5 = 0$, suy ra vectơ pháp tuyến của $(\alpha)$ là $\vec{n}_{(\alpha)} = (-5; 4; 4)$.</li><li><strong>d)</strong> <span class="badge-false">SAI</span> Thay tọa độ điểm $N\left(3; 4; - \dfrac{1}{2}\right)$ vào vế trái của $(\alpha)$, ta được: $$-5\cdot(3) + (4)\cdot(4) + (4)\cdot\left(- \dfrac{1}{2}\right) + (5) = 4 \ne 0.$$ Vậy $N$ không thuộc mặt phẳng $(\alpha)$.</li></ul></div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp án: SĐĐĐ</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$, cho mặt phẳng $(\alpha): -x - 3y + 9z - 4 = 0$ và điểm $A(-2; -5; 3)$. Hãy cho biết tính đúng sai của mỗi khẳng định sau:</div>
+              
+              <div class="opts-tf"><div class="opt-item wrong-tf"><strong>a)</strong> <span class="badge-false">SAI</span> Khoảng cách từ điểm $A$ đến mặt phẳng $(\alpha)$ là $d(A, (\alpha)) = \dfrac{41 \sqrt{91}}{91}$</div><div class="opt-item correct"><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Vectơ pháp tuyến của $(\alpha)$ là $\vec{n} = (-1; -3; 9)$</div><div class="opt-item correct"><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Mặt phẳng $(\beta)$ đi qua $A$ và song song với $(\alpha)$ có phương trình là $-x - 3y + 9z - 44 = 0$</div><div class="opt-item correct"><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Điểm $A(-2; -5; 3)$ không thuộc mặt phẳng $(\alpha)$</div></div>
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body"><ul class="sol-tf-list"><li><strong>a)</strong> <span class="badge-false">SAI</span> Khoảng cách từ điểm $A(-2; -5; 3)$ đến $(\alpha): -x - 3y + 9z - 4 = 0$ là: $$d(A, (\alpha)) = \dfrac{|-1 \cdot (-2) - 3 \cdot (-5) + 9 \cdot (3) - 4|}{\sqrt{-1^2 - 3^2 + 9^2}} = \dfrac{40}{\sqrt{91}} = \dfrac{40 \sqrt{91}}{91}.$$</li><li><strong>b)</strong> <span class="badge-true">ĐÚNG</span> Mặt phẳng $(\alpha): -x - 3y + 9z - 4 = 0$ có một vectơ pháp tuyến là $\vec{n} = (-1; -3; 9)$.</li><li><strong>c)</strong> <span class="badge-true">ĐÚNG</span> Vì $(\beta) \parallel (\alpha)$ nên $(\beta)$ nhận $\vec{n} = (-1; -3; 9)$ làm vectơ pháp tuyến. Phương trình mặt phẳng $(\beta)$ đi qua $A(-2; -5; 3)$ là: $$-1(x + 2) - 3(y + 5) + 9(z - 3) = 0 \Leftrightarrow - x - 3y + 9z - 44 = 0.$$</li><li><strong>d)</strong> <span class="badge-true">ĐÚNG</span> Thay tọa độ $A(-2; -5; 3)$ vào phương trình $(\alpha)$: $-1 \cdot (-2) - 3 \cdot (-5) + 9 \cdot (3) - 4 = 40 \ne 0$. Do đó $A$ không thuộc $(\alpha)$.</li></ul></div></details>
+            </article><h2 class="part-title" id="phan-3">Phần III. Trắc nghiệm trả lời ngắn</h2>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 1</span><span class="q-ans-pill">Trả lời ngắn</span></div>
+              <div class="q-stem">Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật với $AB=1,AD=5, SA = 3$ và $SA\bot(ABCD)$. Bằng cách thiết lập hệ trục tọa độ $Axyz$, tính khoảng cách từ $A$ đến mặt phẳng $(SBC)$ (làm tròn đến số thập phân thứ hai) =(1;0;-3)$ và $\vec{SC}=(1;5;-3)$ \\
+VTPT của $(SBC)$ là $\vec{n} = \left[\vec{SB},\vec{SC}\right] = (15;0;5)$ \\
+$(SBC)$ có VTPT $\vec{n}$ và đi qua điểm $C(1;5;0)$ nên $(SBC)$ có dạng:
+$$15(x - 1) + 0(y - 5) + 5(z - 0)=0 \Leftrightarrow 15x + 5z - 15=0$$
+Vậy khoảng cách từ A đến $(SBC)$ là $$d_{(A,(SBC))}
+= \dfrac{ \left|(15).0+(0).0+(5).0 - 15\right| }{\sqrt{(15)^2+(0)^2+(5)^2} }
+=\dfrac{15}{5 \sqrt{10}} \approx 0.06$$ } { } }</div>
+              <div class="graph-note">[Hình vẽ minh họa xem trực tiếp trên phiếu đề in]</div>
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">$0.06$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 2</span><span class="q-ans-pill">Đáp số: $-1{,}7$</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$, cho hai điểm $A(-6;-8;-1)$ và $B(-9;-4;2)$, phương trình mặt phẳng trung trực đoạn $AB$ có dạng $x + ay + bz + c=0$. Tính giá trị biểu thức $B = 2a - a + c$ (làm tròn đến chữ số hàng phần mười nếu có)</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có trung điểm $AB$ là $I\left(\dfrac{-6 - 9}{2};\dfrac{-8 - 4}{2};\dfrac{-1 + 2}{2}  \right)$ $\Rightarrow I\left(- \dfrac{15}{2};-6;\dfrac{1}{2} \right)$ <br> Gọi $(P)$ là mặt phẳng trung trực của đoạn $AB$ <br> Ta có: $(P)$ có VTPT là $\vec{AB} = (-3;4;3)$ và đi qua điểm $I\left(- \dfrac{15}{2};-6;\dfrac{1}{2} \right)$ <br> $\Rightarrow - 3\left(x + \dfrac{15}{2}\right) + 4\left(y + 6\right) + 3\left(z - \dfrac{1}{2}\right)=0$ $\Leftrightarrow - 3x + 4y + 3z + 0=0 \Leftrightarrow x - \dfrac{4}{3}y - z + 0=0$ <br> Vậy $a=- \dfrac{4}{3};b=-1;c=0$. Vậy $B = 2a- a+c = 2\times \left( - \dfrac{4}{3} \right)- 1\times \left(-1 \right) +0 = - \dfrac{5}{3}
+ = -1.7$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 3</span><span class="q-ans-pill">Đáp số: $0{,}4$</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$ cho ba điểm $A(-9;4;-5), B(4;1;-1),C(-9;-6;-6)$. Mặt phẳng đi qua ba điểm $A,B,C$ là $(ABC):x + by + cz + d=0$. Tính giá trị của biểu thức $W=\dfrac{b + c}{d}$ (làm tròn đến hàng phần mười)</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có: $\vec{AB} = (13;-3;4)$ và $\vec{AC}=(0;-10;-1)$ <br> Ta có véc tơ pháp tuyến của $(ABC)$ là $\vec{n} = \left[\vec{AB},\vec{AC}\right]=(43;13;-130)$ <br> Vậy $(ABC)$ có dạng: $43x + 13y - 130z - 315=0 \Leftrightarrow x + \dfrac{13}{43}y - \dfrac{130}{43}z - \dfrac{315}{43}=0$ <br> Vậy $b=\dfrac{13}{43};c=- \dfrac{130}{43};d=- \dfrac{315}{43}$ $\Rightarrow W=\dfrac{b + c}{d} = \dfrac{\dfrac{13}{43} - \dfrac{130}{43}}{- \dfrac{315}{43}} = \dfrac{13}{35}=0.4$</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 4</span><span class="q-ans-pill">Đáp số: $3{,}5$</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$, cho mặt phẳng $(P)\colon 2x - y + 4z - 4 = 0$ và điểm $M(-3; 4; n)$ với $n$ là số thực. Tìm giá trị của $n$ để điểm $M$ thuộc mặt phẳng $(P)$ (làm tròn đến hàng phần mười).</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Vì $M(-3; 4; n) \in (P)$ nên $2\cdot(-3) + (-1)\cdot(4) + 4n + (-4) = 0 \Leftrightarrow n = \dfrac{7}{2} \approx 3{,}5$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 5</span><span class="q-ans-pill">Đáp số: $2{,}5$</span></div>
+              <div class="q-stem">Trong không gian $Oxyz$, cho hai mặt phẳng $(P)\colon 4x - 4y + 7z + 5 = 0$ và $(Q)\colon 4x - 4y + 7z + 27 = 0$. Tính khoảng cách giữa hai mặt phẳng $(P)$ và $(Q)$.</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Hai mặt phẳng $(P)$ và $(Q)$ song song với nhau. Khoảng cách giữa chúng là $d((P), (Q)) = \dfrac{|5 - (27)|}{\sqrt{4^2 + (-4)^2 + (7)^2}} = \dfrac{22}{9} = 2{,}5$.</div></details>
+            </article>
+            <article class="q-card">
+              <div class="q-head"><span class="q-num">Câu 6</span><span class="q-ans-pill">Đáp số: $8$</span></div>
+              <div class="q-stem">Trong không gian với hệ trục tọa độ $Oxyz$, cho hai điểm $A(-1; 2; 0)$, $B(1; 4; -2)$ và mặt phẳng $(P)$ có phương trình $2x + 2y + 2z - 6 = 0$. Phương trình mặt phẳng $(Q)$ đi qua hai điểm $A$, $B$ đồng thời vuông góc với mặt phẳng $(P)$ có dạng $x + ay + bz + c = 0$. Giá trị của biểu thức $a + 2b + 3c$ bằng bao nhiêu?</div>
+              
+              
+              <details class="sol-box" open><summary>Xem / Ẩn lời giải chi tiết</summary><div class="sol-body">Ta có $\overrightarrow{AB} = (2; 2; -2)$ và $\vec{n}_P = (2; 2; 2)$. Một véctơ pháp tuyến của $(Q)$ là $\left[\overrightarrow{AB}, \vec{n}_P\right] = (8; -8; 0)$, chọn $\vec{n}_Q = (1; -1; 0)$. Vì $(Q)$ đi qua $A(-1; 2; 0)$ nên $(Q)\colon x - y + 3 = 0$. Suy ra $a = -1$, $b = 0$, $c = 3$ $\Rightarrow a + 2b + 3c = -1 + 2\cdot(0) + 3\cdot(3) = 8$.</div></details>
+            </article>
+    
+    <footer>PT MẶT PHẲNG • Mã đề 2510</footer>
+  </main>
+  <script>
+    function toggleAll(s) { document.querySelectorAll('details.sol-box').forEach(d => d.open = s); }
+  </script>
+</body>
+</html>
